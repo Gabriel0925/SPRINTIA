@@ -221,9 +221,9 @@ async function genererGraphiqueLine(listeX, listeY) {
     let RootCSS = document.documentElement
     let StyleCSS = getComputedStyle(RootCSS)
     // Recup variable css
-    let CouleurAccent = StyleCSS.getPropertyValue("--COLOR_ACCENT")
-    let CouleurAccentText = StyleCSS.getPropertyValue("--COLOR_BACKGROUND")
-    let CouleurTextPrincipal = StyleCSS.getPropertyValue("--COLOR_TEXT_SECONDARY")
+    let COLOR_PRIMARY = StyleCSS.getPropertyValue("--COLOR_PRIMARY")
+    let COLOR_SURFACE = StyleCSS.getPropertyValue("--COLOR_SURFACE")
+    let COLOR_ON_SURFACE_VARIENT = StyleCSS.getPropertyValue("--COLOR_ON_SURFACE_VARIENT")
 
     const barCanvas = document.getElementById("barCanvas")
     const containerGraphique = document.querySelector(".chart-container.skeleton")
@@ -239,12 +239,12 @@ async function genererGraphiqueLine(listeX, listeY) {
                 labels: listeX,
                 datasets: [{
                     data: listeY,
-                    borderColor : CouleurAccent, // Ligne des niveau couleur
-                    backgroundColor: CouleurAccentText,
+                    borderColor : COLOR_PRIMARY, // Ligne des niveau couleur
+                    backgroundColor: COLOR_SURFACE,
                     fill: true, // Pour remplir le graphique de la couleur background
                     pointRadius: 8, // Taille du point
                     pointHoverRadius: 10,
-                    pointBackgroundColor: CouleurAccent,
+                    pointBackgroundColor: COLOR_PRIMARY,
                     pointBorderWidth: 0
                 }]
                 },
@@ -264,7 +264,7 @@ async function genererGraphiqueLine(listeX, listeY) {
                             display: false // pr enlever la grille sur l'axe y (et x voir plus bas)
                         },
                         ticks: {
-                            color: CouleurTextPrincipal, 
+                            color: COLOR_ON_SURFACE_VARIENT, 
                             font: {size: 13}
                         },
                         beginAtZero: true, // Pr commencer à 0
@@ -274,7 +274,7 @@ async function genererGraphiqueLine(listeX, listeY) {
                             display: false
                         },
                         ticks: {
-                            color: CouleurTextPrincipal,
+                            color: COLOR_ON_SURFACE_VARIENT,
                             font: {size: 13}
                         }
                     }

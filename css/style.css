@@ -64,7 +64,7 @@
     --SATURATE_GLASSMORPHISM_BUTTON: 150%;
 
     --BLUR_GLASSMORPHISM_LAYOUT: 6px; /* layouts */
-    --COLOR_LAYOUT: rgba(0, 0, 0, 0.5);
+    --COLOR_LAYOUT: rgba(0, 0, 0, 0.6);
     --SATURATE_GLASSMORPHISM_LAYOUT: 120%;
 
 
@@ -2031,9 +2031,8 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPR
     font-weight: var(--FW_BOLD);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head i{
-    background-color: var(--COLOR_GLASSMORPHISM_HOVER);
-    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
-    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    background-color: var(--COLOR_SECONDARY_CONTAINER);
+    color: var(--COLOR_ON_SECONDARY_CONTAINER);
     font-size: var(--H1);
     border-radius: 50%;
 
@@ -2071,6 +2070,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
     flex-grow: 1;
     display: -webkit-box;
     background-color: var(--COLOR_ANALYSE_START);
+    color: var(--COLOR_SURFACE);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
     line-clamp: 1;

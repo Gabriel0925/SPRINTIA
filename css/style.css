@@ -709,11 +709,8 @@ div.container-logo-dynamique div.logo-dynamique {
     height: 65px;
     border-radius: var(--BORDER_BIG);
     
-    background: var(--COLOR_GLASSMORPHISM);
-    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
-    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
-    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
+    background-color: var(--COLOR_SECONDARY_CONTAINER);
+    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
 
     pointer-events: none;
     transition: transform ease-out 0.6s,
@@ -721,11 +718,11 @@ div.container-logo-dynamique div.logo-dynamique {
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-logo-dynamique div.logo-dynamique:hover {
-        background: var(--COLOR_GLASSMORPHISM_HOVER);
+        background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 92%, var(--COLOR_ON_SECONDARY_CONTAINER) 8%);
     }
 }
 div.container-logo-dynamique div.logo-dynamique:active {
-    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 88%, var(--COLOR_ON_SECONDARY_CONTAINER) 12%);
 }
 @keyframes animation_logo_dynamique {
     0% {transform: scale(0) translateY(-300px);}
@@ -791,20 +788,16 @@ section.container-invite-to-config div.container-button button{
                 inset -1px -2px 3px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK); 
 }
 section.container-invite-to-config div.container-button button#ignorer{
-    background-color: var(--COLOR_GLASSMORPHISM);
-    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_BUTTON)) saturate(var(--SATURATE_GLASSMORPHISM_BUTTON));
-    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_BUTTON)) saturate(var(--SATURATE_GLASSMORPHISM_BUTTON));
-    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_ON_TERTIARY);
 }
 @media (hover: hover) and (pointer: fine) {    
     section.container-invite-to-config div.container-button button#ignorer:hover{
-        background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+        background-color:  color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
     }
 }
 section.container-invite-to-config div.container-button button#ignorer:active{
-    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    background-color:  color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
 }
 
 div.visuel-information {

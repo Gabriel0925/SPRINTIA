@@ -1196,8 +1196,8 @@ textarea {
     height: 150px;
     min-height: 150px;
     max-height: 700px;
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_PRIMARY);
     border-radius: var(--BORDER_NORMAL);
     padding: var(--SPACE_S);
     font-size: var(--P);
@@ -1217,25 +1217,23 @@ textarea#description-user {
 }
 @media (hover: hover) and (pointer: fine) {
     textarea:hover{
-        border: 3px solid var(--COLOR_ACCENT_TEXT);
+        border: 3px solid var(--COLOR_PRIMARY);
     }
 }
 textarea:focus {
     outline: none;
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    border: 3px solid var(--COLOR_ACCENT_TEXT);
+    border: 3px solid var(--COLOR_PRIMARY);
 }
 textarea::placeholder {
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 button.analyse {
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_BACKGROUND);
-    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_ON_TERTIARY);
+    background-color: var(--COLOR_TERTIARY);
     overflow: hidden;
-    box-shadow: 0 0 10px var(--COLOR_ACCENT);
     position: relative;
 
     width: 100%;
@@ -1243,14 +1241,11 @@ button.analyse {
 }
 @media (hover: hover) and (pointer: fine) {
     button.analyse:hover {
-        background-color: var(--COLOR_ACCENT_HOVER);
-        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
+        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
     }
 }
 button.analyse:active {
-    background-color: var(--COLOR_ACCENT_ACTIVE);
-    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
 }
 button.analyse#analyse_entrainement {
     margin-bottom: var(--SPACE_L); 
@@ -1294,7 +1289,7 @@ section.container-widget-progression a {
     width: 100%;
 }
 section.container-widget-progression div.widget-charge-entrainement {
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     border-radius: var(--BORDER_BIG);
     padding: var(--SPACE_S);
 
@@ -1305,17 +1300,15 @@ section.container-widget-progression div.widget-charge-entrainement {
     cursor: pointer;
     overflow: hidden;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.widget-charge-entrainement:hover {
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 section.container-widget-progression div.widget-charge-entrainement:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header{
     display: flex;
@@ -1324,7 +1317,7 @@ section.container-widget-progression div.widget-charge-entrainement div.widget-c
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header p.widget-charge-entrainement-header-title{
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-weight: var(--FW_BUTTON);
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i{
@@ -1332,7 +1325,7 @@ section.container-widget-progression div.widget-charge-entrainement div.widget-c
     margin-left: auto;
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i#icon-card{
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     margin-left: 0;
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-score{
@@ -1344,7 +1337,7 @@ section.container-widget-progression div.widget-charge-entrainement p.widget-cha
     display: inline-block;
     width: 60px;
     height: 30px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -1353,20 +1346,20 @@ section.container-widget-progression div.widget-charge-entrainement p.widget-cha
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-score small{
     font-weight: var(--FW_REGULAR);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     align-items: baseline;
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-statut{
     font-size: var(--H3);
     font-weight: var(--FW_BOLD);
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_SECONDARY);
     margin-top: var(--SPACE_S);
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-statut.skeleton{
     display: inline-block;
     width: 160px;
     height: 26px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: calc(var(--SPACE_S) * -1);
@@ -1387,7 +1380,7 @@ section.container-widget-progression section.container-small-widget {
     gap: var(--SPACE_L);
 }
 section.container-widget-progression div.small-widget {
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
     height: 100%;
@@ -1399,20 +1392,18 @@ section.container-widget-progression div.small-widget {
     -moz-user-select: none;
     user-select: none;
 
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.small-widget:hover {
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 section.container-widget-progression div.small-widget:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-widget-progression div.small-widget i {
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-size: var(--H1);
 }
 section.container-widget-progression div.small-widget p.small-widget-title{
@@ -1422,7 +1413,7 @@ section.container-widget-progression div.small-widget p.small-widget-title{
     line-clamp: 2;
     overflow: hidden;
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-weight: var(--FW_BUTTON);
     margin-top: var(--SPACE_XS);
 }
@@ -1438,7 +1429,7 @@ section.container-widget-progression div.small-widget p.small-widget-data span.s
     display: inline-block;
     width: 60px;
     height: 30px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-bottom: calc(var(--SPACE_XXS) * -1);
@@ -1448,7 +1439,7 @@ section.container-widget-progression div.small-widget p.small-widget-data span.s
 section.container-widget-progression div.small-widget p.small-widget-data small{
     font-weight: var(--FW_REGULAR);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     align-items: baseline;
 }
 @media (max-width: 454px) {
@@ -1466,7 +1457,7 @@ div.container-avatar {
     margin: var(--SPACE_M) 0;
 }
 div.container-avatar.skeleton {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_BIG);
     min-height: 225px;
     overflow: hidden;
@@ -1514,11 +1505,11 @@ div.toolbar h1{
     padding: var(--SPACE_XS) 0;
 }
 div.toolbar p.detail-entrainement{
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-size: var(--P);
 }
 div.toolbar p.detail-entrainement strong{
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     font-size: var(--H3);
     font-weight: var(--FW_BOLD_SMALL);
 }
@@ -1527,7 +1518,7 @@ div.toolbar p.detail-entrainement span.skeleton{
     display: inline-block;
     width: 125px;
     height: 24px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1573,7 +1564,7 @@ div.toolbar div.container-command i{
     flex-shrink: 0;
 }
 div.toolbar div.container-command i.icon_supprimer{
-    color: var(--COLOR_RED);
+    color: var(--COLOR_ERROR);
 }
 
 
@@ -1661,30 +1652,30 @@ section.resume-stats-workout div.container-data{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--SPACE_M);
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-bottom: 2px solid var(--COLOR_OUTLINE);
     padding-bottom: var(--SPACE_XS);
 }
 section.resume-stats-workout div.container-data div.data{
     padding: var(--SPACE_XS) 0;
-    border-top: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-top: 2px solid var(--COLOR_OUTLINE);
 }
 section.resume-stats-workout div.container-data div.data p.title-data{
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 section.resume-stats-workout div.container-data div.data p.value-data{
     display: flex;
     align-items: baseline;
     font-size: var(--H2);
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 section.resume-stats-workout div.container-data div.data p.value-data.skeleton,
 section.resume-stats-workout div.container-data div.data p.value-data span.skeleton{
     display: inline-block;
     width: 95px;
     height: 25px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1693,12 +1684,11 @@ section.resume-stats-workout div.container-data div.data p.value-data span.skele
 }
 section.resume-stats-workout div.container-data div.data p.value-data#duree{
     font-weight: var(--FW_BOLD);
-    color: var(--COLOR_ACCENT_TEXT);
 }
 section.resume-stats-workout div.container-data div.data p.value-data small{
     font-size: var(--P_SMALL);
     font-weight: normal;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     margin-left: var(--SPACE_XS);
 }
 
@@ -1726,11 +1716,11 @@ section.resume-stats-workout div.data-rpe div.container-value-rpe div.value{
     border-radius: 50%;
     font-size: var(--H2);
     font-weight: var(--FW_BOLD_SMALL);
-    background: var(--COLOR_BACKGROUND_CARD);
-    color: var(--COLOR_BACKGROUND);
+    background: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_SURFACE);
 }
 section.resume-stats-workout div.data-rpe div.container-value-rpe div.skeleton{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     overflow: hidden;
     color: transparent !important;
     animation: skeleton_animation 1s ease-out infinite;
@@ -1743,7 +1733,7 @@ section.resume-stats-workout div.data-rpe div.container-value-rpe div.descriptio
     display: inline-block;
     width: 110px;
     height: 40px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1769,7 +1759,7 @@ section.container-data-plus-entrainement {
 
 
 div.container-rehydratation {
-    background-color:var(--COLOR_BACKGROUND_CARD);
+    background-color:var(--COLOR_SURFACE_CONTAINER);
     padding: var(--SPACE_XS);
     border-radius: var(--BORDER_NORMAL);
 
@@ -1788,21 +1778,20 @@ div.container-rehydratation i.icon_info{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SECONDARY);
+    color: var(--COLOR_ON_SECONDARY);
     padding: var(--SPACE_XS);
     border-radius: 50%;
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-rehydratation i.icon_info:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+        background-color: color-mix(in srgb, var(--COLOR_SECONDARY) 92%, var(--COLOR_ON_SECONDARY) 8%);
     }
 }
 div.container-rehydratation i.icon_info:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_SMALL));
+    background-color: color-mix(in srgb, var(--COLOR_SECONDARY) 88%, var(--COLOR_ON_SECONDARY) 12%);
 }
 div.container-rehydratation p.value{
     margin-left: var(--SPACE_XS);
@@ -1814,7 +1803,7 @@ div.container-rehydratation p.value span.skeleton{
     display: inline-block;
     width: 80px;
     height: 33px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-bottom: calc(var(--SPACE_XXS) * -1);
@@ -1824,7 +1813,7 @@ div.container-rehydratation p.value span.skeleton{
 div.container-rehydratation p.value small{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 
 
@@ -1867,7 +1856,7 @@ div.zone-coach::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_BACKGROUND));
+    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -1882,7 +1871,7 @@ div.zone-coach p.title.skeleton{
     display: inline-block;
     width: 160px;
     height: 30px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -1892,7 +1881,7 @@ div.zone-coach p.title span.indicateur{
     display: block;
     width: 18px;
     height: 18px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     border-radius: 50%;
 }
 div.zone-coach p.title span.indicateur.reposer{
@@ -1911,7 +1900,7 @@ div.zone-coach p.zone-coach-interpretation.skeleton {
     display: inline-block;
     width: 100%;
     height: 68px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1921,10 +1910,9 @@ div.zone-coach button {
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_BACKGROUND);
-    
-    box-shadow: 0 0 10px var(--COLOR_ACCENT);
-    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_ON_TERTIARY);
+    background-color: var(--COLOR_TERTIARY);
+
     overflow: hidden;
     position: relative;
 
@@ -1932,14 +1920,11 @@ div.zone-coach button {
 }
 @media (hover: hover) and (pointer: fine) {
     div.zone-coach button:hover {
-        background-color: var(--COLOR_ACCENT_HOVER);
-        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
+        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
     }
 }
 div.zone-coach button:active {
-    background-color: var(--COLOR_ACCENT_ACTIVE);
-    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
 }
 
 
@@ -2017,7 +2002,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPR
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse p.explanation-analyse {
     font-size: var(--P_SMALL);
     margin: var(--SPACE_XS) 0;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse {
     display: grid;
@@ -2110,8 +2095,8 @@ section.container-round-input div.round-input-item{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    color: var(--COLOR_TEXT_PRIMARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_ON_SURFACE);
     text-align: center;
     font-size: 1.15rem;
 
@@ -2124,10 +2109,7 @@ section.container-round-input div.round-input-item{
 
     transition: background-color ease-out var(--TIME_TRANSITION),
                 color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                outline ease-out var(--TIME_TRANSITION),
-                font-weight ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+                border-radius ease-out var(--TIME_TRANSITION);
 }
 section.container-round-input div.round-input-item.duree p{
     font-size: var(--H1);
@@ -2138,23 +2120,25 @@ section.container-round-input div.round-input-item.sport{
 section.container-round-input div.round-input-item.sport i{
     font-size: 2.3rem;
 }
+section.container-round-input div.round-input-item.selected{
+    background-color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ON_PRIMARY);
+    border-radius: 50%;
+    font-weight: var(--FW_BUTTON);
+}
 @media (hover: hover) and (pointer: fine) {
     section.container-round-input div.round-input-item:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
     section.container-round-input div.round-input-item.selected:hover{
-        background-color: var(--COLOR_ACCENT);
+        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
     }
 }
 section.container-round-input div.round-input-item:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
-section.container-round-input div.round-input-item.selected{
-    background-color: var(--COLOR_ACCENT);
-    color: var(--COLOR_BACKGROUND);
-    border-radius: 50%;
-    font-weight: var(--FW_BUTTON);
+section.container-round-input div.round-input-item.selected:active{
+    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
 }
 @media (max-width: 732px) {
     section.item-workout-day {
@@ -2176,11 +2160,11 @@ section.container-workout-generate section.label-workout-day {
     align-items: center;
     justify-content: space-between;
     padding: var(--SPACE_M) 0;
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: 2px solid var(--COLOR_OUTLINE);
 }
 section.container-workout-generate section.label-workout-day.without-border {
     padding-bottom: 0;
-    border-bottom: 0px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: 0px solid var(--COLOR_OUTLINE);
 }
 section.container-workout-generate section.label-workout-day p.text-label{
     font-size: var(--H3);
@@ -2188,24 +2172,25 @@ section.container-workout-generate section.label-workout-day p.text-label{
 section.container-workout-generate section.label-workout-day p.text-label.phase-recuperation{
     padding: var(--SPACE_XXS) 0;
     padding-left: var(--SPACE_S);
-    border-left: 5px solid var(--COLOR_TEXT_SECONDARY);
+    border-left: 5px solid var(--COLOR_SECONDARY_CONTAINER);
 }
 section.container-workout-generate section.label-workout-day p.text-label.phase-effort{
     padding: var(--SPACE_XXS) 0;
     padding-left: var(--SPACE_S);
-    border-left: 5px solid var(--COLOR_ACCENT_TEXT);
+    border-left: 5px solid var(--COLOR_PRIMARY_CONTAINER);
 }
 section.container-workout-generate section.label-workout-day p.instruction-label{
     font-size: var(--P);
     padding: var(--SPACE_XS);
 
-    background-color: var(--COLOR_ACCENT_TEXT);
-    color: var(--COLOR_BACKGROUND);
+    background-color: var(--COLOR_PRIMARY_CONTAINER);
+    color: var(--COLOR_ON_PRIMARY_CONTAINER);
     border-radius: var(--BORDER_BIG);
     font-weight: var(--FW_BUTTON);
 }
 section.container-workout-generate section.label-workout-day p.instruction-label.phase-recuperation{
-    background-color: var(--COLOR_TEXT_SECONDARY);
+    background-color: var(--COLOR_SECONDARY_CONTAINER);
+    color: var(--COLOR_ON_SECONDARY_CONTAINER);
 }
 
 section.container-workout-generate section.fractionne-workout-day {
@@ -2213,7 +2198,7 @@ section.container-workout-generate section.fractionne-workout-day {
     flex-direction: column;
     gap: var(--SPACE_XS);
     padding: var(--SPACE_S) 0;
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: 2px solid var(--COLOR_OUTLINE);
 }
 section.container-workout-generate section.fractionne-workout-day p.nb-repetitions{
     font-size: var(--H3);
@@ -2227,10 +2212,10 @@ section.container-workout-generate section.fractionne-workout-day div.container-
     font-weight: var(--FW_BUTTON);
 }
 section.container-workout-generate section.fractionne-workout-day div.container-structure p.duree-repetition{
-    border-left: 5px solid var(--COLOR_ACCENT_TEXT);
+    border-left: 5px solid var(--COLOR_PRIMARY_CONTAINER);
 }
 section.container-workout-generate section.fractionne-workout-day div.container-structure p.duree-recuperation{
-    border-left: 5px solid var(--COLOR_TEXT_SECONDARY);
+    border-left: 5px solid var(--COLOR_SECONDARY_CONTAINER);
 }
 
 
@@ -2264,7 +2249,7 @@ div#map.map-fullscreen {
     margin: 0 !important;
     opacity: 1 !important;
 
-    background-color: var(--COLOR_BACKGROUND) !important;
+    background-color: var(--COLOR_SURFACE) !important;
     touch-action: none; /* pr empecher le zoom sur la carte on désactive le tactile quand la carte est en plein écran */
 }
 
@@ -2294,7 +2279,7 @@ div.my-control i {
     background-color: var(--COLOR_SURFACE_CONTAINER);
     box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
 
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     font-size: var(--H2);
     border-radius: 50%;
 
@@ -2392,9 +2377,8 @@ section.container-etudes-scientifiques a{
     padding: var(--SPACE_S);
     padding-bottom: var(--SPACE_M);
     border-radius: 0;
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    border-bottom: 2px solid var(--COLOR_OUTLINE);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques{
     display: flex;
@@ -2405,12 +2389,11 @@ section.container-etudes-scientifiques div.etudes-scientifiques{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-etudes-scientifiques a:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 section.container-etudes-scientifiques a:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques div.header{
     display: flex;
@@ -2420,23 +2403,23 @@ section.container-etudes-scientifiques div.etudes-scientifiques div.header{
 section.container-etudes-scientifiques div.etudes-scientifiques div.header p.title{
     font-size: var(--H3);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques div.header i{
     font-size: var(--H2);
-    color: var(--COLOR_ACCENT);
+    color: var(--COLOR_TERTIARY);
     margin-left: auto;
     transform: rotate(318deg);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques p.date{
     font-size: var(--P_SMALL);
     font-weight: var(--FW_REGULAR);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     margin: var(--SPACE_XXS) 0;
 }
 section.container-etudes-scientifiques div.etudes-scientifiques p.description{
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 @media (max-width: 1210px) {
     section.container-etudes-scientifiques {
@@ -2454,8 +2437,8 @@ section.container-etudes-scientifiques div.etudes-scientifiques p.description{
 /* --- Zone pour le résultat et l'interprétation --- */
 div.zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_ACCENT);
-    color: var(--COLOR_TEXT_PRIMARY);
+    border: 2px solid var(--COLOR_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 
     flex-grow: 1;
     max-width: 420px;
@@ -2473,15 +2456,15 @@ div.zone-result p.zone-result-name-result{
 }
 div.zone-result p.zone-result-interpretation{
     max-height: 160px;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-size: var(--P);
 }
 
 /* --- Zone pour mettre en avant le résultat --- */
 div.large-zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_ACCENT);
-    color: var(--COLOR_TEXT_PRIMARY);
+    border: 2px solid var(--COLOR_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 
     flex-grow: 1;
     max-width: 420px;
@@ -2493,7 +2476,7 @@ div.large-zone-result {
 }
 div.large-zone-result p.large-zone-result-name {
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-size: var(--H3);
 }
 div.large-zone-result p.large-zone-result-result {
@@ -2514,7 +2497,7 @@ div.large-zone-result p.large-zone-result-result.skeleton{
     text-align: center;
     width: 100%;
     height: 28px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: var(--SPACE_XS);
@@ -2532,8 +2515,8 @@ div.large-zone-result p.large-zone-result-result.skeleton{
 /* --- Zone des petites boxs --- */
 div.small-zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_ACCENT);
-    color: var(--COLOR_TEXT_PRIMARY);
+    border: 2px solid var(--COLOR_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     overflow: hidden;
     position: relative;
 
@@ -2562,13 +2545,13 @@ div.small-zone-result p.small-zone-result-name {
 div.small-zone-result p.small-zone-result-indication {
     font-size: var(--P_SMALL);
     margin: var(--SPACE_XS) 0;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 div.small-zone-result p.small-zone-result-indication.skeleton {
     display: inline-block;
     width: 110px;
     height: 20px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -2589,7 +2572,7 @@ div.small-zone-result div.container-result p.small-zone-result-result.skeleton{
     display: inline-block;
     width: 65px;
     height: 28px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: calc(var(--SPACE_XS) * -1);
@@ -2599,133 +2582,13 @@ div.small-zone-result div.container-result p.small-zone-result-result.skeleton{
 div.small-zone-result div.container-result p.small-zone-result-unit{
     font-weight: var(--FW_BUTTON);
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
-
-
-div.container-chargement {
-    position: fixed;
-    left: 0;
-    top: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--COLOR_LAYOUT);
-    width: 100%;
-    height: 100%;
-    z-index: 24000;
-    transition: opacity ease-out 0.6s;
-}
-div.container-chargement.finish {
-    opacity: 0;
-    pointer-events: none;
-}
-@keyframes animation_chargement {
-    from {
-        transform: rotate(0deg);
-    } to {
-        transform: rotate(360deg);
-    }
-}
-div.container-chargement div.chargement {
-    width:45px;
-    height:45px;
-    border: 5px solid var(--COLOR_TEXT_SECONDARY);
-    border-top: 5px solid var(--COLOR_ACCENT);
-    border-radius: 50%;
-    animation: animation_chargement 0.8s ease-out infinite;
-}
-@keyframes finish_tourner_en_rond {
-    0% {transform: scale(1);}
-    100% {transform: scale(0);}
-}
-div.container-chargement.finish div.chargement {
-    animation: finish_tourner_en_rond 0.5s forwards;
-}
-
-iframe {
-    width: 100%;
-    height: 230px;
-    border-radius: var(--BORDER_BIG);
-}
-div.container-videos-yt {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--SPACE_L);
-    margin: var(--SPACE_L) 0;
-}
-div.container-videos-yt iframe {
-    width: 100%;
-    height: 230px;
-    border-radius: var(--BORDER_BIG);
-}
-@media (max-width: 1314px) {
-    div.container-videos-yt iframe {
-        height: 200px;
-    }
-}
-@media (max-width: 1150px) {
-    div.container-videos-yt {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    div.container-videos-yt iframe {
-        height: 270px;
-    }
-}
-@media (max-width: 1035px) {
-    div.container-videos-yt iframe {
-        height: 230px;
-    }
-}
-@media (max-width: 885px) {
-    div.container-videos-yt iframe {
-        height: 200px;
-    }
-}
-@media (max-width: 764px) {
-    div.container-videos-yt iframe {
-        height: 180px;
-    }
-}
-@media (max-width: 704px) {
-    div.container-videos-yt {
-        grid-template-columns: repeat(1, 1fr);
-    }
-    div.container-videos-yt iframe {
-        height: 320px;
-    }
-}
-@media (max-width: 612px) {
-    div.container-videos-yt iframe {
-        height: 280px;
-    }
-}
-@media (max-width: 532px) {
-    div.container-videos-yt iframe {
-        height: 240px;
-    }
-}
-@media (max-width: 468px) {
-    div.container-videos-yt iframe {
-        height: 200px;
-    }
-}
-@media (max-width: 392px) {
-    div.container-videos-yt iframe {
-        height: 180px;
-    }
-}
-@media (max-width: 359px) {
-    div.container-videos-yt iframe {
-        height: 165px;
-    }
-}
-
 
 
 div.form {
     border-radius: var(--BORDER_BIG);
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     overflow: hidden;
     
     display: flex;
@@ -2772,9 +2635,9 @@ div.input-search {
     align-items: center;
     gap: var(--SPACE_S);
 
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     border-radius: var(--BORDER_BIG);
-    outline: 2px solid var(--COLOR_BACKGROUND_CARD);
+    outline: 2px solid var(--COLOR_SURFACE_CONTAINER);
     overflow: hidden;
 
     max-width: 425px;
@@ -2788,12 +2651,12 @@ div.input-search {
 }
 @media (hover: hover) and (pointer: fine) {
     div.input-search:hover {
-        outline: 2px solid var(--COLOR_ACCENT_TEXT);
+        outline: 2px solid var(--COLOR_PRIMARY);
     }
 }
 div.input-search:active,
 div.input-search:focus-within {
-    outline: 2px solid var(--COLOR_ACCENT_TEXT);
+    outline: 2px solid var(--COLOR_PRIMARY);
 } 
 @media (max-width: 695px) {
     div.input-search {
@@ -2805,7 +2668,8 @@ div.input-search i{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SECONDARY);
+    color: var(--COLOR_ON_SECONDARY);
     border-radius: var(--BORDER_BIG);
 
     width: 75px;
@@ -2822,7 +2686,8 @@ div.input-search i#icon_fermer_search{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_TERTIARY_CONTAINER);
+    color: var(--COLOR_ON_TERTIARY_CONTAINER);
     font-size: var(--H3);
 
     margin-right: 5px;
@@ -2855,7 +2720,7 @@ div.input-search i.display#icon_fermer_search{
 }
 @media (hover: hover) and (pointer: fine) {
     div.input-search i.display#icon_fermer_search:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+        background-color: color-mix(in srgb, var(--COLOR_TERTIARY_CONTAINER) 92%, var(--COLOR_ON_TERTIARY_CONTAINER) 8%);
     }    
 }
 div.input-search i.display#icon_fermer_search:active{
@@ -2870,7 +2735,7 @@ input#input-cacher {
     padding: 0;
 }
 div.input-search input[type="search"]{
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     border: 0;
     outline: 0;
     border-radius: var(--BORDER_BIG);
@@ -2887,7 +2752,7 @@ div.input-search input[type="search"]{
     appearance: none;
 }
 div.input-search input[type="search"]::placeholder{
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 /* pr suppr la croix  et licone recherche de base */
 div.input-search input[type="search"]::-webkit-search-decoration,
@@ -2906,8 +2771,8 @@ input[type="text"]::-webkit-inner-spin-button {
 input[type="number"],
 input[type="text"] {
     border-radius: var(--BORDER_NORMAL);
-    color: var(--COLOR_ACCENT_TEXT);
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
 
     padding: var(--SPACE_M);
@@ -2933,20 +2798,20 @@ input[type="text"].small {
     input[type="text"]:hover,
     input[type="date"]:hover  {
         border-radius: 4rem;
-        border: 3px solid var(--COLOR_ACCENT_TEXT);
+        border: 3px solid var(--COLOR_PRIMARY);
     }
 }
 input[type="number"]:focus,
 input[type="text"]:focus,
 input[type="date"]:focus  {
     border-radius: 4rem;
-    border: 3px solid var(--COLOR_ACCENT_TEXT);
+    border: 3px solid var(--COLOR_PRIMARY);
 }
 /* Pour les inputs date */
 input[type="date"]{
     width: calc(100% - (var(--SPACE_XS) * 2));
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    color: var(--COLOR_PRIMARY);
     border-radius: var(--BORDER_NORMAL);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
     -webkit-appearance: none;
@@ -2995,20 +2860,20 @@ div.label-input {
     pointer-events: none; /* Pour pouvoir cliquer sur le input qui est sous la div label */
     margin-left: var(--SPACE_S);
 
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     background-color: transparent;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 input:focus,
 input:valid {
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_PRIMARY);
 }
 input:focus + .label-input,
 input:not(:placeholder-shown) + .label-input {
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_PRIMARY);
     margin-left: 0;
     padding: var(--SPACE_XXS);
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_BIG);
     font-weight: var(--FW_BUTTON);
     transform: translateY(-40px) scale(0.8);
@@ -3041,8 +2906,8 @@ input:not(:placeholder-shown) + .label-input {
     appearance: none;
     width: 37px;
     height: 27px;
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    border: 3px solid var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    border: 3px solid var(--COLOR_PRIMARY);
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.2); 
@@ -3052,13 +2917,13 @@ input:not(:placeholder-shown) + .label-input {
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-webkit-slider-thumb:hover{
-        background-color: var(--COLOR_ACCENT_TEXT);
+        background-color: var(--COLOR_PRIMARY);
         transform: scale(1.3);
         border-radius: 0.5rem;
     }
 } 
 .slider input::-webkit-slider-thumb:active{
-    background-color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_PRIMARY);
     transform: scale(1.3);
     border-radius: 0.5rem;
 }
@@ -3072,10 +2937,10 @@ input:not(:placeholder-shown) + .label-input {
 }
 /* La track du slider */
 .slider progress::-webkit-progress-bar {
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);  
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);  
 }
 .slider progress::-webkit-progress-value {
-    background-color: var(--COLOR_ACCENT_TEXT); 
+    background-color: var(--COLOR_PRIMARY); 
     border-radius: var(--BORDER_NORMAL);
     border: 0px;
 }
@@ -3085,8 +2950,8 @@ input:not(:placeholder-shown) + .label-input {
     appearance: none;
     width: 37px;
     height: 27px;
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    border: 2px solid var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    border: 2px solid var(--COLOR_PRIMARY);
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.15);
@@ -3094,7 +2959,7 @@ input:not(:placeholder-shown) + .label-input {
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-moz-range-thumb:hover{
-        background-color: var(--COLOR_ACCENT_TEXT);
+        background-color: var(--COLOR_PRIMARY);
         transform: scale(1.25);
         transition: all ease-out var(--TIME_TRANSITION);
     }
@@ -3104,12 +2969,12 @@ input:not(:placeholder-shown) + .label-input {
     height: 20px;
     appearance: none;
     border-radius: var(--BORDER_NORMAL);
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     overflow: hidden;
     border: none;
 }
 .slider progress::-moz-progress-bar{
-    background-color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_PRIMARY);
     border-radius: var(--BORDER_NORMAL);
 }
 /* le nom du slider */
@@ -3126,14 +2991,14 @@ input:not(:placeholder-shown) + .label-input {
     background-color: var(--COLOR_VERT);
     padding: 0.25rem var(--SPACE_S);
     margin: 0 var(--SPACE_XS);
-    color: var(--COLOR_BACKGROUND);
+    color: var(--COLOR_SURFACE);
     border-radius: var(--BORDER_BIG);
 }
 
 /* --- Style des combobox --- */
 select {
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    color: var(--COLOR_TEXT_PRIMARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    color: var(--COLOR_ON_SURFACE);
     margin: var(--SPACE_XS);
     padding: var(--SPACE_M);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
@@ -3175,19 +3040,19 @@ select#type-coureur-user{
 @media (hover: hover) and (pointer: fine) {
     select:hover {
         border-radius: 4rem;
-        border: 3px solid var(--COLOR_ACCENT_TEXT);
+        border: 3px solid var(--COLOR_PRIMARY);
     }
 }
 select:active {
     border-radius: 4rem;
-    border: 3px solid var(--COLOR_ACCENT_TEXT);
+    border: 3px solid var(--COLOR_PRIMARY);
 }
 select:focus {
     /* Pour enlever une barre de base */
     outline: none;
     border-radius: 4rem;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    border: 2.5px solid var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    border: 2.5px solid var(--COLOR_PRIMARY);
 }
 
 /* --- Pour le bouton plus de données dans ajouter un entraînement --- */
@@ -3196,8 +3061,8 @@ div.form-different-button {
     padding: 0.65rem;
 
     border-radius: var(--BORDER_NORMAL);
-    border: 3px solid var(--COLOR_ACCENT);
-    color: var(--COLOR_ACCENT);
+    border: 3px solid var(--COLOR_PRIMARY);
+    color: var(--COLOR_PRIMARY);
     font-weight: var(--FW_BUTTON);
 
     display: flex;
@@ -3212,24 +3077,23 @@ div.form-different-button {
                 border ease-out var(--TIME_TRANSITION),
                 color ease-out var(--TIME_TRANSITION),
                 border-radius ease-out 0.3s,
-                letter-spacing ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+                letter-spacing ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.form-different-button:hover {
         letter-spacing: 0.6px;
-        border: 3px solid var(--COLOR_ACCENT_HOVER);
+        border: 3px solid color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
         border-radius: 4rem;
-        color: var(--COLOR_ACCENT_HOVER);
+        color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
     }
 }
 div.form-different-button:active {
     letter-spacing: -1px;
     border-radius: 4rem;
-    border: 4px solid var(--COLOR_ACCENT_ACTIVE);
-    color: var(--COLOR_ACCENT_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    border: 4px solid color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
+    color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
 }
+/*ici*/
 
 
 

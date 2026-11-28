@@ -761,7 +761,7 @@ section.container-invite-to-config::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_SURFACE));
+    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -783,21 +783,17 @@ section.container-invite-to-config div.container-button{
     display: flex;
     justify-content: center;
 }
-section.container-invite-to-config div.container-button button{
-    box-shadow: inset 1px 2px 3px rgba(230, 242, 255, 0.35),
-                inset -1px -2px 3px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK); 
-}
 section.container-invite-to-config div.container-button button#ignorer{
-    background-color: var(--COLOR_TERTIARY);
-    color: var(--COLOR_ON_TERTIARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_ON_SURFACE);
 }
 @media (hover: hover) and (pointer: fine) {    
     section.container-invite-to-config div.container-button button#ignorer:hover{
-        background-color:  color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
+        background-color:  color-mix(in srgb, var(--COLOR_SURFACE_CONTAINER) 92%, var(--COLOR_ON_SURFACE) 8%);
     }
 }
 section.container-invite-to-config div.container-button button#ignorer:active{
-    background-color:  color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
+    background-color:  color-mix(in srgb, var(--COLOR_SURFACE_CONTAINER) 88%, var(--COLOR_ON_SURFACE) 12%);
 }
 
 div.visuel-information {
@@ -1543,9 +1539,7 @@ div.toolbar {
         margin-left: calc(var(--SPACE_M) * -1);
         margin-right: calc(var(--SPACE_M) * -1);
         padding: 0 var(--SPACE_M);
-        
-        -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
-        backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+        background-color: var(--COLOR_SURFACE_CONTAINER);
     }
     div.toolbar.not-fixed {
         position: static;
@@ -1583,10 +1577,7 @@ div.toolbar div.container-command {
     align-items: center;
     overflow: hidden;
 
-    background-color: var(--COLOR_GLASSMORPHISM);
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4), 
-                    inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     border-radius: var(--BORDER_BIG);
 
     padding: var(--SPACE_XXS);

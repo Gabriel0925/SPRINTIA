@@ -1,37 +1,4 @@
 :root {
-    /* les "_ON_" c'est la couleur de l'écriture sur la couleur non "_ON_" */
-
-    /*les PRIMARY/SECONDARY/... servent à guider l'oeil vers ce qui compte*/
-    --COLOR_PRIMARY: #a9c7ff; /*bouton valider*/
-    --COLOR_ON_PRIMARY: #003063;
-    --COLOR_PRIMARY_CONTAINER: #5a97f2; /*une version de ma primary mais pour un bloc*/
-    --COLOR_ON_PRIMARY_CONTAINER: #002e60;
-
-    --COLOR_SECONDARY: #b2c7ef; /*filtre, tag, bouton secondaire, icone de navigation*/
-    --COLOR_ON_SECONDARY: #1b3151;
-    --COLOR_SECONDARY_CONTAINER: #334769;
-    --COLOR_ON_SECONDARY_CONTAINER: #a1b6dd;
-
-    --COLOR_TERTIARY: #f6adff; /* pour des elt distinctif */
-    --COLOR_ON_TERTIARY: #540865;
-    --COLOR_TERTIARY_CONTAINER: #c779d4;
-    --COLOR_ON_TERTIARY_CONTAINER: #520563;
-
-    --COLOR_SURFACE: #111319; /*fond de l'app*/
-    --COLOR_ON_SURFACE: #e1e2ea;
-    --COLOR_ON_SURFACE_VARIENT: #c2c6d4;
-
-    --COLOR_SURFACE_CONTAINER: #1d2025; /*pour les cards*/
-    --COLOR_SURFACE_CONTAINER_HIGH: #272a30;
-    --COLOR_SURFACE_CONTAINER_HIGHEST: #32353b;
-
-    --COLOR_OUTLINE: #8c919d;
-
-    --COLOR_ERROR: #ffb4ab; /* pour les bannières d'erreur */
-    --COLOR_ON_ERROR: #690005;
-
-    --COLOR_SHADOW: #000000;
-
     /* ACCENT */
     --COLOR_ACCENT: #5A97F2;
     --COLOR_ACCENT_HOVER: #75a7f0;
@@ -49,7 +16,23 @@
     --COLOR_TEXT_SECONDARY: #BDBDBD;
 
 
-    --COLOR_LAYOUT: rgba(0, 0, 0, 0.6);
+    /* GLASSMORPHISM */
+    --COLOR_GLASSMORPHISM: rgba(43, 45, 46, 0.43);
+    --COLOR_GLASSMORPHISM_HOVER: rgba(255, 255, 255, 0.2);
+    --COLOR_GLASSMORPHISM_ACTIVE: rgba(255, 255, 255, 0.3);
+
+    --BLUR_GLASSMORPHISM_BARS: 14px; /* tab-bars, nav-bar */
+    --SATURATE_GLASSMORPHISM_BARS: 200%;
+
+    --BLUR_GLASSMORPHISM_PANELS: 11px; /* menu flottant */
+    --SATURATE_GLASSMORPHISM_PANELS: 100%;
+
+    --BLUR_GLASSMORPHISM_BUTTON: 8px; /* petit boutons flottants */
+    --SATURATE_GLASSMORPHISM_BUTTON: 150%;
+
+    --BLUR_GLASSMORPHISM_LAYOUT: 6px; /* layouts */
+    --COLOR_LAYOUT: rgba(0, 0, 0, 0.33);
+    --SATURATE_GLASSMORPHISM_LAYOUT: 120%;
 
 
     /* SPRINTIA Analyse */
@@ -257,7 +240,7 @@ i {
     text-decoration: none;
     color: inherit;
     /* Pour les barres de slide (pr Firefox) */
-    scrollbar-color: var(--COLOR_ON_SURFACE_VARIENT) transparent;
+    scrollbar-color: var(--COLOR_TEXT_SECONDARY) transparent;
     scrollbar-width: thin;
     user-select: none;
     -webkit-user-select: none;
@@ -268,15 +251,15 @@ i {
 /* --- Reset du style pour les sliders */
 *::-webkit-scrollbar {width: 6px;}
 *::-webkit-scrollbar-track {background: transparent;}
-*::-webkit-scrollbar-thumb {background: var(--COLOR_ON_SURFACE_VARIENT);}
+*::-webkit-scrollbar-thumb {background: var(--COLOR_TEXT_SECONDARY);}
 
 
 body {
     font-family: var(--FONT_FAMILY); 
     position: relative; /* Pour que les éléments en position 'absolute' respecte les contraintes du body comme le max-width */
     line-height: var(--LINE_HEIGHT_TEXT);
-    background-color: var(--COLOR_SURFACE); 
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_BACKGROUND); 
+    color: var(--COLOR_TEXT_PRIMARY);
     margin: 0 auto;
     max-width: var(--MAX_WIDTH);
     padding: var(--SPACE_M);
@@ -300,7 +283,7 @@ h1{
     font-size: var(--H1);
     font-weight: var(--FW_BOLD);
     line-height: var(--LINE_HEIGHT_TITLE);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin-bottom: var(--SPACE_L);
 }
 h1.patch-note {
@@ -310,7 +293,7 @@ h1.skeleton {
     display: inline-block;
     width: 300px;
     height: 29px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -320,7 +303,7 @@ h2{
     font-size: var(--H2);
     font-weight: var(--FW_BOLD_SMALL);
     line-height: var(--LINE_HEIGHT_TITLE);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin: var(--SPACE_M) 0;
 }
 h2#conserver-data {
@@ -330,7 +313,7 @@ h3{
     font-size: var(--H3);
     font-weight: var(--FW_BOLD_SMALL);
     line-height: var(--LINE_HEIGHT_TITLE);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin: var(--SPACE_M) 0;
 }
 
@@ -341,7 +324,7 @@ p {
 p.text {
     font-weight: normal;
     line-height: var(--LINE_HEIGHT_TEXT);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin: var(--SPACE_M) 0;
 }
 p.text.small {
@@ -356,33 +339,45 @@ strong {font-weight: var(--FW_BOLD);}
 
 
 a.lien {
-    color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_ACCENT);
     cursor: pointer;
     font-weight: var(--FW_BUTTON);
     text-decoration: underline;
+    transition: letter-spacing ease-out var(--TIME_TRANSITION_FAST);
+}
+a.lien.SPRINTIA-analyse {
+    color: var(--COLOR_ANALYSE_START);
 }
 @media (hover: hover) and (pointer: fine) {
     a.lien:hover{
-        color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
+        color: var(--COLOR_ACCENT_HOVER);
+        letter-spacing: 1px;
+    }
+    a.lien.SPRINTIA-analyse:hover {
+        color: var(--COLOR_ANALYSE_START);
     }
 }
 a.lien:active{
-    color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
+    color: var(--COLOR_ACCENT_ACTIVE);
+    letter-spacing: 1px;
+}
+a.lien.SPRINTIA-analyse:active {
+    color: var(--COLOR_ANALYSE_START);
 }
 
 
 div.separation-line {
     width: 100%; 
     height: 2px; 
-    background-color: var(--COLOR_OUTLINE); 
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE); 
     border-radius: var(--BORDER_BIG);
 }
 
 
 button{
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
     border: none;
-    color: var(--COLOR_ON_PRIMARY);
+    color: var(--COLOR_BACKGROUND);
     margin: var(--SPACE_XS);
     padding: var(--SPACE_M);
     border-radius: var(--BORDER_NORMAL);
@@ -403,15 +398,17 @@ button{
     -moz-user-select: none;
     user-select: none;
 
-    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     button:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
+        background-color: var(--COLOR_ACCENT_HOVER);
     }
 }
 button:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
+    background-color: var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 button.table { /* Pour les boutons dans un tableau */
     background-color: transparent;
@@ -421,8 +418,7 @@ button.table { /* Pour les boutons dans un tableau */
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     align-items: center;
-    background-color: var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_PRIMARY);
+    color: var(--COLOR_ACCENT);
     
     font-family: var(--FONT_FAMILY);
     font-weight: var(--FW_BUTTON);
@@ -435,24 +431,21 @@ button.table { /* Pour les boutons dans un tableau */
     -webkit-user-select: none;
     -moz-user-select: none;
     user-select: none;
+
+    transition: color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 button.table.table-supprimer { /* Pour les boutons dans un tableau */
-    background-color: var(--COLOR_ERROR);
-    color: var(--COLOR_ON_ERROR);
+    color: var(--COLOR_RED);
 }
 @media (hover: hover) and (pointer: fine) {
     button.table:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
-    }
-    button.table.table-supprimer:hover{
-        background-color: color-mix(in srgb, var(--COLOR_ERROR) 92%, var(--COLOR_ON_ERROR) 8%);
+        color: var(--COLOR_ACCENT_HOVER);
     }
 }
 button.table:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
-}
-button.table.table-supprimer:active{
-    background-color: color-mix(in srgb, var(--COLOR_ERROR) 88%, var(--COLOR_ON_ERROR) 12%);
+    color: var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 button.size-block { /* Pour les boutons dynamique */
     width: 270px;
@@ -465,16 +458,15 @@ button.size-block.left {
     margin: 0;
 }
 button.supprimer {
-    background-color: var(--COLOR_ERROR);
-    color: var(--COLOR_ON_ERROR);
+    background-color: var(--COLOR_RED);
 }
 @media (hover: hover) and (pointer: fine) {
     button.supprimer:hover {
-        background-color: color-mix(in srgb, var(--COLOR_ERROR) 92%, var(--COLOR_ON_ERROR) 8%);
+        background-color: #fe6d6d;
     }
 }
 button.supprimer:active {
-    background-color: color-mix(in srgb, var(--COLOR_ERROR) 88%, var(--COLOR_ON_ERROR) 12%);
+    background-color: #ff8585;
 }
 
 
@@ -484,8 +476,10 @@ section.header {
     justify-content: center;
     align-items: center;
 
-    background: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4);
 
     margin-bottom: 0;
     position: sticky;
@@ -500,7 +494,7 @@ section.header ul.header-container-items {
     display: flex;
     align-items: center;
     pointer-events: all;
-    gap: var(--SPACE_XS);
+    gap: 0.15rem;
     margin: 0.4rem 0;
 
     border-radius: 1.50rem;
@@ -512,7 +506,7 @@ section.header ul.header-container-items li.header-items{
     justify-content: center;
     background-color: transparent;
 
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-size: var(--P);
     border-radius: var(--BORDER_NORMAL);
     width: 145px;
@@ -523,27 +517,32 @@ section.header ul.header-container-items li.header-items{
     -moz-user-select: none;
     user-select: none;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION);
 }
 section.header ul.header-container-items li.header-items.selected{
-    background-color: var(--COLOR_PRIMARY_CONTAINER);
-    color: var(--COLOR_ON_PRIMARY_CONTAINER);
+    background: var(--COLOR_GLASSMORPHISM_HOVER);
+}
+section.header ul.header-container-items:has(li.header-items:not(.selected):active) li.header-items.selected{
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 @media (hover: hover) and (pointer: fine) {
     section.header ul.header-container-items li.header-items:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(1.015);
     }
-    section.header ul.header-container-items li.header-items.selected:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
-        color: var(--COLOR_ON_PRIMARY_CONTAINER);
+    section.header ul.header-container-items:has(li.header-items:not(.selected):hover) li.header-items.selected{
+        background-color: transparent;
+        box-shadow: none;
+        color: var(--COLOR_TEXT_PRIMARY);
     }
 }
 section.header ul.header-container-items li.header-items:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-}
-section.header ul.header-container-items li.header-items.selected:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
-    color: var(--COLOR_ON_PRIMARY_CONTAINER);
+    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(1.015);
 }
 section.header ul.header-container-items li.header-items.point-bleu-header{
     position: relative;
@@ -559,7 +558,7 @@ section.header ul.header-container-items li.header-items.point-bleu-header::befo
     margin-top: var(--SPACE_S);
     margin-right: 2.25rem;
 
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
     border-radius: 50%;
 }
 
@@ -582,17 +581,30 @@ section.tab-bars {
 }
 section.tab-bars ul.tab-bars-container-items{
     display: flex;
-    max-width: fit-content;
+    max-width: 480px;
     height: 64px;
     flex-grow: 1;
 
-    background: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     border-radius: 2rem;
     padding: var(--SPACE_XXS);
     gap: var(--SPACE_XXS);
     pointer-events: all;
+    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+}
+@media (hover: hover) and (pointer: fine) {
+    section.tab-bars ul.tab-bars-container-items:hover{
+        transform: scale(var(--SCALE_SUP));
+    }
+}
+section.tab-bars ul.tab-bars-container-items:active{
+    transform: scale(var(--SCALE_SUP));
 }
 section.tab-bars ul.tab-bars-container-items li.tab-bars-items{
     display: flex;
@@ -600,32 +612,43 @@ section.tab-bars ul.tab-bars-container-items li.tab-bars-items{
     justify-content: center;
     text-align: center;
     border-radius: var(--BORDER_BIG);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     overflow: hidden;
-    width: 75px;
+    width: 50px;
+    flex-grow: 1;
     -webkit-user-select: none;
     -moz-user-select: none;
     user-select: none;
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
-}
-section.tab-bars ul.tab-bars-container-items li.tab-bars-items.selected{
-    background-color: var(--COLOR_PRIMARY_CONTAINER);
-    color: var(--COLOR_ON_PRIMARY_CONTAINER);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.tab-bars ul.tab-bars-container-items li.tab-bars-items:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(1.06);
     }
-    section.tab-bars ul.tab-bars-container-items li.tab-bars-items.selected:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 92%, var(--COLOR_ON_PRIMARY_CONTAINER) 8%);
+    section.tab-bars ul.tab-bars-container-items:has(li.tab-bars-items:not(.selected):hover) li.tab-bars-items.selected{
+        background-color: transparent;
+        box-shadow: none;
+        color: var(--COLOR_TEXT_PRIMARY);
     }
 }
 section.tab-bars ul.tab-bars-container-items li.tab-bars-items:active{
-    background: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(1.06);
+}
+section.tab-bars ul.tab-bars-container-items li.tab-bars-items.selected{
+    background: var(--COLOR_GLASSMORPHISM_HOVER);
 }
 section.tab-bars ul.tab-bars-container-items li.tab-bars-items.selected:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 88%, var(--COLOR_ON_PRIMARY_CONTAINER) 12%);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+}
+section.tab-bars ul.tab-bars-container-items:has(li.tab-bars-items:not(.selected):active) li.tab-bars-items.selected{
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.tab-bars ul.tab-bars-container-items li.tab-bars-items.point-bleu-tab-bars{
     position: relative;
@@ -639,9 +662,9 @@ section.tab-bars ul.tab-bars-container-items li.tab-bars-items.point-bleu-tab-ba
     width: 6px;
     height: 6px;
     margin-top: var(--SPACE_S);
-    margin-right: 0.82rem;
+    margin-right: 0.9rem;
 
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
     border-radius: 50%;
 }
 section.tab-bars ul.tab-bars-container-items li.tab-bars-items i{
@@ -684,8 +707,11 @@ div.container-logo-dynamique div.logo-dynamique {
     height: 65px;
     border-radius: var(--BORDER_BIG);
     
-    background-color: var(--COLOR_SECONDARY_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
+    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     pointer-events: none;
     transition: transform ease-out 0.6s,
@@ -693,11 +719,11 @@ div.container-logo-dynamique div.logo-dynamique {
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-logo-dynamique div.logo-dynamique:hover {
-        background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 92%, var(--COLOR_ON_SECONDARY_CONTAINER) 8%);
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
     }
 }
 div.container-logo-dynamique div.logo-dynamique:active {
-    background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 88%, var(--COLOR_ON_SECONDARY_CONTAINER) 12%);
+    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
 }
 @keyframes animation_logo_dynamique {
     0% {transform: scale(0) translateY(-300px);}
@@ -736,7 +762,7 @@ section.container-invite-to-config::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
+    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_BACKGROUND));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -751,24 +777,32 @@ section.container-invite-to-config div.icone i{
 section.container-invite-to-config p.information{
     margin: var(--SPACE_M) 0;
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     text-align: center;
 }
 section.container-invite-to-config div.container-button{
     display: flex;
     justify-content: center;
 }
+section.container-invite-to-config div.container-button button{
+    box-shadow: inset 1px 2px 3px rgba(230, 242, 255, 0.35),
+                inset -1px -2px 3px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK); 
+}
 section.container-invite-to-config div.container-button button#ignorer{
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_BUTTON)) saturate(var(--SATURATE_GLASSMORPHISM_BUTTON));
+    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_BUTTON)) saturate(var(--SATURATE_GLASSMORPHISM_BUTTON));
+    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 @media (hover: hover) and (pointer: fine) {    
     section.container-invite-to-config div.container-button button#ignorer:hover{
-        background-color:  color-mix(in srgb, var(--COLOR_SURFACE_CONTAINER) 92%, var(--COLOR_ON_SURFACE) 8%);
+        background-color: var(--COLOR_GLASSMORPHISM_HOVER);
     }
 }
 section.container-invite-to-config div.container-button button#ignorer:active{
-    background-color:  color-mix(in srgb, var(--COLOR_SURFACE_CONTAINER) 88%, var(--COLOR_ON_SURFACE) 12%);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
 }
 
 div.visuel-information {
@@ -785,7 +819,7 @@ div.visuel-information h3{
     text-align: center;
 }
 div.visuel-information p{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     text-align: center;
 }
 
@@ -808,7 +842,7 @@ section.segmented-button#segmented-button-niveau-course {
     margin-top: var(--SPACE_L);
 }
 section.segmented-button div.segmented-button-button {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_SMALL);
     cursor: pointer;
@@ -825,28 +859,33 @@ section.segmented-button div.segmented-button-button {
     -moz-user-select: none;
     user-select: none;
 
-    transition: border-radius ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                color ease-out var(--TIME_TRANSITION),
+                border-radius ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.segmented-button div.segmented-button-button:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.segmented-button div.segmented-button-button:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 section.segmented-button div.segmented-button-button.actif {
-    background-color: var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_BACKGROUND);
     border-radius: var(--BORDER_BIG);
 }
 @media (hover: hover) and (pointer: fine) {
     section.segmented-button div.segmented-button-button.actif:hover {
-        background-color: var(--COLOR_PRIMARY);
+        background-color: var(--COLOR_ACCENT);
     }
 }
 section.segmented-button div.segmented-button-button.actif:active {
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
+    transform: scale(1);
 }
 
 
@@ -864,14 +903,16 @@ section.container-change-periode i{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: 50%;
     font-size: var(--H3);
 
     cursor: pointer;
     pointer-events: all;
-    transition: opacity ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                opacity ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 section.container-change-periode i.stop{
     opacity: 0.5;
@@ -880,11 +921,12 @@ section.container-change-periode i.stop{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-change-periode i:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-change-periode i:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-change-periode p.date-periode{
     font-size: var(--P_SMALL);
@@ -894,7 +936,7 @@ section.container-change-periode p.date-periode{
     text-align: center;
 }
 section.container-change-periode p.date-periode.skeleton{
-    background-color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -927,7 +969,7 @@ div.carousel div.carousel-content a:nth-child(1) {
     margin-left: 0;
 }
 div.carousel div.card-tool {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_XS);
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
@@ -939,16 +981,18 @@ div.carousel div.card-tool {
     width: 240px;
     height: fit-content;
     overflow: hidden;
-    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.carousel div.card-tool:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
         transform: translateY(-5px);
     }
 }
 div.carousel div.card-tool:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 div.carousel div.card-tool div.icone{
     display: flex;
@@ -961,16 +1005,16 @@ div.carousel div.card-tool div.icone i{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SECONDARY_CONTAINER);
-    color: var(--COLOR_ON_SECONDARY_CONTAINER);
+    background-color: var(--COLOR_ACCENT);
     border-radius: var(--BORDER_NORMAL);
     min-width: 60px;
     min-height: 60px;
     font-size: 2.25rem;
+    color: var(--COLOR_BACKGROUND);
 }
 div.carousel div.card-tool div.icone p.title{
     margin: auto 0;
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-weight: var(--FW_BUTTON);
     font-size: 1.1rem;
     
@@ -983,7 +1027,7 @@ div.carousel div.card-tool div.icone p.title{
 div.carousel div.card-tool p{
     font-size: var(--P_SMALL);
     margin-top: 0.75rem;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 
     display: -webkit-box;
     -webkit-box-orient: vertical; 
@@ -1013,7 +1057,7 @@ section.container-workout-cards.skeleton {
     display: inline-block;
     width: 100%;
     height: 280px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     margin: 0;
@@ -1023,7 +1067,7 @@ section.container-workout-cards.skeleton {
     animation: skeleton_animation 1s ease-out infinite;
 }
 section.container-workout-cards div.cards-history-workout {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     min-height: 160px;
     overflow: hidden;
@@ -1034,15 +1078,17 @@ section.container-workout-cards div.cards-history-workout {
     cursor: pointer;
 
 
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_TRANSITION_FAST),
+                background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-workout-cards div.cards-history-workout:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-workout-cards div.cards-history-workout:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-workout-cards div.cards-history-workout a {
     display: flex;
@@ -1054,12 +1100,12 @@ section.container-workout-cards div.cards-history-workout div.data-workout-colum
     flex-direction: column;
 }
 section.container-workout-cards div.cards-history-workout div.data-workout-column p{
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.container-workout-cards div.cards-history-workout div.data-workout-column p.name-workout{
     font-weight: var(--FW_BOLD_SMALL);
     font-size: var(--H3);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -1068,7 +1114,7 @@ section.container-workout-cards div.cards-history-workout div.data-workout-colum
     padding: var(--SPACE_XXS);
 }
 section.container-workout-cards div.cards-history-workout div.data-workout-column p.sport-date-workout{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--P_SMALL);
     padding: 0 var(--SPACE_XXS);
 }
@@ -1086,14 +1132,15 @@ div.container-data-resume-workout p{
 }
 div.container-data-resume-workout p.duree-workout{
     font-weight: var(--FW_BOLD);
-    border-right: 2px solid var(--COLOR_OUTLINE);
+    color: var(--COLOR_ACCENT_TEXT);
+    border-right: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 div.container-data-resume-workout p.charge-workout{
     font-weight: var(--FW_BUTTON);
 }
 div.container-data-resume-workout p.charge-workout small{
     font-weight: normal;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin-left: var(--SPACE_XS);
     font-size: var(--P_SMALL);
     margin-top: 10px;
@@ -1128,43 +1175,53 @@ section.container-block.with-container-global-zone {
     }
 }
 section.container-block div.container-block-data {
-    border-top: 2px solid var(--COLOR_OUTLINE);
+    border-top: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
     padding: var(--SPACE_XXS);
     min-width: 150px;
     flex: 1;
 }
 section.container-block div.container-block-data.cliquable {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     border: none;
     padding: var(--SPACE_S);
 
     cursor: pointer;
-    transition: background-color var(--TIME_TRANSITION) ease-out;
+    transition: background-color var(--TIME_TRANSITION) ease-out,
+                transform var(--TIME_TRANSITION_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
    section.container-block div.container-block-data.cliquable:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-block div.container-block-data.cliquable:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
+}
+section.container-block div.container-block-data.blue-outline {
+    border: 2px solid var(--COLOR_ACCENT);
+    border-radius: var(--BORDER_BIG);
+    padding: var(--SPACE_S);
 }
 section.container-block div.container-block-data p.container-block-data-header{    
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 section.container-block div.container-block-data p.container-block-data-data{    
     font-size: var(--H2);
     font-weight: var(--FW_BUTTON);
     text-align: left;
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
+}
+section.container-block div.container-block-data.blue-outline p.container-block-data-data{
+    margin-top: var(--SPACE_XS);
 }
 section.container-block div.container-block-data p.container-block-data-data.skeleton{
     display: inline-block;
     width: 40px;
     height: 18px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: var(--SPACE_XXS);
@@ -1175,7 +1232,7 @@ section.container-block div.container-block-data p.container-block-data-data spa
     display: inline-block;
     width: 40px;
     height: 18px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: var(--SPACE_XXS);
@@ -1185,7 +1242,7 @@ section.container-block div.container-block-data p.container-block-data-data spa
 section.container-block div.container-block-data p.container-block-data-data small{    
     font-size: var(--P_SMALL);
     text-align: left;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin-left: 0.35rem;
 }
 
@@ -1196,8 +1253,8 @@ textarea {
     height: 150px;
     min-height: 150px;
     max-height: 700px;
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_ACCENT_TEXT);
     border-radius: var(--BORDER_NORMAL);
     padding: var(--SPACE_S);
     font-size: var(--P);
@@ -1217,23 +1274,25 @@ textarea#description-user {
 }
 @media (hover: hover) and (pointer: fine) {
     textarea:hover{
-        border: 3px solid var(--COLOR_PRIMARY);
+        border: 3px solid var(--COLOR_ACCENT_TEXT);
     }
 }
 textarea:focus {
     outline: none;
-    border: 3px solid var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    border: 3px solid var(--COLOR_ACCENT_TEXT);
 }
 textarea::placeholder {
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 button.analyse {
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_ON_TERTIARY);
-    background-color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_BACKGROUND);
+    background-color: var(--COLOR_ACCENT);
     overflow: hidden;
+    box-shadow: 0 0 10px var(--COLOR_ACCENT);
     position: relative;
 
     width: 100%;
@@ -1241,11 +1300,14 @@ button.analyse {
 }
 @media (hover: hover) and (pointer: fine) {
     button.analyse:hover {
-        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
+        background-color: var(--COLOR_ACCENT_HOVER);
+        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
     }
 }
 button.analyse:active {
-    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
+    background-color: var(--COLOR_ACCENT_ACTIVE);
+    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 button.analyse#analyse_entrainement {
     margin-bottom: var(--SPACE_L); 
@@ -1289,7 +1351,7 @@ section.container-widget-progression a {
     width: 100%;
 }
 section.container-widget-progression div.widget-charge-entrainement {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     padding: var(--SPACE_S);
 
@@ -1300,15 +1362,17 @@ section.container-widget-progression div.widget-charge-entrainement {
     cursor: pointer;
     overflow: hidden;
 
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.widget-charge-entrainement:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-widget-progression div.widget-charge-entrainement:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header{
     display: flex;
@@ -1317,7 +1381,7 @@ section.container-widget-progression div.widget-charge-entrainement div.widget-c
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header p.widget-charge-entrainement-header-title{
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-weight: var(--FW_BUTTON);
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i{
@@ -1325,7 +1389,7 @@ section.container-widget-progression div.widget-charge-entrainement div.widget-c
     margin-left: auto;
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i#icon-card{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin-left: 0;
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-score{
@@ -1337,7 +1401,7 @@ section.container-widget-progression div.widget-charge-entrainement p.widget-cha
     display: inline-block;
     width: 60px;
     height: 30px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -1346,20 +1410,20 @@ section.container-widget-progression div.widget-charge-entrainement p.widget-cha
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-score small{
     font-weight: var(--FW_REGULAR);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     align-items: baseline;
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-statut{
     font-size: var(--H3);
     font-weight: var(--FW_BOLD);
-    color: var(--COLOR_SECONDARY);
+    color: var(--COLOR_ACCENT_TEXT);
     margin-top: var(--SPACE_S);
 }
 section.container-widget-progression div.widget-charge-entrainement p.widget-charge-entrainement-statut.skeleton{
     display: inline-block;
     width: 160px;
     height: 26px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: calc(var(--SPACE_S) * -1);
@@ -1380,7 +1444,7 @@ section.container-widget-progression section.container-small-widget {
     gap: var(--SPACE_L);
 }
 section.container-widget-progression div.small-widget {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
     height: 100%;
@@ -1392,18 +1456,20 @@ section.container-widget-progression div.small-widget {
     -moz-user-select: none;
     user-select: none;
 
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_TRANSITION_FAST),
+                background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.small-widget:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-widget-progression div.small-widget:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-widget-progression div.small-widget i {
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--H1);
 }
 section.container-widget-progression div.small-widget p.small-widget-title{
@@ -1413,7 +1479,7 @@ section.container-widget-progression div.small-widget p.small-widget-title{
     line-clamp: 2;
     overflow: hidden;
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-weight: var(--FW_BUTTON);
     margin-top: var(--SPACE_XS);
 }
@@ -1429,7 +1495,7 @@ section.container-widget-progression div.small-widget p.small-widget-data span.s
     display: inline-block;
     width: 60px;
     height: 30px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-bottom: calc(var(--SPACE_XXS) * -1);
@@ -1439,7 +1505,7 @@ section.container-widget-progression div.small-widget p.small-widget-data span.s
 section.container-widget-progression div.small-widget p.small-widget-data small{
     font-weight: var(--FW_REGULAR);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     align-items: baseline;
 }
 @media (max-width: 454px) {
@@ -1457,7 +1523,7 @@ div.container-avatar {
     margin: var(--SPACE_M) 0;
 }
 div.container-avatar.skeleton {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_BIG);
     min-height: 225px;
     overflow: hidden;
@@ -1490,9 +1556,10 @@ div.toolbar {
         /* par exemple -> 24px*-1 = -24px, c'est logique */
         margin-left: calc(var(--SPACE_M) * -1);
         margin-right: calc(var(--SPACE_M) * -1);
-        margin-top: calc(var(--SPACE_M) * -1);
         padding: 0 var(--SPACE_M);
-        background-color: var(--COLOR_SURFACE_CONTAINER);
+        
+        -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+        backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
     }
     div.toolbar.not-fixed {
         position: static;
@@ -1505,11 +1572,11 @@ div.toolbar h1{
     padding: var(--SPACE_XS) 0;
 }
 div.toolbar p.detail-entrainement{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--P);
 }
 div.toolbar p.detail-entrainement strong{
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-size: var(--H3);
     font-weight: var(--FW_BOLD_SMALL);
 }
@@ -1518,7 +1585,7 @@ div.toolbar p.detail-entrainement span.skeleton{
     display: inline-block;
     width: 125px;
     height: 24px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1530,7 +1597,10 @@ div.toolbar div.container-command {
     align-items: center;
     overflow: hidden;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    background-color: var(--COLOR_GLASSMORPHISM);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4), 
+                    inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
     border-radius: var(--BORDER_BIG);
 
     padding: var(--SPACE_XXS);
@@ -1538,18 +1608,21 @@ div.toolbar div.container-command {
     gap: var(--SPACE_XS);
     flex-shrink: 0;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 div.toolbar div.container-command.display-none {
     display: none;
 }
 @media (hover: hover) and (pointer: fine) {
     div.toolbar div.container-command:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+        background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(var(--SCALE_MAX));
     }
 }
 div.toolbar div.container-command:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX));
 }
 div.toolbar div.container-command i{
     display: flex;
@@ -1564,7 +1637,7 @@ div.toolbar div.container-command i{
     flex-shrink: 0;
 }
 div.toolbar div.container-command i.icon_supprimer{
-    color: var(--COLOR_ERROR);
+    color: var(--COLOR_RED);
 }
 
 
@@ -1578,8 +1651,12 @@ div.menu-many-action {
     position: absolute;
     right: 0;
 
-    background: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_PANELS)) blur(var(--BLUR_GLASSMORPHISM_PANELS));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     margin-top: var(--SPACE_M);
     margin-right: var(--SPACE_L);
@@ -1597,6 +1674,9 @@ div.menu-many-action.open {
     transform: translate(0, -22px) scale(1);
     transition: all ease-out 0.21s;
 }
+div.menu-many-action.open:active {
+    transform: translate(0, -22px) scale(var(--SCALE_SUP));
+}
 div.menu-many-action li {
     border-radius: var(--BORDER_NORMAL);
     padding: var(--SPACE_XS);
@@ -1609,7 +1689,7 @@ div.menu-many-action li {
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 div.menu-many-action li#button-supprimer {
-    color: var(--COLOR_ERROR);
+    color: var(--COLOR_RED);
 }
 div.menu-many-action.open li {
     animation: animation_menu_li 0.4s ease-out backwards; /* backwards c'est pour que l'animation commence à sa position initiale */
@@ -1631,11 +1711,13 @@ div.menu-many-action.open li:nth-child(5) {
 }
 @media (hover: hover) and (pointer: fine) {
     div.menu-many-action li:hover {
-        background: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(1.06);
     }
 }
 div.menu-many-action li:active{
-    background: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(1.06);
 }
 div.menu-many-action li i{
     margin-right: var(--SPACE_XXS);
@@ -1652,30 +1734,30 @@ section.resume-stats-workout div.container-data{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--SPACE_M);
-    border-bottom: 2px solid var(--COLOR_OUTLINE);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
     padding-bottom: var(--SPACE_XS);
 }
 section.resume-stats-workout div.container-data div.data{
     padding: var(--SPACE_XS) 0;
-    border-top: 2px solid var(--COLOR_OUTLINE);
+    border-top: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 section.resume-stats-workout div.container-data div.data p.title-data{
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 section.resume-stats-workout div.container-data div.data p.value-data{
     display: flex;
     align-items: baseline;
     font-size: var(--H2);
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.resume-stats-workout div.container-data div.data p.value-data.skeleton,
 section.resume-stats-workout div.container-data div.data p.value-data span.skeleton{
     display: inline-block;
     width: 95px;
     height: 25px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1684,11 +1766,12 @@ section.resume-stats-workout div.container-data div.data p.value-data span.skele
 }
 section.resume-stats-workout div.container-data div.data p.value-data#duree{
     font-weight: var(--FW_BOLD);
+    color: var(--COLOR_ACCENT_TEXT);
 }
 section.resume-stats-workout div.container-data div.data p.value-data small{
     font-size: var(--P_SMALL);
     font-weight: normal;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin-left: var(--SPACE_XS);
 }
 
@@ -1716,11 +1799,11 @@ section.resume-stats-workout div.data-rpe div.container-value-rpe div.value{
     border-radius: 50%;
     font-size: var(--H2);
     font-weight: var(--FW_BOLD_SMALL);
-    background: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_SURFACE);
+    background: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_BACKGROUND);
 }
 section.resume-stats-workout div.data-rpe div.container-value-rpe div.skeleton{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     overflow: hidden;
     color: transparent !important;
     animation: skeleton_animation 1s ease-out infinite;
@@ -1733,7 +1816,7 @@ section.resume-stats-workout div.data-rpe div.container-value-rpe div.descriptio
     display: inline-block;
     width: 110px;
     height: 40px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1759,7 +1842,7 @@ section.container-data-plus-entrainement {
 
 
 div.container-rehydratation {
-    background-color:var(--COLOR_SURFACE_CONTAINER);
+    background-color:var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_XS);
     border-radius: var(--BORDER_NORMAL);
 
@@ -1778,20 +1861,21 @@ div.container-rehydratation i.icon_info{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SECONDARY);
-    color: var(--COLOR_ON_SECONDARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     padding: var(--SPACE_XS);
     border-radius: 50%;
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-rehydratation i.icon_info:hover{
-        background-color: color-mix(in srgb, var(--COLOR_SECONDARY) 92%, var(--COLOR_ON_SECONDARY) 8%);
+        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     }
 }
 div.container-rehydratation i.icon_info:active{
-    background-color: color-mix(in srgb, var(--COLOR_SECONDARY) 88%, var(--COLOR_ON_SECONDARY) 12%);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_SMALL));
 }
 div.container-rehydratation p.value{
     margin-left: var(--SPACE_XS);
@@ -1803,7 +1887,7 @@ div.container-rehydratation p.value span.skeleton{
     display: inline-block;
     width: 80px;
     height: 33px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-bottom: calc(var(--SPACE_XXS) * -1);
@@ -1813,7 +1897,7 @@ div.container-rehydratation p.value span.skeleton{
 div.container-rehydratation p.value small{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 
 
@@ -1856,7 +1940,7 @@ div.zone-coach::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
+    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_BACKGROUND));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -1871,7 +1955,7 @@ div.zone-coach p.title.skeleton{
     display: inline-block;
     width: 160px;
     height: 30px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -1881,7 +1965,7 @@ div.zone-coach p.title span.indicateur{
     display: block;
     width: 18px;
     height: 18px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: 50%;
 }
 div.zone-coach p.title span.indicateur.reposer{
@@ -1900,7 +1984,7 @@ div.zone-coach p.zone-coach-interpretation.skeleton {
     display: inline-block;
     width: 100%;
     height: 68px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -1910,9 +1994,10 @@ div.zone-coach button {
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_ON_TERTIARY);
-    background-color: var(--COLOR_TERTIARY);
-
+    color: var(--COLOR_BACKGROUND);
+    
+    box-shadow: 0 0 10px var(--COLOR_ACCENT);
+    background-color: var(--COLOR_ACCENT);
     overflow: hidden;
     position: relative;
 
@@ -1920,17 +2005,22 @@ div.zone-coach button {
 }
 @media (hover: hover) and (pointer: fine) {
     div.zone-coach button:hover {
-        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
+        background-color: var(--COLOR_ACCENT_HOVER);
+        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
     }
 }
 div.zone-coach button:active {
-    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
+    background-color: var(--COLOR_ACCENT_ACTIVE);
+    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 
 
 /* --- Fenetre pour SPRITNIA Analyse --- */
 section.background-SPRINTIA-analyse {
     background-color: var(--COLOR_LAYOUT);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_LAYOUT)) blur(var(--BLUR_GLASSMORPHISM_LAYOUT));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_LAYOUT)) blur(var(--BLUR_GLASSMORPHISM_LAYOUT));
 
     display: none;
     justify-content: center;
@@ -1946,9 +2036,14 @@ section.background-SPRINTIA-analyse {
     z-index: 20000;
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse {
-    background-color: var(--COLOR_SURFACE);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background-color: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+
     border-radius: var(--BORDER_BIG);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     display: none;
     flex-direction: column;
@@ -1977,8 +2072,9 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPR
     font-weight: var(--FW_BOLD);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head i{
-    background-color: var(--COLOR_SECONDARY_CONTAINER);
-    color: var(--COLOR_ON_SECONDARY_CONTAINER);
+    background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
     font-size: var(--H1);
     border-radius: 50%;
 
@@ -1993,16 +2089,16 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPR
 }
 @media (hover: hover) and (pointer: fine) {
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head i:hover{
-        background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 92%, var(--COLOR_ON_SECONDARY_CONTAINER) 8%);
+        background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
     }
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head i:active{
-    background-color: color-mix(in srgb, var(--COLOR_SECONDARY_CONTAINER) 88%, var(--COLOR_ON_SECONDARY_CONTAINER) 12%);
+    background-color: rgba(255, 255, 255, 0.36);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse p.explanation-analyse {
     font-size: var(--P_SMALL);
     margin: var(--SPACE_XS) 0;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse {
     display: grid;
@@ -2015,8 +2111,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
     padding: var(--SPACE_M);
     flex-grow: 1;
     display: -webkit-box;
-    background-color: var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_ANALYSE_START);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
     line-clamp: 1;
@@ -2024,42 +2119,45 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
     overflow: hidden;
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.unselected#copy{
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_ON_SURFACE);
-    opacity: 0.8;
+    background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    color: var(--COLOR_TEXT_PRIMARY);
+    opacity: 0.7;
     cursor: no-drop;
     pointer-events: none;
 }
+section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button:active{
+    transform: scale(1);
+}
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#button-open-ia{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+    -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 @media (hover: hover) and (pointer: fine) {
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#button-open-ia:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+        background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
     }
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#button-open-ia:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: rgba(255, 255, 255, 0.36);
 }
 /*quand le user à copié le prompt on lui montre que désormais il peut ouvrir son IA*/
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia{
-    background-color: var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_ANALYSE_START);
+    -webkit-backdrop-filter: blur(0) saturate(0);
+    backdrop-filter: blur(0) saturate(0);
+    color: var(--COLOR_BACKGROUND);
 }
 @media (hover: hover) and (pointer: fine) {
-    section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
-    }
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
+        background-color: var(--COLOR_ANALYSE_END);
     }
-}
-section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
+    background-color: var(--COLOR_ANALYSE_END);
 }
 
 
@@ -2095,8 +2193,8 @@ section.container-round-input div.round-input-item{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_TEXT_PRIMARY);
     text-align: center;
     font-size: 1.15rem;
 
@@ -2109,7 +2207,10 @@ section.container-round-input div.round-input-item{
 
     transition: background-color ease-out var(--TIME_TRANSITION),
                 color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION);
+                border-radius ease-out var(--TIME_TRANSITION),
+                outline ease-out var(--TIME_TRANSITION),
+                font-weight ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 section.container-round-input div.round-input-item.duree p{
     font-size: var(--H1);
@@ -2120,25 +2221,23 @@ section.container-round-input div.round-input-item.sport{
 section.container-round-input div.round-input-item.sport i{
     font-size: 2.3rem;
 }
-section.container-round-input div.round-input-item.selected{
-    background-color: var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_PRIMARY);
-    border-radius: 50%;
-    font-weight: var(--FW_BUTTON);
-}
 @media (hover: hover) and (pointer: fine) {
     section.container-round-input div.round-input-item:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
     section.container-round-input div.round-input-item.selected:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
+        background-color: var(--COLOR_ACCENT);
     }
 }
 section.container-round-input div.round-input-item:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
-section.container-round-input div.round-input-item.selected:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
+section.container-round-input div.round-input-item.selected{
+    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_BACKGROUND);
+    border-radius: 50%;
+    font-weight: var(--FW_BUTTON);
 }
 @media (max-width: 732px) {
     section.item-workout-day {
@@ -2160,11 +2259,11 @@ section.container-workout-generate section.label-workout-day {
     align-items: center;
     justify-content: space-between;
     padding: var(--SPACE_M) 0;
-    border-bottom: 2px solid var(--COLOR_OUTLINE);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 section.container-workout-generate section.label-workout-day.without-border {
     padding-bottom: 0;
-    border-bottom: 0px solid var(--COLOR_OUTLINE);
+    border-bottom: 0px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 section.container-workout-generate section.label-workout-day p.text-label{
     font-size: var(--H3);
@@ -2172,25 +2271,24 @@ section.container-workout-generate section.label-workout-day p.text-label{
 section.container-workout-generate section.label-workout-day p.text-label.phase-recuperation{
     padding: var(--SPACE_XXS) 0;
     padding-left: var(--SPACE_S);
-    border-left: 5px solid var(--COLOR_SECONDARY_CONTAINER);
+    border-left: 5px solid var(--COLOR_TEXT_SECONDARY);
 }
 section.container-workout-generate section.label-workout-day p.text-label.phase-effort{
     padding: var(--SPACE_XXS) 0;
     padding-left: var(--SPACE_S);
-    border-left: 5px solid var(--COLOR_PRIMARY_CONTAINER);
+    border-left: 5px solid var(--COLOR_ACCENT_TEXT);
 }
 section.container-workout-generate section.label-workout-day p.instruction-label{
     font-size: var(--P);
     padding: var(--SPACE_XS);
 
-    background-color: var(--COLOR_PRIMARY_CONTAINER);
-    color: var(--COLOR_ON_PRIMARY_CONTAINER);
+    background-color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_BACKGROUND);
     border-radius: var(--BORDER_BIG);
     font-weight: var(--FW_BUTTON);
 }
 section.container-workout-generate section.label-workout-day p.instruction-label.phase-recuperation{
-    background-color: var(--COLOR_SECONDARY_CONTAINER);
-    color: var(--COLOR_ON_SECONDARY_CONTAINER);
+    background-color: var(--COLOR_TEXT_SECONDARY);
 }
 
 section.container-workout-generate section.fractionne-workout-day {
@@ -2198,7 +2296,7 @@ section.container-workout-generate section.fractionne-workout-day {
     flex-direction: column;
     gap: var(--SPACE_XS);
     padding: var(--SPACE_S) 0;
-    border-bottom: 2px solid var(--COLOR_OUTLINE);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 section.container-workout-generate section.fractionne-workout-day p.nb-repetitions{
     font-size: var(--H3);
@@ -2212,10 +2310,10 @@ section.container-workout-generate section.fractionne-workout-day div.container-
     font-weight: var(--FW_BUTTON);
 }
 section.container-workout-generate section.fractionne-workout-day div.container-structure p.duree-repetition{
-    border-left: 5px solid var(--COLOR_PRIMARY_CONTAINER);
+    border-left: 5px solid var(--COLOR_ACCENT_TEXT);
 }
 section.container-workout-generate section.fractionne-workout-day div.container-structure p.duree-recuperation{
-    border-left: 5px solid var(--COLOR_SECONDARY_CONTAINER);
+    border-left: 5px solid var(--COLOR_TEXT_SECONDARY);
 }
 
 
@@ -2249,7 +2347,7 @@ div#map.map-fullscreen {
     margin: 0 !important;
     opacity: 1 !important;
 
-    background-color: var(--COLOR_SURFACE) !important;
+    background-color: var(--COLOR_BACKGROUND) !important;
     touch-action: none; /* pr empecher le zoom sur la carte on désactive le tactile quand la carte est en plein écran */
 }
 
@@ -2276,10 +2374,14 @@ div.my-control i {
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background-color: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BUTTON)) blur(var(--BLUR_GLASSMORPHISM_BUTTON));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BUTTON)) blur(var(--BLUR_GLASSMORPHISM_BUTTON));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-size: var(--H2);
     border-radius: 50%;
 
@@ -2289,15 +2391,17 @@ div.my-control i {
     padding: var(--SPACE_XS);
 
     transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION_FAST);
+                color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.my-control i:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        transform: scale(var(--SCALE_MAX));
     }
 }
 div.my-control i:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX));
 }
 
 
@@ -2377,8 +2481,9 @@ section.container-etudes-scientifiques a{
     padding: var(--SPACE_S);
     padding-bottom: var(--SPACE_M);
     border-radius: 0;
-    border-bottom: 2px solid var(--COLOR_OUTLINE);
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques{
     display: flex;
@@ -2389,11 +2494,12 @@ section.container-etudes-scientifiques div.etudes-scientifiques{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-etudes-scientifiques a:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 section.container-etudes-scientifiques a:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-etudes-scientifiques div.etudes-scientifiques div.header{
     display: flex;
@@ -2403,23 +2509,23 @@ section.container-etudes-scientifiques div.etudes-scientifiques div.header{
 section.container-etudes-scientifiques div.etudes-scientifiques div.header p.title{
     font-size: var(--H3);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques div.header i{
     font-size: var(--H2);
-    color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_ACCENT);
     margin-left: auto;
     transform: rotate(318deg);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques p.date{
     font-size: var(--P_SMALL);
     font-weight: var(--FW_REGULAR);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin: var(--SPACE_XXS) 0;
 }
 section.container-etudes-scientifiques div.etudes-scientifiques p.description{
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 @media (max-width: 1210px) {
     section.container-etudes-scientifiques {
@@ -2437,8 +2543,8 @@ section.container-etudes-scientifiques div.etudes-scientifiques p.description{
 /* --- Zone pour le résultat et l'interprétation --- */
 div.zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_SURFACE);
+    border: 2px solid var(--COLOR_ACCENT);
+    color: var(--COLOR_TEXT_PRIMARY);
 
     flex-grow: 1;
     max-width: 420px;
@@ -2456,15 +2562,15 @@ div.zone-result p.zone-result-name-result{
 }
 div.zone-result p.zone-result-interpretation{
     max-height: 160px;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--P);
 }
 
 /* --- Zone pour mettre en avant le résultat --- */
 div.large-zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_SURFACE);
+    border: 2px solid var(--COLOR_ACCENT);
+    color: var(--COLOR_TEXT_PRIMARY);
 
     flex-grow: 1;
     max-width: 420px;
@@ -2476,7 +2582,7 @@ div.large-zone-result {
 }
 div.large-zone-result p.large-zone-result-name {
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--H3);
 }
 div.large-zone-result p.large-zone-result-result {
@@ -2497,7 +2603,7 @@ div.large-zone-result p.large-zone-result-result.skeleton{
     text-align: center;
     width: 100%;
     height: 28px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: var(--SPACE_XS);
@@ -2515,8 +2621,8 @@ div.large-zone-result p.large-zone-result-result.skeleton{
 /* --- Zone des petites boxs --- */
 div.small-zone-result {
     border-radius: var(--BORDER_BIG);
-    border: 2px solid var(--COLOR_PRIMARY);
-    color: var(--COLOR_ON_SURFACE);
+    border: 2px solid var(--COLOR_ACCENT);
+    color: var(--COLOR_TEXT_PRIMARY);
     overflow: hidden;
     position: relative;
 
@@ -2545,13 +2651,13 @@ div.small-zone-result p.small-zone-result-name {
 div.small-zone-result p.small-zone-result-indication {
     font-size: var(--P_SMALL);
     margin: var(--SPACE_XS) 0;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 div.small-zone-result p.small-zone-result-indication.skeleton {
     display: inline-block;
     width: 110px;
     height: 20px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -2572,7 +2678,7 @@ div.small-zone-result div.container-result p.small-zone-result-result.skeleton{
     display: inline-block;
     width: 65px;
     height: 28px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     margin-top: calc(var(--SPACE_XS) * -1);
@@ -2582,13 +2688,135 @@ div.small-zone-result div.container-result p.small-zone-result-result.skeleton{
 div.small-zone-result div.container-result p.small-zone-result-unit{
     font-weight: var(--FW_BUTTON);
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
+
+
+div.container-chargement {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--COLOR_LAYOUT);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_LAYOUT)) blur(var(--BLUR_GLASSMORPHISM_LAYOUT));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_LAYOUT)) blur(var(--BLUR_GLASSMORPHISM_LAYOUT));
+    width: 100%;
+    height: 100%;
+    z-index: 24000;
+    transition: opacity ease-out 0.6s;
+}
+div.container-chargement.finish {
+    opacity: 0;
+    pointer-events: none;
+}
+@keyframes animation_chargement {
+    from {
+        transform: rotate(0deg);
+    } to {
+        transform: rotate(360deg);
+    }
+}
+div.container-chargement div.chargement {
+    width:45px;
+    height:45px;
+    border: 5px solid var(--COLOR_TEXT_SECONDARY);
+    border-top: 5px solid var(--COLOR_ACCENT);
+    border-radius: 50%;
+    animation: animation_chargement 0.8s ease-out infinite;
+}
+@keyframes finish_tourner_en_rond {
+    0% {transform: scale(1);}
+    100% {transform: scale(0);}
+}
+div.container-chargement.finish div.chargement {
+    animation: finish_tourner_en_rond 0.5s forwards;
+}
+
+iframe {
+    width: 100%;
+    height: 230px;
+    border-radius: var(--BORDER_BIG);
+}
+div.container-videos-yt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--SPACE_L);
+    margin: var(--SPACE_L) 0;
+}
+div.container-videos-yt iframe {
+    width: 100%;
+    height: 230px;
+    border-radius: var(--BORDER_BIG);
+}
+@media (max-width: 1314px) {
+    div.container-videos-yt iframe {
+        height: 200px;
+    }
+}
+@media (max-width: 1150px) {
+    div.container-videos-yt {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    div.container-videos-yt iframe {
+        height: 270px;
+    }
+}
+@media (max-width: 1035px) {
+    div.container-videos-yt iframe {
+        height: 230px;
+    }
+}
+@media (max-width: 885px) {
+    div.container-videos-yt iframe {
+        height: 200px;
+    }
+}
+@media (max-width: 764px) {
+    div.container-videos-yt iframe {
+        height: 180px;
+    }
+}
+@media (max-width: 704px) {
+    div.container-videos-yt {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    div.container-videos-yt iframe {
+        height: 320px;
+    }
+}
+@media (max-width: 612px) {
+    div.container-videos-yt iframe {
+        height: 280px;
+    }
+}
+@media (max-width: 532px) {
+    div.container-videos-yt iframe {
+        height: 240px;
+    }
+}
+@media (max-width: 468px) {
+    div.container-videos-yt iframe {
+        height: 200px;
+    }
+}
+@media (max-width: 392px) {
+    div.container-videos-yt iframe {
+        height: 180px;
+    }
+}
+@media (max-width: 359px) {
+    div.container-videos-yt iframe {
+        height: 165px;
+    }
+}
+
 
 
 div.form {
     border-radius: var(--BORDER_BIG);
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     overflow: hidden;
     
     display: flex;
@@ -2635,9 +2863,9 @@ div.input-search {
     align-items: center;
     gap: var(--SPACE_S);
 
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
-    outline: 2px solid var(--COLOR_SURFACE_CONTAINER);
+    outline: 2px solid var(--COLOR_BACKGROUND_CARD);
     overflow: hidden;
 
     max-width: 425px;
@@ -2651,12 +2879,12 @@ div.input-search {
 }
 @media (hover: hover) and (pointer: fine) {
     div.input-search:hover {
-        outline: 2px solid var(--COLOR_PRIMARY);
+        outline: 2px solid var(--COLOR_ACCENT_TEXT);
     }
 }
 div.input-search:active,
 div.input-search:focus-within {
-    outline: 2px solid var(--COLOR_PRIMARY);
+    outline: 2px solid var(--COLOR_ACCENT_TEXT);
 } 
 @media (max-width: 695px) {
     div.input-search {
@@ -2668,8 +2896,7 @@ div.input-search i{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SECONDARY);
-    color: var(--COLOR_ON_SECONDARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     border-radius: var(--BORDER_BIG);
 
     width: 75px;
@@ -2686,8 +2913,7 @@ div.input-search i#icon_fermer_search{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_TERTIARY_CONTAINER);
-    color: var(--COLOR_ON_TERTIARY_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     font-size: var(--H3);
 
     margin-right: 5px;
@@ -2720,7 +2946,7 @@ div.input-search i.display#icon_fermer_search{
 }
 @media (hover: hover) and (pointer: fine) {
     div.input-search i.display#icon_fermer_search:hover{
-        background-color: color-mix(in srgb, var(--COLOR_TERTIARY_CONTAINER) 92%, var(--COLOR_ON_TERTIARY_CONTAINER) 8%);
+        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     }    
 }
 div.input-search i.display#icon_fermer_search:active{
@@ -2735,7 +2961,7 @@ input#input-cacher {
     padding: 0;
 }
 div.input-search input[type="search"]{
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border: 0;
     outline: 0;
     border-radius: var(--BORDER_BIG);
@@ -2752,7 +2978,7 @@ div.input-search input[type="search"]{
     appearance: none;
 }
 div.input-search input[type="search"]::placeholder{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 /* pr suppr la croix  et licone recherche de base */
 div.input-search input[type="search"]::-webkit-search-decoration,
@@ -2771,8 +2997,8 @@ input[type="text"]::-webkit-inner-spin-button {
 input[type="number"],
 input[type="text"] {
     border-radius: var(--BORDER_NORMAL);
-    color: var(--COLOR_PRIMARY);
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
 
     padding: var(--SPACE_M);
@@ -2798,20 +3024,20 @@ input[type="text"].small {
     input[type="text"]:hover,
     input[type="date"]:hover  {
         border-radius: 4rem;
-        border: 3px solid var(--COLOR_PRIMARY);
+        border: 3px solid var(--COLOR_ACCENT_TEXT);
     }
 }
 input[type="number"]:focus,
 input[type="text"]:focus,
 input[type="date"]:focus  {
     border-radius: 4rem;
-    border: 3px solid var(--COLOR_PRIMARY);
+    border: 3px solid var(--COLOR_ACCENT_TEXT);
 }
 /* Pour les inputs date */
 input[type="date"]{
     width: calc(100% - (var(--SPACE_XS) * 2));
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_ACCENT_TEXT);
     border-radius: var(--BORDER_NORMAL);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
     -webkit-appearance: none;
@@ -2860,20 +3086,20 @@ div.label-input {
     pointer-events: none; /* Pour pouvoir cliquer sur le input qui est sous la div label */
     margin-left: var(--SPACE_S);
 
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     background-color: transparent;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 input:focus,
 input:valid {
-    color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ACCENT_TEXT);
 }
 input:focus + .label-input,
 input:not(:placeholder-shown) + .label-input {
-    color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ACCENT_TEXT);
     margin-left: 0;
     padding: var(--SPACE_XXS);
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     border-radius: var(--BORDER_BIG);
     font-weight: var(--FW_BUTTON);
     transform: translateY(-40px) scale(0.8);
@@ -2906,8 +3132,8 @@ input:not(:placeholder-shown) + .label-input {
     appearance: none;
     width: 37px;
     height: 27px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    border: 3px solid var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    border: 3px solid var(--COLOR_ACCENT_TEXT);
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.2); 
@@ -2917,13 +3143,13 @@ input:not(:placeholder-shown) + .label-input {
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-webkit-slider-thumb:hover{
-        background-color: var(--COLOR_PRIMARY);
+        background-color: var(--COLOR_ACCENT_TEXT);
         transform: scale(1.3);
         border-radius: 0.5rem;
     }
 } 
 .slider input::-webkit-slider-thumb:active{
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT_TEXT);
     transform: scale(1.3);
     border-radius: 0.5rem;
 }
@@ -2937,10 +3163,10 @@ input:not(:placeholder-shown) + .label-input {
 }
 /* La track du slider */
 .slider progress::-webkit-progress-bar {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);  
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);  
 }
 .slider progress::-webkit-progress-value {
-    background-color: var(--COLOR_PRIMARY); 
+    background-color: var(--COLOR_ACCENT_TEXT); 
     border-radius: var(--BORDER_NORMAL);
     border: 0px;
 }
@@ -2950,8 +3176,8 @@ input:not(:placeholder-shown) + .label-input {
     appearance: none;
     width: 37px;
     height: 27px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    border: 2px solid var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    border: 2px solid var(--COLOR_ACCENT_TEXT);
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.15);
@@ -2959,7 +3185,7 @@ input:not(:placeholder-shown) + .label-input {
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-moz-range-thumb:hover{
-        background-color: var(--COLOR_PRIMARY);
+        background-color: var(--COLOR_ACCENT_TEXT);
         transform: scale(1.25);
         transition: all ease-out var(--TIME_TRANSITION);
     }
@@ -2969,12 +3195,12 @@ input:not(:placeholder-shown) + .label-input {
     height: 20px;
     appearance: none;
     border-radius: var(--BORDER_NORMAL);
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     overflow: hidden;
     border: none;
 }
 .slider progress::-moz-progress-bar{
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT_TEXT);
     border-radius: var(--BORDER_NORMAL);
 }
 /* le nom du slider */
@@ -2991,14 +3217,14 @@ input:not(:placeholder-shown) + .label-input {
     background-color: var(--COLOR_VERT);
     padding: 0.25rem var(--SPACE_S);
     margin: 0 var(--SPACE_XS);
-    color: var(--COLOR_SURFACE);
+    color: var(--COLOR_BACKGROUND);
     border-radius: var(--BORDER_BIG);
 }
 
 /* --- Style des combobox --- */
 select {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin: var(--SPACE_XS);
     padding: var(--SPACE_M);
     border: 3px solid transparent; /* init des borders pour éviter les décalages quand on passe en hover/active */
@@ -3040,19 +3266,19 @@ select#type-coureur-user{
 @media (hover: hover) and (pointer: fine) {
     select:hover {
         border-radius: 4rem;
-        border: 3px solid var(--COLOR_PRIMARY);
+        border: 3px solid var(--COLOR_ACCENT_TEXT);
     }
 }
 select:active {
     border-radius: 4rem;
-    border: 3px solid var(--COLOR_PRIMARY);
+    border: 3px solid var(--COLOR_ACCENT_TEXT);
 }
 select:focus {
     /* Pour enlever une barre de base */
     outline: none;
     border-radius: 4rem;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    border: 2.5px solid var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border: 2.5px solid var(--COLOR_ACCENT_TEXT);
 }
 
 /* --- Pour le bouton plus de données dans ajouter un entraînement --- */
@@ -3061,8 +3287,8 @@ div.form-different-button {
     padding: 0.65rem;
 
     border-radius: var(--BORDER_NORMAL);
-    border: 3px solid var(--COLOR_PRIMARY);
-    color: var(--COLOR_PRIMARY);
+    border: 3px solid var(--COLOR_ACCENT);
+    color: var(--COLOR_ACCENT);
     font-weight: var(--FW_BUTTON);
 
     display: flex;
@@ -3077,21 +3303,43 @@ div.form-different-button {
                 border ease-out var(--TIME_TRANSITION),
                 color ease-out var(--TIME_TRANSITION),
                 border-radius ease-out 0.3s,
-                letter-spacing ease-out var(--TIME_TRANSITION_FAST);
+                letter-spacing ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.form-different-button:hover {
         letter-spacing: 0.6px;
-        border: 3px solid color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
+        border: 3px solid var(--COLOR_ACCENT_HOVER);
         border-radius: 4rem;
-        color: color-mix(in srgb, var(--COLOR_PRIMARY) 92%, var(--COLOR_ON_PRIMARY) 8%);
+        color: var(--COLOR_ACCENT_HOVER);
     }
 }
 div.form-different-button:active {
     letter-spacing: -1px;
     border-radius: 4rem;
-    border: 4px solid color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
-    color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
+    border: 4px solid var(--COLOR_ACCENT_ACTIVE);
+    color: var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
+}
+
+
+
+/* pr l'ensemble de bouton */
+div.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    width: fit-content;
+    margin: var(--SPACE_M) auto;
+    border-radius: 2rem;
+
+    gap: var(--SPACE_XS); 
+    padding: var(--SPACE_XS);
+}
+div.button-group div.button-group-button{
+    margin: 0; 
+    border-radius: var(--BORDER_BIG);
 }
 
 
@@ -3102,7 +3350,7 @@ div.chart-container {
     min-height: 151px;
 }
 div.chart-container.skeleton {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     animation: skeleton_animation 1s ease-out infinite;
@@ -3118,18 +3366,18 @@ table {
 }
 table tr th,
 table tr td {
-    border-bottom: 2px solid var(--COLOR_OUTLINE);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 table tr th {
     padding: var(--SPACE_XS);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-weight: var(--FW_BUTTON);
     font-size: var(--P);
     min-width: 130px;
 }
 table tr td {
     padding: var(--SPACE_XS);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     font-size: var(--P_SMALL);
     text-align: center;
     white-space: nowrap; /* pour éviter que le text/button reviennent à la ligne */
@@ -3152,12 +3400,12 @@ div.visuel-version {
 div.visuel-version p.visuel-version-title{
     font-size: var(--H1);
     font-weight: var(--FW_BOLD);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 div.visuel-version p.visuel-version-date{
     font-size: var(--P);
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 div.summary-version {
     background-color: transparent;
@@ -3166,15 +3414,15 @@ div.summary-version {
 div.summary-version p.summary-version-title {
     margin-bottom: var(--SPACE_S);
     font-size: var(--H2);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     padding-bottom: var(--SPACE_XS);
-    border-bottom: solid 2px var(--COLOR_OUTLINE);
+    border-bottom: solid 2px var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 div.summary-version p.summary-version-summary {
     padding-bottom: var(--SPACE_S);
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
-    border-bottom: solid 2px var(--COLOR_OUTLINE);
+    color: var(--COLOR_TEXT_SECONDARY);
+    border-bottom: solid 2px var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 div.summary-version p.summary-version-summary.without-border {
     border-bottom: 0px;
@@ -3207,7 +3455,7 @@ section.container-new-functionnality div.new-functionnality div.content-left{
 }
 section.container-new-functionnality div.new-functionnality div.content-left i{
     font-size: 2.3rem;
-    color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ACCENT);
 }
 section.container-new-functionnality div.new-functionnality div.content-right{
     width: 100%;
@@ -3215,12 +3463,12 @@ section.container-new-functionnality div.new-functionnality div.content-right{
 section.container-new-functionnality div.new-functionnality div.content-right p.title{
     font-size: var(--P);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.container-new-functionnality div.new-functionnality div.content-right p.description{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin-top: var(--SPACE_XXS);
 }
 
@@ -3235,7 +3483,7 @@ div.carousel-content.table {
 }
 div.carousel-content.table td span.skeleton {
     display: inline-block;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     width: 70%;
     height: 20px;
     margin-top: var(--SPACE_XXS);
@@ -3244,7 +3492,7 @@ div.carousel-content.table td span.skeleton {
 }
 div.carousel-content div.card-releases {
     width: 240px;
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     scroll-snap-align: center; /*la carte se centre dans le carousel*/
@@ -3259,17 +3507,18 @@ div.carousel-content a:nth-child(1) .card-releases {
 @media (hover: hover) and (pointer: fine) {
     div.carousel-content div.card-releases:hover {
         transform: translateY(-5px);
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 div.carousel-content div.card-releases:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 div.carousel-content div.card-releases div.card-releases-image {
     text-align: left;
-    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
+    border-bottom: 2px solid var(--COLOR_ACCENT);
     padding-bottom: var(--SPACE_XS);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin-bottom: var(--SPACE_S);
 }
 div.carousel-content div.card-releases div.card-releases-image p.version {
@@ -3278,7 +3527,7 @@ div.carousel-content div.card-releases div.card-releases-image p.version {
     font-weight: var(--FW_BOLD);
 }
 span.point-bleu.visible {
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
     border-radius: 50%;
     width: 8px;
     height: 8px;
@@ -3292,7 +3541,7 @@ div.carousel-content div.card-releases div.card-releases-image p.date{
 }
 div.carousel-content div.card-releases p.description-maj {
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     cursor: pointer;
     min-height: 61px;
     display: -webkit-box;
@@ -3316,10 +3565,12 @@ div.action-list div.action-list-item {
     display: flex; 
     align-items: center;
     padding: var(--SPACE_XS);
-    color: var(--COLOR_ON_SURFACE);
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_TEXT_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD);
 
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                border-radius ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 div.action-list a:nth-child(1) div.action-list-item {
     border-top-left-radius: 1.5rem;
@@ -3331,11 +3582,13 @@ div.action-list a:nth-last-child(1) div.action-list-item {
 }
 @media (hover: hover) and (pointer: fine) {
     div.action-list div.action-list-item:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 div.action-list div.action-list-item:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-radius: var(--BORDER_BIG);
+    transform: scale(var(--SCALE_SMALL));
 }
 div.action-list i{
     font-size: var(--H1);
@@ -3351,31 +3604,33 @@ div.action-list div.action-list-item p{
 
 
 div.box-last-maj{
-    background: var(--COLOR_SURFACE_CONTAINER);
+    background: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     max-width: 500px;
     cursor: pointer;
     padding: var(--SPACE_XS);
     margin: var(--SPACE_M) 0;
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.box-last-maj:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 div.box-last-maj:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 div.box-last-maj div.content1 .card-releases-image-last-maj {
     text-align: left;
     font-weight: var(--FW_BOLD);
     width: 100%;
-    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
+    border-bottom: 2px solid var(--COLOR_ACCENT);
     padding-bottom: var(--SPACE_XS);
     padding-top: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin-bottom: var(--SPACE_XS);
 }
 div.box-last-maj div.content1 .card-releases-image-last-maj p.version-last-maj{
@@ -3394,7 +3649,7 @@ div.box-last-maj div.content2 {
 div.box-last-maj div.content2 .description{
     font-size: var(--P_SMALL);
     padding: var(--SPACE_XXS);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     cursor: pointer;
     margin: var(--SPACE_XXS) 0;
     
@@ -3410,7 +3665,7 @@ div.box-last-maj div.content2 .description{
 ul.list-information li {
     list-style: initial;
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     margin: var(--SPACE_M);
 }  
 
@@ -3456,7 +3711,7 @@ div.banner-toggle {
     display: flex;
     align-items: center;
     cursor: pointer;
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_XS);
     border-radius: 5.5rem;
     margin: var(--SPACE_M) 0;
@@ -3464,22 +3719,22 @@ div.banner-toggle {
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }    
 }
 div.banner-toggle:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 div.banner-toggle i{
     font-size: var(--H1);
     padding-top: var(--SPACE_XXS);
     padding-bottom: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 div.banner-toggle p {
     font-size: var(--H3);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     margin-right: auto;
     margin-left: var(--SPACE_M);
 }
@@ -3497,7 +3752,7 @@ div.banner-toggle input[type="checkbox"].toggle{
     position: relative;
     width: 60px;
     height: 32px;
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_ACCENT);
 
     cursor: pointer;
     border-radius: 5rem;
@@ -3505,11 +3760,11 @@ div.banner-toggle input[type="checkbox"].toggle{
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle input[type="checkbox"].toggle:hover{
-        background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 92%, var(--COLOR_ON_PRIMARY_CONTAINER) 8%);
+        background-color: var(--COLOR_ACCENT_HOVER);
     }
 }
 div.banner-toggle input[type="checkbox"].toggle:active{
-    background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 88%, var(--COLOR_ON_PRIMARY_CONTAINER) 12%);
+    background-color: var(--COLOR_ACCENT_ACTIVE);
 }
 /* C'est pour le rond du toggle */
 div.banner-toggle input[type="checkbox"].toggle::after{
@@ -3520,25 +3775,13 @@ div.banner-toggle input[type="checkbox"].toggle::after{
     transform: translate(-50%, -50%);
     height: 28px;
     width: 35px;
-    background-color: var(--COLOR_ON_PRIMARY);
+    background-color: #f3f3f3;
     border-radius: 5rem;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 /* Style mode off */
 div.banner-toggle input[type="checkbox"].toggle:checked{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-    transition: all ease-out var(--TIME_TRANSITION);
-}
-div.banner-toggle input[type="checkbox"].toggle:checked::after{
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 67%;
-    transform: translate(-50%, -50%);
-    height: 28px;
-    width: 35px;
-    background-color: var(--COLOR_OUTLINE);
-    border-radius: 5rem;
+    background-color: #636366;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 /* Pour que le rond glisse */
@@ -3567,8 +3810,8 @@ section.container-content-algorithme div.widget-jauge div.part-jauge{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    color: var(--COLOR_SURFACE);
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_BACKGROUND);
     width: 60px;
     height: 40px;
     border-radius: 8px;
@@ -3582,7 +3825,7 @@ section.container-content-algorithme div.widget-jauge div.part-jauge{
 }
 section.container-content-algorithme div.widget-jauge div.part-jauge.skeleton{    
     display: inline-block;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST) !important;
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE) !important;
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
     animation: skeleton_animation 1s ease-out infinite;
@@ -3593,7 +3836,7 @@ section.container-content-algorithme div.widget-jauge div.part-jauge#productif{b
 section.container-content-algorithme div.widget-jauge div.part-jauge#surentrainement{background-color: var(--COLOR_RED);}
 section.container-content-algorithme div.widget-jauge div.part-jauge.disabled{
     opacity: 1;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH) !important;
+    background-color: var(--COLOR_BACKGROUND_CARD) !important;
 }
 @keyframes selected_jauge {
     0% {transform: scale(1);}
@@ -3645,7 +3888,7 @@ section.container-content-algorithme div.widget-analyse::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
+    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_BACKGROUND));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -3657,7 +3900,7 @@ section.container-content-algorithme div.widget-analyse p.title.skeleton{
     display: inline-block;
     width: 160px;
     height: 30px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -3665,13 +3908,13 @@ section.container-content-algorithme div.widget-analyse p.title.skeleton{
 }
 section.container-content-algorithme div.widget-analyse p.interpretation{
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 section.container-content-algorithme div.widget-analyse p.interpretation.skeleton{    
     display: inline-block;
     width: 100%;
     height: 88px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -3681,8 +3924,9 @@ section.container-content-algorithme div.widget-analyse button{
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_ON_TERTIARY);
-    background-color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_BACKGROUND);
+    box-shadow: 0 0 10px var(--COLOR_ACCENT);
+    background-color: var(--COLOR_ACCENT);
     overflow: hidden;
     position: relative;
 
@@ -3690,11 +3934,14 @@ section.container-content-algorithme div.widget-analyse button{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-content-algorithme div.widget-analyse button:hover {
-        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
+        background-color: var(--COLOR_ACCENT_HOVER);
+        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
     }
 }
 section.container-content-algorithme div.widget-analyse button:active {
-    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
+    background-color: var(--COLOR_ACCENT_ACTIVE);
+    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 
 @media (max-width: 980px) {
@@ -3799,6 +4046,58 @@ div.container-note-save-workout div{
 }
 
 
+
+section.container-button-start {
+    width: 100%;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@keyframes animation_button_echauffement {
+    0% {
+        background-color: var(--COLOR_ACCENT);
+        border-radius: 50%;
+        transform: scale(1);
+    }
+    20% {
+        background-color: var(--COLOR_ACCENT_ACTIVE);
+        border-radius: var(--BORDER_NORMAL);
+        transform: scale(var(--SCALE_MAX));
+    }
+    40% {
+        background-color: var(--COLOR_ACCENT_ACTIVE);
+        border-radius: 50%;
+        transform: scale(1);
+    }
+    100%{
+        background-color: var(--COLOR_ACCENT);
+        border-radius: 50%;
+        transform: scale(0);
+    }
+}
+section.container-button-start button.start-echauffement{
+    background-color: var(--COLOR_ACCENT);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    font-size: 2.2rem;
+    font-weight: 1000;
+    transition: background-color var(--TIME_TRANSITION),
+                border-radius var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
+}
+@media (hover: hover) and (pointer: fine) {
+    section.container-button-start button.start-echauffement:hover{
+        background-color: var(--COLOR_ACCENT_HOVER);
+        transform: scale(var(--SCALE_SUP));
+    }
+}
+section.container-button-start button.start-echauffement.pret{
+    animation: animation_button_echauffement 0.8s ease-in-out forwards;
+}
+
+
 section.container-coach {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -3810,20 +4109,22 @@ section.container-coach div.card-coach{
     padding: var(--SPACE_XS);
     gap: var(--SPACE_S);
     cursor: pointer;
-    border: 2px solid var(--COLOR_SURFACE);
+    border: 2px solid var(--COLOR_BACKGROUND);
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-coach div.card-coach:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD);
     }
 }
 section.container-coach div.card-coach:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 section.container-coach div.card-coach.selected#coach-bienveillant{
-    background-color: #20272e;
+    background-color: #20252e;
     border: 2px solid var(--COLOR_ACCENT);
 }
 section.container-coach div.card-coach.selected:active{transform: scale(1);} /*on empeche le selected de bouger lors d'un clic*/
@@ -3845,12 +4146,12 @@ section.container-coach div.information-coach {
 section.container-coach span.title-coach{
     font-size: var(--H1);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 section.container-coach p.description-coach{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 @media (max-width: 1060px) {
     section.container-coach {
@@ -3894,8 +4195,8 @@ svg {
     animation: animation_avatars 4s ease-in-out infinite;
 }
 svg#bienveillant {
-    --COLOR_ITEM: var(--COLOR_PRIMARY_CONTAINER);
-    filter: drop-shadow(0px 0px 15px var(--COLOR_ON_PRIMARY_CONTAINER));
+    --COLOR_ITEM: var(--COLOR_ACCENT);
+    filter: drop-shadow(0px 0px 15px var(--COLOR_ACCENT));
 }
 svg#strict-motivant{
     --COLOR_ITEM: #bc5af2;
@@ -3906,11 +4207,11 @@ svg#copain{
     filter: drop-shadow(0px 0px 15px #5af2cedb);
 }
 
-svg#bienveillant circle.cercle-lumineux {fill: var(--COLOR_PRIMARY_CONTAINER);}
+svg#bienveillant circle.cercle-lumineux {fill: var(--COLOR_ACCENT);}
 svg#strict-motivant rect.carre-lumineux {fill: #bc5af2;}
 svg#copain circle.rectangle-arrondi-lumineux {fill: #5af2cedb;}
-svg circle.yeux-gauche {fill: var(--COLOR_ON_SURFACE);}
-svg circle.yeux-droit {fill: var(--COLOR_ON_SURFACE);}
+svg circle.yeux-gauche {fill: var(--COLOR_TEXT_PRIMARY);}
+svg circle.yeux-droit {fill: var(--COLOR_TEXT_PRIMARY);}
 
 
 
@@ -3926,36 +4227,37 @@ div.container-idee-prompt {
 }
 div.container-idee-prompt div.idee-prompt{
     width: fit-content;
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     text-align: center;
-    border: 2px solid var(--COLOR_SURFACE);
+    border: 2px solid var(--COLOR_BACKGROUND);
     cursor: pointer;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @keyframes animation_ideas_question {
     0% {
-        color: var(--COLOR_ON_SURFACE_VARIENT);
-        background-color: var(--COLOR_SURFACE_CONTAINER);
+        color: var(--COLOR_TEXT_SECONDARY);
+        background-color: var(--COLOR_BACKGROUND_CARD);
         transform: translateY(-15px) scale(0.8);
     }
     40% {
-        color: var(--COLOR_ON_SURFACE);
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        color: var(--COLOR_TEXT_PRIMARY);
+        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
         transform: translateY(5px) scale(1.1);
     }
     70% {
-        color: var(--COLOR_ON_SURFACE);
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+        color: var(--COLOR_TEXT_PRIMARY);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
         transform: translateY(-5px) scale(0.88);
     }
     100% {
-        color: var(--COLOR_ON_SURFACE_VARIENT);
-        background-color: var(--COLOR_SURFACE_CONTAINER);
+        color: var(--COLOR_TEXT_SECONDARY);
+        background-color: var(--COLOR_BACKGROUND_CARD);
         transform: translateY(0px) scale(1);
     }
 }
@@ -3963,9 +4265,8 @@ div.container-idee-prompt div.idee-prompt.generate{
     animation: animation_ideas_question 0.5s ease-out backwards;
 }
 div.container-idee-prompt div.idee-prompt.selected{
-    border: 2px solid var(--COLOR_ON_PRIMARY);
-    background-color: var(--COLOR_PRIMARY_CONTAINER);
-    color: var(--COLOR_ON_PRIMARY);
+    border: 2px solid var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 div.container-idee-prompt div.idee-prompt.generate:nth-child(1){
     animation-delay: 0.04s;
@@ -3979,7 +4280,7 @@ div.container-idee-prompt div.idee-prompt.generate:nth-child(3){
 div.container-idee-prompt div.idee-prompt.skeleton{
     color: transparent !important;
     min-width: 180px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST) !important;
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE) !important;
     min-height: 43px;
     overflow: hidden;
     animation: skeleton_animation 1s ease-out infinite;
@@ -3989,25 +4290,16 @@ div.container-idee-prompt div.idee-prompt.skeleton:nth-child(2){
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-idee-prompt div.idee-prompt:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    }
-    div.container-idee-prompt div.idee-prompt.selected:hover{
-        border: 2px solid var(--COLOR_ON_PRIMARY);
-        background-color: var(--COLOR_PRIMARY_CONTAINER);
-        color: var(--COLOR_ON_PRIMARY);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 div.container-idee-prompt div.idee-prompt:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-}
-div.container-idee-prompt div.idee-prompt.selected:active{
-    border: 2px solid var(--COLOR_ON_PRIMARY);
-    background-color: var(--COLOR_PRIMARY_CONTAINER);
-    color: var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 button#afficher-suggestion {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_TEXT_SECONDARY);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     font-size: var(--P_SMALL);
@@ -4015,11 +4307,12 @@ button#afficher-suggestion {
 }
 @media (hover: hover) and (pointer: fine) {
     button#afficher-suggestion:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 button#afficher-suggestion:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 
 
@@ -4033,7 +4326,7 @@ div.container-card-prompt.skeleton {
     display: inline-block;
     width: 100%;
     height: 280px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     margin: 0;
@@ -4043,7 +4336,7 @@ div.container-card-prompt.skeleton {
     animation: skeleton_animation 1s ease-out infinite;
 }
 div.container-card-prompt div.card-prompt{
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
     min-height: 160px;
     overflow: hidden;
@@ -4052,15 +4345,16 @@ div.container-card-prompt div.card-prompt{
     justify-content: space-between;
     padding: var(--SPACE_XS);
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_TRANSITION_FAST), background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-card-prompt div.card-prompt:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
 div.container-card-prompt div.card-prompt:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_NORMAL));
 }
 div.container-card-prompt div.card-prompt p.question-user{
     display: -webkit-box;
@@ -4069,7 +4363,7 @@ div.container-card-prompt div.card-prompt p.question-user{
     line-clamp: 6; /* Je met également ça pour que ça assure la compatibilité avec tous les navigateurs */
     overflow: hidden;
     font-weight: var(--P);
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 
     padding: var(--SPACE_XXS);
     padding-left: var(--SPACE_S);
@@ -4080,13 +4374,13 @@ div.container-card-prompt div.card-prompt p.date{
     display: flex;
     justify-content: center;
 
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_ACCENT_TEXT);
     padding: var(--SPACE_XXS);
     font-size: var(--H3);
     font-weight: var(--FW_BOLD);
     min-width: 150px;
     text-align: center;
-    border-right: 2px solid var(--COLOR_OUTLINE);
+    border-right: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 @media (max-width:1250px) {
     div.container-card-prompt {
@@ -4138,7 +4432,7 @@ section.container-question-prompt div.part-name-data div.name{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
+    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
     padding: var(--SPACE_XS) 0;
 }
 section.container-question-prompt div.part-name-data div.name span.title{
@@ -4151,38 +4445,45 @@ section.container-question-prompt div.part-name-data div.name i{
     align-items: center;
     cursor: pointer;
 
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
+    background-color: var(--COLOR_GLASSMORPHISM);
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4), 
+                    inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     font-size: var(--H1);
     border-radius: 50%;
     width: 45px;
     height: 45px;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-question-prompt div.part-name-data div.name i:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(var(--SCALE_MAX));
     }
 }
 section.container-question-prompt div.part-name-data div.name i:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX));
 }
 section.container-question-prompt div.part-name-data div.name i.icon_fleche_droite{
     transform: rotate(315deg);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-question-prompt div.part-name-data div.name i.icon_fleche_droite:hover{
-        transform: rotate(315deg);
+        background-color: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: rotate(315deg) scale(var(--SCALE_MAX));
     }
 }
 section.container-question-prompt div.part-name-data div.name i.icon_fleche_droite:active{
-    transform: rotate(315deg);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: rotate(315deg) scale(var(--SCALE_MAX));
 }
 section.container-question-prompt div.part-name-data span.data{
     font-size: var(--P);
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
     padding: var(--SPACE_XS) 0;
     font-weight: normal;
     white-space: pre-wrap; /*pour que le prompt s'affiche bien avec les retour à la ligne '\n' */
@@ -4192,7 +4493,7 @@ section.container-question-prompt div.part-name-data span.data.skeleton{
     width: 300px;
     height: 29px;
     margin-top: var(--SPACE_M);
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -4222,22 +4523,25 @@ div.container-bar-chat i{
     align-items: center;
     justify-content: center;
 
-    background-color: var(--COLOR_TERTIARY);
-    color: var(--COLOR_ON_TERTIARY);
+    background-color: var(--COLOR_ANALYSE_START);
+    color: var(--COLOR_BACKGROUND);
     font-size: var(--H1);
     width: 50px;
     min-width: 50px;
     height: 50px;
     border-radius: 50%;
     padding: var(--SPACE_XS);
+    box-shadow: 0 0 10px var(--COLOR_ANALYSE_START);
     transform: rotate(315deg);
     cursor: pointer;
 
     /*pr centrer l'icone car elle a plus de point visuel en haut*/
-    padding-top: 10px;
-    padding-right: 6px;
+    padding-top: 11px;
+    padding-right: 12px;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                box-shadow ease-out var(--TIME_TRANSITION)
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (max-width: 800px) {
     div.container-bar-chat {
@@ -4264,6 +4568,13 @@ div.container-bar-chat i{
     div.container-bar-chat textarea{
         min-height: 160px;
     }
+    div.container-bar-chat i{
+        font-size: 2rem;
+        width: 60px;
+        min-width: 60px;
+        height: 60px;
+        padding-left: 14px; /*pour bien centrée l'icone*/
+    }
 }
 @media (max-width: 460px) {
     div.container-bar-chat textarea{
@@ -4271,11 +4582,23 @@ div.container-bar-chat i{
         max-height: 350px;
         min-height: 70px;
     }
+    div.container-bar-chat i{
+        font-size: 2.1rem;
+        width: 65px;
+        min-width: 65px;
+        height: 65px;
+    }
 }
 @media (max-width: 380px) {
     div.container-bar-chat textarea{
         min-height: 180px;
         max-height: 500px;
+    }
+    div.container-bar-chat i{
+        font-size: 1.85rem;
+        width: 55px;
+        min-width: 55px;
+        height: 55px;
     }
 }
 
@@ -4289,14 +4612,14 @@ div.container-compteur-caractere {
     margin-top: -9px;
 }
 div.container-compteur-caractere span.title{
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-weight: var(--FW_BUTTON);
 }
 div.container-compteur-caractere span.nb-carac-restant{
     padding: var(--SPACE_XS);
-    background-color: var(--COLOR_TERTIARY);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     border-radius: var(--BORDER_BIG);
-    color: var(--COLOR_ON_TERTIARY);
+    color: var(--COLOR_ACCENT_TEXT);
     font-weight: var(--FW_BOLD_SMALL);
     width: 75px;
     text-align: center;
@@ -4321,21 +4644,23 @@ section.container-tabs-onglets div.tabs-onglets{
     flex-grow: 1;
     gap: var(--SPACE_XXS);
     padding-bottom: 0.37rem;
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     border-bottom: 2px solid transparent;
     cursor: pointer;
 
-    transition: color ease-out var(--TIME_TRANSITION_FAST);
+    transition: color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_PRIMARY);}
+    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_ACCENT_TEXT);}
 }
 section.container-tabs-onglets div.tabs-onglets:active{
-    color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ACCENT_TEXT);
+    transform: scale(var(--SCALE_NORMAL));
 }
 section.container-tabs-onglets div.tabs-onglets.selected{
-    color: var(--COLOR_PRIMARY);
-    border-bottom: 2px solid var(--COLOR_PRIMARY);
+    color: #91c3fd;
+    border-bottom: 2px solid #91c3fd;
 }
 section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-remotivation{
     color: #ff8e8e;
@@ -4346,11 +4671,11 @@ section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-confiance{
     border-bottom: 2px solid #cc98fc;
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: var(--COLOR_PRIMARY);}
+    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: #91c3fd;}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:hover{color: #ff8e8e;}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:hover{color: #cc98fc;}
 }
-section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: var(--COLOR_PRIMARY);}
+section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: #91c3fd;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:active{color: #ff8e8e;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:active{color: #cc98fc;}
 section.container-tabs-onglets div.tabs-onglets i{
@@ -4405,7 +4730,7 @@ section.container-phrase.mental::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(225deg, var(--COLOR_PRIMARY), var(--COLOR_ON_PRIMARY));
+    background: linear-gradient(225deg, #4197f4, #91c3fd);
     filter: blur(50px) brightness(0.7) saturate(130%);
     z-index: -1;
     animation: fondu_phrase_large_display 3.5s ease-in-out infinite;
@@ -4556,11 +4881,16 @@ section.container-phrase div.track-phrase div.button i{
     width: 55px;
     height: 55px;
     cursor: pointer;
-
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 8px 32px 0 var(--COLOR_SHADOW);
     
-    transition: opacity ease-out var(--TIME_TRANSITION),
+    background-color: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BUTTON)) blur(var(--BLUR_GLASSMORPHISM_BUTTON));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BUTTON)) blur(var(--BLUR_GLASSMORPHISM_BUTTON));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
+    
+    transition: transform ease-out var(--TIME_TRANSITION_FAST),
+                opacity ease-out var(--TIME_TRANSITION),
                 background-color ease-out var(--TIME_TRANSITION_FAST);
 }
 section.container-phrase div.track-phrase div.button i#precedent{
@@ -4585,23 +4915,26 @@ section.container-phrase div.track-phrase div.button i.desactiver#suivant{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-phrase div.track-phrase div.button i:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        transform: scale(var(--SCALE_MAX));
     }
     section.container-phrase div.track-phrase div.button i#precedent:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        transform: scale(var(--SCALE_MAX)) rotate(270deg);
     }
     section.container-phrase div.track-phrase div.button i#suivant:hover {
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        transform: scale(var(--SCALE_MAX)) rotate(90deg);
     }
 }
 section.container-phrase div.track-phrase div.button i:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX));
 }
 section.container-phrase div.track-phrase div.button i#precedent:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX)) rotate(270deg);
 }
 section.container-phrase div.track-phrase div.button i#suivant:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(var(--SCALE_MAX)) rotate(90deg);
 }
 
 
@@ -4633,34 +4966,34 @@ div.container-coeur {
 div.container-coeur div.coeur {
     width: 140px;
     height: 140px;
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_RED);
     margin: 5rem var(--SPACE_S);
     border-radius: 15px;
-    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
+    box-shadow: 0 0 40px var(--COLOR_RED);
     position: relative;
     animation: animation_coeur 0.8s ease-in-out infinite;
 }
 div.container-coeur div.coeur::before {
     content: "";
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_RED);
     position: absolute;
     top: -70px;
     left: 0;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
+    box-shadow: 0 0 40px var(--COLOR_RED);
 }
 div.container-coeur div.coeur::after {
     content: "";
-    background-color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_RED);
     position: absolute;
     top: 0;
     left: -70px;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
+    box-shadow: 0 0 40px var(--COLOR_RED);
 }
 @keyframes animation_coeur_desactive {
     0%{transform: scale(1) rotate(45deg);}
@@ -4668,32 +5001,32 @@ div.container-coeur div.coeur::after {
     100%{transform: scale(0.88) rotate(45deg);}
 }
 div.container-coeur div.coeur.desactive {
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
     animation: none;
     animation: animation_coeur_desactive 0.8s ease-in-out forwards;
 }
 div.container-coeur div.coeur.desactive::before {
     content: "";
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     position: absolute;
     top: -70px;
     left: 0;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
+    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
 }
 div.container-coeur div.coeur.desactive::after {
     content: "";
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     position: absolute;
     top: 0;
     left: -70px;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
+    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
 }
 div.container-coeur div.texte-coeur {
     position: absolute;
@@ -4704,11 +5037,11 @@ div.container-coeur div.texte-coeur {
     flex-direction: column;
 }
 div.container-coeur div.texte-coeur{
-    color: var(--COLOR_ON_PRIMARY);
+    color: var(--COLOR_BACKGROUND);
     text-align: center;
 }
 div.container-coeur div.texte-coeur.desactive{
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
 }
 div.container-coeur div.texte-coeur p.resultat{
     font-size: 4rem;
@@ -4718,48 +5051,6 @@ div.container-coeur div.texte-coeur p.resultat{
 div.container-coeur div.texte-coeur p.unit{
     font-size: var(--P);
     font-weight: normal;
-}
-
-
-section.container-option-list div.option-list{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background-color: var(--COLOR_SURFACE_CONTAINER);
-    padding: var(--SPACE_S);
-
-    cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION);
-}
-section.container-option-list div.option-list:nth-child(1){
-    border-top-left-radius: var(--BORDER_BIG);
-    border-top-right-radius: var(--BORDER_BIG);
-}
-section.container-option-list div.option-list:last-child{
-    border-bottom-left-radius: var(--BORDER_BIG);
-    border-bottom-right-radius: var(--BORDER_BIG);
-}
-@media (hover: hover) and (pointer: fine) {
-    section.container-option-list div.option-list:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    }
-}
-section.container-option-list div.option-list:active {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
-}
-section.container-option-list div.option-list p{
-    font-size: var(--H3);
-    color: var(--COLOR_ON_SURFACE);
-}
-section.container-option-list div.option-list i{
-    display: none;
-
-    font-size: 1.85rem;
-    color: var(--COLOR_PRIMARY);
-}
-section.container-option-list div.option-list.selected i{
-    display: block;
 }
 
 
@@ -4773,7 +5064,7 @@ section.container-historique-line.skeleton {
     display: inline-block;
     width: 100%;
     height: 280px;
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     margin: 0;
@@ -4787,7 +5078,7 @@ section.container-historique-line div.card-historique-line{
     align-items: center;
     justify-content: space-between;
     height: 58px;
-    background-color: var(--COLOR_SURFACE_CONTAINER);
+    background-color: var(--COLOR_BACKGROUND_CARD);
     padding: 0.82rem;
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
@@ -4796,11 +5087,11 @@ section.container-historique-line div.card-historique-line{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-historique-line div.card-historique-line:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }  
 }
 section.container-historique-line div.card-historique-line:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 section.container-historique-line div.card-historique-line.open{
     display: grid;
@@ -4812,14 +5103,14 @@ section.container-historique-line div.card-historique-line.open{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-historique-line div.card-historique-line.open:hover{
-        background-color: var(--COLOR_SURFACE_CONTAINER);
+        background-color: var(--COLOR_BACKGROUND_CARD);
     }  
 }
 section.container-historique-line div.card-historique-line.open:active{
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
 }
 section.container-historique-line div.card-historique-line span.data{
-    color: var(--COLOR_ON_SURFACE);
+    color: var(--COLOR_TEXT_PRIMARY);
     font-size: var(--H3);
     font-weight: var(--FW_BUTTON);
 }
@@ -4831,11 +5122,11 @@ section.container-historique-line div.card-historique-line div.container-data{
 }
 section.container-historique-line div.card-historique-line span.data#fc-repos{
     font-size: var(--H2);
-    color: var(--COLOR_PRIMARY);
+    color: var(--COLOR_ACCENT_TEXT);
     font-weight: var(--FW_BOLD);
 }
 section.container-historique-line div.card-historique-line small{
-    color: var(--COLOR_ON_SURFACE_VARIENT);
+    color: var(--COLOR_TEXT_SECONDARY);
 }
 section.container-historique-line button.button-card-open {
     margin: 0;
@@ -4852,21 +5143,21 @@ section.container-historique-line button.button-card-open {
     100%{transform: translate(0, 0) scale(1);}
 }
 section.container-historique-line button.button-card-open#supprimer {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    color: var(--COLOR_PRIMARY);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_ACCENT_TEXT);
     animation: animationButtonSupprInRecup 0.25s ease-in-out forwards;
 }
 section.container-historique-line button.button-card-open#modifier {
-    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
-    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_TEXT_PRIMARY);
     animation: animationButtonModifierInRecup 0.25s ease-in-out forwards;
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-historique-line button.button-card-open#supprimer:hover {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
-    section.container-historique-line button.button-card-open#modifier:hover {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
+    section.container-historique-line button.button-card-open#supprimer:hover {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
+    section.container-historique-line button.button-card-open#modifier:hover {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
 }
-section.container-historique-line button.button-card-open#supprimer:active {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
-section.container-historique-line button.button-card-open#modifier:active {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
+section.container-historique-line button.button-card-open#supprimer:active {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
+section.container-historique-line button.button-card-open#modifier:active {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
 @media (max-width: 1300px) {
     section.container-historique-line {
         grid-template-columns: repeat(3, 1fr);
@@ -4913,6 +5204,9 @@ section.container-historique-line button.button-card-open#modifier:active {backg
         padding: var(--SPACE_S);
     }
 }
+
+
+
 /* --- Gérer l'affichage du header/tab-bars en fonction de l'appareil --- */
 @media (max-width: 850px) {
     section.header {

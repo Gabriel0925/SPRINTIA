@@ -1,6 +1,8 @@
 :root {
     /* ACCENT */
     --COLOR_ACCENT: #5A97F2;
+    --COLOR_ON_ACCENT: #0A192F;
+
     --COLOR_ACCENT_HOVER: #75a7f0;
     --COLOR_ACCENT_ACTIVE: #8fb3e9;
     --COLOR_ACCENT_TEXT: #8eccff;
@@ -47,6 +49,8 @@
 
     /* Autre couleur */ 
     --COLOR_RED: #f25a5a;
+    --COLOR_ON_RED: #3B0606;
+
     --COLOR_RED_HOVER: #f07575;
     --COLOR_RED_ACTIVE: #e98f8f;
     --COLOR_RED_TEXT: #ff8e8e;
@@ -377,7 +381,7 @@ div.separation-line {
 button{
     background-color: var(--COLOR_ACCENT);
     border: none;
-    color: var(--COLOR_BACKGROUND);
+    color: var(--COLOR_ON_ACCENT);
     margin: var(--SPACE_XS);
     padding: var(--SPACE_M);
     border-radius: var(--BORDER_NORMAL);
@@ -459,6 +463,7 @@ button.size-block.left {
 }
 button.supprimer {
     background-color: var(--COLOR_RED);
+    color: var(--COLOR_ON_RED);
 }
 @media (hover: hover) and (pointer: fine) {
     button.supprimer:hover {
@@ -4247,6 +4252,7 @@ div.container-idee-prompt div.idee-prompt{
     cursor: pointer;
 
     transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                border ease-out var(--TIME_TRANSITION)
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @keyframes animation_ideas_question {
@@ -4275,8 +4281,9 @@ div.container-idee-prompt div.idee-prompt.generate{
     animation: animation_ideas_question 0.5s ease-out backwards;
 }
 div.container-idee-prompt div.idee-prompt.selected{
-    border: 2px solid var(--COLOR_ACCENT_TEXT);
-    color: var(--COLOR_TEXT_PRIMARY);
+    border: 2px solid var(--COLOR_ON_ACCENT);
+    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_ON_ACCENT);
 }
 div.container-idee-prompt div.idee-prompt.generate:nth-child(1){
     animation-delay: 0.04s;

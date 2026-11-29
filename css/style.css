@@ -4624,6 +4624,10 @@ section.container-tabs-onglets div.tabs-onglets.selected{
     color: var(--COLOR_ACCENT);
     border-bottom: 2px solid var(--COLOR_ACCENT);
 }
+section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-mental{
+    color: #4197f4;
+    border-bottom: 2px solid #4197f4;
+}
 section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-remotivation{
     color: #ff8e8e;
     border-bottom: 2px solid #ff8e8e;
@@ -4637,7 +4641,7 @@ section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-confiance{
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:hover{color: #ff8e8e;}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:hover{color: #cc98fc;}
 }
-section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: var(--COLOR_ACCENT);}
+section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: #4197f4;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:active{color: #ff8e8e;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:active{color: #cc98fc;}
 section.container-tabs-onglets div.tabs-onglets i{

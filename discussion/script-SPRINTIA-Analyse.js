@@ -596,13 +596,29 @@ function init() {
         // le bouton dans discuter avec le coach
         let textArea = document.getElementById("promt-user")
         if (textArea) {
-            textArea.placeholder = "Posez n'importe quelle question à " + iaFavoriteUser + "..."
+            textArea.placeholder = "Demandez à " + iaFavoriteUser
         }
     }
 }
 
 
 document.addEventListener("DOMContentLoaded", async() => {
+    const textArea = document.getElementById("promt-user");
+    if (textArea) {
+        textArea.addEventListener("input", () => {
+            textArea.style.height = "auto" /*réinitialisation de la height au moins si le user efface son texte, le textarea se rétrécit*/
+            // on met comme hauteur au textArea le nombre de pixel qui nous permet de scroller
+            textArea.style.height=(textArea.scrollHeight + 6) + "px" // on fait +6 pour prendre en compte les bordures de 3px en haut et en bas
+
+            // si la longueur du prompt est sup à 150 alors on autorise le fait de sroller dans la textArea
+            if (textArea.scrollHeight > 150) {
+                textArea.style.overflowY = "auto"
+            } else if (textArea.scrollHeight < 150) {
+                textArea.style.overflowY = "hidden"
+            }
+        })
+    }
+
     const buttonAnalyse = document.getElementById("button-SPRINTIA-analyse-ask")
     if (buttonAnalyse) {
         buttonAnalyse.addEventListener("click", () => {

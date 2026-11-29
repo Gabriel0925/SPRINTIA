@@ -4521,17 +4521,23 @@ div.container-bar-chat {
     display: flex;
     align-items: end;
     justify-content: center;
+    margin: 0 auto;
     margin-top: 3.5rem;
     gap: var(--SPACE_S);
-    padding: 0 3rem;
+    max-width: 725px;
 }
 div.container-bar-chat textarea{
-    display: flex;
-    flex-grow: 1;
-    max-width: 600px;
-    min-height: 50px;
-    height: 50px;
-    max-height: 190px;
+    width: 100%;
+    flex: 1;
+    border-radius: var(--BORDER_BIG);
+
+    height: auto;
+    line-height: 24px;
+    min-height: 24px;
+    max-height: 150px;
+
+    resize: none; /*pr cacher la poignée en bas à droite*/
+    overflow-y: hidden; /*pr cacher la barre de défilement*/
 }
 div.container-bar-chat i{
     display: flex;
@@ -4557,63 +4563,6 @@ div.container-bar-chat i{
     transition: background-color ease-out var(--TIME_TRANSITION_FAST),
                 box-shadow ease-out var(--TIME_TRANSITION)
                 transform ease-out var(--TIME_TRANSITION_FAST);
-}
-@media (max-width: 800px) {
-    div.container-bar-chat {
-        padding: 0 3rem;
-    }
-    div.container-bar-chat textarea{
-        min-height: 100px;
-        max-height: 240px;
-    }
-}
-@media (max-width: 650px) {
-    div.container-bar-chat {
-        padding: 0 var(--SPACE_L);
-    }
-    div.container-bar-chat textarea{
-        min-height: 140px;
-        max-height: 250px;
-    }
-}
-@media (max-width: 550px) {
-    div.container-bar-chat {
-        padding: 0;
-    }
-    div.container-bar-chat textarea{
-        min-height: 160px;
-    }
-    div.container-bar-chat i{
-        font-size: 2rem;
-        width: 60px;
-        min-width: 60px;
-        height: 60px;
-    }
-}
-@media (max-width: 460px) {
-    div.container-bar-chat textarea{
-        height: 180px;
-        max-height: 350px;
-        min-height: 70px;
-    }
-    div.container-bar-chat i{
-        font-size: 2.1rem;
-        width: 65px;
-        min-width: 65px;
-        height: 65px;
-    }
-}
-@media (max-width: 380px) {
-    div.container-bar-chat textarea{
-        min-height: 180px;
-        max-height: 500px;
-    }
-    div.container-bar-chat i{
-        font-size: 1.85rem;
-        width: 55px;
-        min-width: 55px;
-        height: 55px;
-    }
 }
 
 

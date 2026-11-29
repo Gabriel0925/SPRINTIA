@@ -220,6 +220,21 @@ async function affichageStyleCoach() {
     }
     document.getElementById(convertisseurNameId[styleCoach]).style.display = "block"    
     document.querySelector(".container-avatar.skeleton").classList.remove("skeleton")
+
+
+    const dicoStyleCoachColor = {
+        "Strict-Motivant": ["#ca6dfc", "#e0b3f8", "#ffa7fe"],
+        "Copain": ["#5af2cedb", "#d6fff5db", "#8dffe8"]
+    }
+    if (styleCoach=="Bienveillant") {
+        document.documentElement.style.removeProperty("--COLOR_ANALYSE_START")
+        document.documentElement.style.removeProperty("--COLOR_ANALYSE_END")
+        document.documentElement.style.removeProperty("--COLOR_ACCENT_TEXT")
+    } else {
+        document.documentElement.style.setProperty("--COLOR_ANALYSE_START", dicoStyleCoachColor[styleCoach][0])
+        document.documentElement.style.setProperty("--COLOR_ANALYSE_END", dicoStyleCoachColor[styleCoach][1])
+        document.documentElement.style.setProperty("--COLOR_ACCENT_TEXT", dicoStyleCoachColor[styleCoach][2])
+    }
 }
 // --- Fin changement de l'avatar SVG en fonction du choix de l'utilisateur ---
 

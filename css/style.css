@@ -476,11 +476,6 @@ section.header {
     justify-content: center;
     align-items: center;
 
-    background: var(--COLOR_GLASSMORPHISM);
-    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
-    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4);
-
     margin-bottom: 0;
     position: sticky;
     pointer-events: none;
@@ -494,11 +489,26 @@ section.header ul.header-container-items {
     display: flex;
     align-items: center;
     pointer-events: all;
-    gap: 0.15rem;
+    gap: var(--SPACE_XXS);
     margin: 0.4rem 0;
+
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    backdrop-filter: saturate(var(--SATURATE_GLASSMORPHISM_BARS)) blur(var(--BLUR_GLASSMORPHISM_BARS));
+    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
+                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
+                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
+
+    padding: var(--SPACE_XXS);
+    margin-top: var(--SPACE_M);
 
     border-radius: 1.50rem;
     transition: transform ease-out var(--TIME_TRANSITION_FAST);
+}
+@media (hover: hover) and (pointer: fine) {
+    section.header ul.header-container-items:hover {
+        transform: scale(1.02);
+    }
 }
 section.header ul.header-container-items li.header-items{
     display: flex;
@@ -510,7 +520,7 @@ section.header ul.header-container-items li.header-items{
     font-size: var(--P);
     border-radius: var(--BORDER_NORMAL);
     width: 145px;
-    padding: var(--SPACE_XS);
+    padding: var(--SPACE_S);
 
     cursor: pointer;
     -webkit-user-select: none;
@@ -4536,8 +4546,8 @@ div.container-bar-chat i{
     cursor: pointer;
 
     /*pr centrer l'icone car elle a plus de point visuel en haut*/
-    padding-top: 11px;
-    padding-right: 12px;
+    padding-top: 10px;
+    padding-right: 7px;
 
     transition: background-color ease-out var(--TIME_TRANSITION_FAST),
                 box-shadow ease-out var(--TIME_TRANSITION)
@@ -4573,7 +4583,6 @@ div.container-bar-chat i{
         width: 60px;
         min-width: 60px;
         height: 60px;
-        padding-left: 14px; /*pour bien centrée l'icone*/
     }
 }
 @media (max-width: 460px) {

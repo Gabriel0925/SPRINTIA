@@ -243,7 +243,10 @@ async function uploadFileGarmin(event) {
                     }
 
                     const dicoDataClean = removeValueUndefined(dicoBase)
-                    await db.entrainement.add(dicoDataClean)
+                    const idWorkout = await db.entrainement.add(dicoDataClean)
+
+                    // on check si c'est un record et si c'est le cas alors on save dans la bdd que c'est un record
+                    await checkRecord(dicoDataClean, idWorkout)
                 }
             }
             

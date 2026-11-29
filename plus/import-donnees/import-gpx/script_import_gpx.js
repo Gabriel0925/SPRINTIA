@@ -237,6 +237,9 @@ async function uploadFileGPX(event) {
 
             // on recup l'id direct au moment de l'enregistrement grâce à add qui renvoie l'id
             const idWorkout = await db.entrainement.add(dicoDataClean)
+            
+            // on check si c'est un record et si c'est le cas alors on save dans la bdd que c'est un record
+            await checkRecord(dicoDataClean, idWorkout)
 
             button.textContent = "Importé"
             await new Promise(transmissionInfoUser => setTimeout(transmissionInfoUser, 500))

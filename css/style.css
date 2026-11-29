@@ -3093,27 +3093,6 @@ div.form-different-button:active {
     border: 4px solid color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
     color: color-mix(in srgb, var(--COLOR_PRIMARY) 88%, var(--COLOR_ON_PRIMARY) 12%);
 }
-/*ici*/
-
-
-
-/* pr l'ensemble de bouton */
-div.button-group {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    width: fit-content;
-    margin: var(--SPACE_M) auto;
-    border-radius: 2rem;
-
-    gap: var(--SPACE_XS); 
-    padding: var(--SPACE_XS);
-}
-div.button-group div.button-group-button{
-    margin: 0; 
-    border-radius: var(--BORDER_BIG);
-}
 
 
 
@@ -3123,7 +3102,7 @@ div.chart-container {
     min-height: 151px;
 }
 div.chart-container.skeleton {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     animation: skeleton_animation 1s ease-out infinite;
@@ -3139,18 +3118,18 @@ table {
 }
 table tr th,
 table tr td {
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: 2px solid var(--COLOR_OUTLINE);
 }
 table tr th {
     padding: var(--SPACE_XS);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     font-weight: var(--FW_BUTTON);
     font-size: var(--P);
     min-width: 130px;
 }
 table tr td {
     padding: var(--SPACE_XS);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     font-size: var(--P_SMALL);
     text-align: center;
     white-space: nowrap; /* pour éviter que le text/button reviennent à la ligne */
@@ -3173,12 +3152,12 @@ div.visuel-version {
 div.visuel-version p.visuel-version-title{
     font-size: var(--H1);
     font-weight: var(--FW_BOLD);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 div.visuel-version p.visuel-version-date{
     font-size: var(--P);
     font-weight: var(--FW_BUTTON);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 div.summary-version {
     background-color: transparent;
@@ -3187,15 +3166,15 @@ div.summary-version {
 div.summary-version p.summary-version-title {
     margin-bottom: var(--SPACE_S);
     font-size: var(--H2);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     padding-bottom: var(--SPACE_XS);
-    border-bottom: solid 2px var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: solid 2px var(--COLOR_OUTLINE);
 }
 div.summary-version p.summary-version-summary {
     padding-bottom: var(--SPACE_S);
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
-    border-bottom: solid 2px var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
+    border-bottom: solid 2px var(--COLOR_OUTLINE);
 }
 div.summary-version p.summary-version-summary.without-border {
     border-bottom: 0px;
@@ -3228,7 +3207,7 @@ section.container-new-functionnality div.new-functionnality div.content-left{
 }
 section.container-new-functionnality div.new-functionnality div.content-left i{
     font-size: 2.3rem;
-    color: var(--COLOR_ACCENT);
+    color: var(--COLOR_PRIMARY);
 }
 section.container-new-functionnality div.new-functionnality div.content-right{
     width: 100%;
@@ -3236,12 +3215,12 @@ section.container-new-functionnality div.new-functionnality div.content-right{
 section.container-new-functionnality div.new-functionnality div.content-right p.title{
     font-size: var(--P);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 section.container-new-functionnality div.new-functionnality div.content-right p.description{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     margin-top: var(--SPACE_XXS);
 }
 
@@ -3256,7 +3235,7 @@ div.carousel-content.table {
 }
 div.carousel-content.table td span.skeleton {
     display: inline-block;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     width: 70%;
     height: 20px;
     margin-top: var(--SPACE_XXS);
@@ -3265,7 +3244,7 @@ div.carousel-content.table td span.skeleton {
 }
 div.carousel-content div.card-releases {
     width: 240px;
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     scroll-snap-align: center; /*la carte se centre dans le carousel*/
@@ -3280,18 +3259,17 @@ div.carousel-content a:nth-child(1) .card-releases {
 @media (hover: hover) and (pointer: fine) {
     div.carousel-content div.card-releases:hover {
         transform: translateY(-5px);
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 div.carousel-content div.card-releases:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 div.carousel-content div.card-releases div.card-releases-image {
     text-align: left;
-    border-bottom: 2px solid var(--COLOR_ACCENT);
+    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
     padding-bottom: var(--SPACE_XS);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     margin-bottom: var(--SPACE_S);
 }
 div.carousel-content div.card-releases div.card-releases-image p.version {
@@ -3300,7 +3278,7 @@ div.carousel-content div.card-releases div.card-releases-image p.version {
     font-weight: var(--FW_BOLD);
 }
 span.point-bleu.visible {
-    background-color: var(--COLOR_ACCENT);
+    background-color: var(--COLOR_PRIMARY);
     border-radius: 50%;
     width: 8px;
     height: 8px;
@@ -3314,7 +3292,7 @@ div.carousel-content div.card-releases div.card-releases-image p.date{
 }
 div.carousel-content div.card-releases p.description-maj {
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     cursor: pointer;
     min-height: 61px;
     display: -webkit-box;
@@ -3338,12 +3316,10 @@ div.action-list div.action-list-item {
     display: flex; 
     align-items: center;
     padding: var(--SPACE_XS);
-    color: var(--COLOR_TEXT_PRIMARY);
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    color: var(--COLOR_ON_SURFACE);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 div.action-list a:nth-child(1) div.action-list-item {
     border-top-left-radius: 1.5rem;
@@ -3355,13 +3331,11 @@ div.action-list a:nth-last-child(1) div.action-list-item {
 }
 @media (hover: hover) and (pointer: fine) {
     div.action-list div.action-list-item:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 div.action-list div.action-list-item:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    border-radius: var(--BORDER_BIG);
-    transform: scale(var(--SCALE_SMALL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 div.action-list i{
     font-size: var(--H1);
@@ -3377,33 +3351,31 @@ div.action-list div.action-list-item p{
 
 
 div.box-last-maj{
-    background: var(--COLOR_BACKGROUND_CARD);
+    background: var(--COLOR_SURFACE_CONTAINER);
     border-radius: var(--BORDER_BIG);
     max-width: 500px;
     cursor: pointer;
     padding: var(--SPACE_XS);
     margin: var(--SPACE_M) 0;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     div.box-last-maj:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 div.box-last-maj:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 div.box-last-maj div.content1 .card-releases-image-last-maj {
     text-align: left;
     font-weight: var(--FW_BOLD);
     width: 100%;
-    border-bottom: 2px solid var(--COLOR_ACCENT);
+    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
     padding-bottom: var(--SPACE_XS);
     padding-top: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     margin-bottom: var(--SPACE_XS);
 }
 div.box-last-maj div.content1 .card-releases-image-last-maj p.version-last-maj{
@@ -3422,7 +3394,7 @@ div.box-last-maj div.content2 {
 div.box-last-maj div.content2 .description{
     font-size: var(--P_SMALL);
     padding: var(--SPACE_XXS);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     cursor: pointer;
     margin: var(--SPACE_XXS) 0;
     
@@ -3438,7 +3410,7 @@ div.box-last-maj div.content2 .description{
 ul.list-information li {
     list-style: initial;
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     margin: var(--SPACE_M);
 }  
 
@@ -3484,7 +3456,7 @@ div.banner-toggle {
     display: flex;
     align-items: center;
     cursor: pointer;
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     padding: var(--SPACE_XS);
     border-radius: 5.5rem;
     margin: var(--SPACE_M) 0;
@@ -3492,22 +3464,22 @@ div.banner-toggle {
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle:hover {
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }    
 }
 div.banner-toggle:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 div.banner-toggle i{
     font-size: var(--H1);
     padding-top: var(--SPACE_XXS);
     padding-bottom: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 div.banner-toggle p {
     font-size: var(--H3);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     margin-right: auto;
     margin-left: var(--SPACE_M);
 }
@@ -3525,7 +3497,7 @@ div.banner-toggle input[type="checkbox"].toggle{
     position: relative;
     width: 60px;
     height: 32px;
-    background-color: var(--COLOR_ACCENT);
+    background-color: var(--COLOR_PRIMARY);
 
     cursor: pointer;
     border-radius: 5rem;
@@ -3533,11 +3505,11 @@ div.banner-toggle input[type="checkbox"].toggle{
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle input[type="checkbox"].toggle:hover{
-        background-color: var(--COLOR_ACCENT_HOVER);
+        background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 92%, var(--COLOR_ON_PRIMARY_CONTAINER) 8%);
     }
 }
 div.banner-toggle input[type="checkbox"].toggle:active{
-    background-color: var(--COLOR_ACCENT_ACTIVE);
+    background-color: color-mix(in srgb, var(--COLOR_PRIMARY_CONTAINER) 88%, var(--COLOR_ON_PRIMARY_CONTAINER) 12%);
 }
 /* C'est pour le rond du toggle */
 div.banner-toggle input[type="checkbox"].toggle::after{
@@ -3548,13 +3520,25 @@ div.banner-toggle input[type="checkbox"].toggle::after{
     transform: translate(-50%, -50%);
     height: 28px;
     width: 35px;
-    background-color: #f3f3f3;
+    background-color: var(--COLOR_ON_PRIMARY);
     border-radius: 5rem;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 /* Style mode off */
 div.banner-toggle input[type="checkbox"].toggle:checked{
-    background-color: #636366;
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+    transition: all ease-out var(--TIME_TRANSITION);
+}
+div.banner-toggle input[type="checkbox"].toggle:checked::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 67%;
+    transform: translate(-50%, -50%);
+    height: 28px;
+    width: 35px;
+    background-color: var(--COLOR_OUTLINE);
+    border-radius: 5rem;
     transition: all ease-out var(--TIME_TRANSITION);
 }
 /* Pour que le rond glisse */
@@ -3583,8 +3567,8 @@ section.container-content-algorithme div.widget-jauge div.part-jauge{
     justify-content: center;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    color: var(--COLOR_BACKGROUND);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    color: var(--COLOR_SURFACE);
     width: 60px;
     height: 40px;
     border-radius: 8px;
@@ -3598,7 +3582,7 @@ section.container-content-algorithme div.widget-jauge div.part-jauge{
 }
 section.container-content-algorithme div.widget-jauge div.part-jauge.skeleton{    
     display: inline-block;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE) !important;
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST) !important;
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
     animation: skeleton_animation 1s ease-out infinite;
@@ -3609,7 +3593,7 @@ section.container-content-algorithme div.widget-jauge div.part-jauge#productif{b
 section.container-content-algorithme div.widget-jauge div.part-jauge#surentrainement{background-color: var(--COLOR_RED);}
 section.container-content-algorithme div.widget-jauge div.part-jauge.disabled{
     opacity: 1;
-    background-color: var(--COLOR_BACKGROUND_CARD) !important;
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH) !important;
 }
 @keyframes selected_jauge {
     0% {transform: scale(1);}
@@ -3661,7 +3645,7 @@ section.container-content-algorithme div.widget-analyse::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, var(--COLOR_ACCENT), var(--COLOR_BACKGROUND));
+    background: radial-gradient(circle, var(--COLOR_PRIMARY_CONTAINER), var(--COLOR_SURFACE));
     filter: blur(30px) brightness(0.7) saturate(120%);
     z-index: -1;
 }
@@ -3673,7 +3657,7 @@ section.container-content-algorithme div.widget-analyse p.title.skeleton{
     display: inline-block;
     width: 160px;
     height: 30px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important; /*pour qu'il n'y est aucun texte à l'intérieur des surbrilllances*/
@@ -3681,13 +3665,13 @@ section.container-content-algorithme div.widget-analyse p.title.skeleton{
 }
 section.container-content-algorithme div.widget-analyse p.interpretation{
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 section.container-content-algorithme div.widget-analyse p.interpretation.skeleton{    
     display: inline-block;
     width: 100%;
     height: 88px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -3697,9 +3681,8 @@ section.container-content-algorithme div.widget-analyse button{
     margin: 0;
     margin: var(--SPACE_XS) 0;
 
-    color: var(--COLOR_BACKGROUND);
-    box-shadow: 0 0 10px var(--COLOR_ACCENT);
-    background-color: var(--COLOR_ACCENT);
+    color: var(--COLOR_ON_TERTIARY);
+    background-color: var(--COLOR_TERTIARY);
     overflow: hidden;
     position: relative;
 
@@ -3707,14 +3690,11 @@ section.container-content-algorithme div.widget-analyse button{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-content-algorithme div.widget-analyse button:hover {
-        background-color: var(--COLOR_ACCENT_HOVER);
-        box-shadow: 0 0 10px var(--COLOR_ACCENT_HOVER);
+        background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 92%, var(--COLOR_ON_TERTIARY) 8%);
     }
 }
 section.container-content-algorithme div.widget-analyse button:active {
-    background-color: var(--COLOR_ACCENT_ACTIVE);
-    box-shadow: 0 0 10px var(--COLOR_ACCENT_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: color-mix(in srgb, var(--COLOR_TERTIARY) 88%, var(--COLOR_ON_TERTIARY) 12%);
 }
 
 @media (max-width: 980px) {
@@ -3819,58 +3799,6 @@ div.container-note-save-workout div{
 }
 
 
-
-section.container-button-start {
-    width: 100%;
-    height: 70vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-@keyframes animation_button_echauffement {
-    0% {
-        background-color: var(--COLOR_ACCENT);
-        border-radius: 50%;
-        transform: scale(1);
-    }
-    20% {
-        background-color: var(--COLOR_ACCENT_ACTIVE);
-        border-radius: var(--BORDER_NORMAL);
-        transform: scale(var(--SCALE_MAX));
-    }
-    40% {
-        background-color: var(--COLOR_ACCENT_ACTIVE);
-        border-radius: 50%;
-        transform: scale(1);
-    }
-    100%{
-        background-color: var(--COLOR_ACCENT);
-        border-radius: 50%;
-        transform: scale(0);
-    }
-}
-section.container-button-start button.start-echauffement{
-    background-color: var(--COLOR_ACCENT);
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    font-size: 2.2rem;
-    font-weight: 1000;
-    transition: background-color var(--TIME_TRANSITION),
-                border-radius var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
-}
-@media (hover: hover) and (pointer: fine) {
-    section.container-button-start button.start-echauffement:hover{
-        background-color: var(--COLOR_ACCENT_HOVER);
-        transform: scale(var(--SCALE_SUP));
-    }
-}
-section.container-button-start button.start-echauffement.pret{
-    animation: animation_button_echauffement 0.8s ease-in-out forwards;
-}
-
-
 section.container-coach {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -3884,20 +3812,18 @@ section.container-coach div.card-coach{
     cursor: pointer;
     border: 2px solid var(--COLOR_SURFACE);
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-coach div.card-coach:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 section.container-coach div.card-coach:active{
-    transform: scale(var(--SCALE_NORMAL));
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-coach div.card-coach.selected#coach-bienveillant{
-    background-color: #20252e;
+    background-color: #20272e;
     border: 2px solid var(--COLOR_ACCENT);
 }
 section.container-coach div.card-coach.selected:active{transform: scale(1);} /*on empeche le selected de bouger lors d'un clic*/
@@ -3919,12 +3845,12 @@ section.container-coach div.information-coach {
 section.container-coach span.title-coach{
     font-size: var(--H1);
     font-weight: var(--FW_BOLD_SMALL);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 section.container-coach p.description-coach{
     font-size: var(--P);
     font-weight: normal;
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 @media (max-width: 1060px) {
     section.container-coach {
@@ -3968,8 +3894,8 @@ svg {
     animation: animation_avatars 4s ease-in-out infinite;
 }
 svg#bienveillant {
-    --COLOR_ITEM: var(--COLOR_ACCENT);
-    filter: drop-shadow(0px 0px 15px var(--COLOR_ACCENT));
+    --COLOR_ITEM: var(--COLOR_PRIMARY_CONTAINER);
+    filter: drop-shadow(0px 0px 15px var(--COLOR_ON_PRIMARY_CONTAINER));
 }
 svg#strict-motivant{
     --COLOR_ITEM: #bc5af2;
@@ -3980,11 +3906,11 @@ svg#copain{
     filter: drop-shadow(0px 0px 15px #5af2cedb);
 }
 
-svg#bienveillant circle.cercle-lumineux {fill: var(--COLOR_ACCENT);}
+svg#bienveillant circle.cercle-lumineux {fill: var(--COLOR_PRIMARY_CONTAINER);}
 svg#strict-motivant rect.carre-lumineux {fill: #bc5af2;}
 svg#copain circle.rectangle-arrondi-lumineux {fill: #5af2cedb;}
-svg circle.yeux-gauche {fill: var(--COLOR_TEXT_PRIMARY);}
-svg circle.yeux-droit {fill: var(--COLOR_TEXT_PRIMARY);}
+svg circle.yeux-gauche {fill: var(--COLOR_ON_SURFACE);}
+svg circle.yeux-droit {fill: var(--COLOR_ON_SURFACE);}
 
 
 
@@ -4000,37 +3926,36 @@ div.container-idee-prompt {
 }
 div.container-idee-prompt div.idee-prompt{
     width: fit-content;
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     font-size: var(--P_SMALL);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     text-align: center;
     border: 2px solid var(--COLOR_SURFACE);
     cursor: pointer;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
 }
 @keyframes animation_ideas_question {
     0% {
-        color: var(--COLOR_TEXT_SECONDARY);
-        background-color: var(--COLOR_BACKGROUND_CARD);
+        color: var(--COLOR_ON_SURFACE_VARIENT);
+        background-color: var(--COLOR_SURFACE_CONTAINER);
         transform: translateY(-15px) scale(0.8);
     }
     40% {
-        color: var(--COLOR_TEXT_PRIMARY);
-        background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+        color: var(--COLOR_ON_SURFACE);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
         transform: translateY(5px) scale(1.1);
     }
     70% {
-        color: var(--COLOR_TEXT_PRIMARY);
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        color: var(--COLOR_ON_SURFACE);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
         transform: translateY(-5px) scale(0.88);
     }
     100% {
-        color: var(--COLOR_TEXT_SECONDARY);
-        background-color: var(--COLOR_BACKGROUND_CARD);
+        color: var(--COLOR_ON_SURFACE_VARIENT);
+        background-color: var(--COLOR_SURFACE_CONTAINER);
         transform: translateY(0px) scale(1);
     }
 }
@@ -4038,8 +3963,9 @@ div.container-idee-prompt div.idee-prompt.generate{
     animation: animation_ideas_question 0.5s ease-out backwards;
 }
 div.container-idee-prompt div.idee-prompt.selected{
-    border: 2px solid var(--COLOR_ACCENT_TEXT);
-    color: var(--COLOR_TEXT_PRIMARY);
+    border: 2px solid var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_PRIMARY_CONTAINER);
+    color: var(--COLOR_ON_PRIMARY);
 }
 div.container-idee-prompt div.idee-prompt.generate:nth-child(1){
     animation-delay: 0.04s;
@@ -4053,7 +3979,7 @@ div.container-idee-prompt div.idee-prompt.generate:nth-child(3){
 div.container-idee-prompt div.idee-prompt.skeleton{
     color: transparent !important;
     min-width: 180px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE) !important;
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST) !important;
     min-height: 43px;
     overflow: hidden;
     animation: skeleton_animation 1s ease-out infinite;
@@ -4063,16 +3989,25 @@ div.container-idee-prompt div.idee-prompt.skeleton:nth-child(2){
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-idee-prompt div.idee-prompt:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    }
+    div.container-idee-prompt div.idee-prompt.selected:hover{
+        border: 2px solid var(--COLOR_ON_PRIMARY);
+        background-color: var(--COLOR_PRIMARY_CONTAINER);
+        color: var(--COLOR_ON_PRIMARY);
     }
 }
 div.container-idee-prompt div.idee-prompt:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
+}
+div.container-idee-prompt div.idee-prompt.selected:active{
+    border: 2px solid var(--COLOR_ON_PRIMARY);
+    background-color: var(--COLOR_PRIMARY_CONTAINER);
+    color: var(--COLOR_ON_PRIMARY);
 }
 button#afficher-suggestion {
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    color: var(--COLOR_TEXT_SECONDARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
     font-size: var(--P_SMALL);
@@ -4080,12 +4015,11 @@ button#afficher-suggestion {
 }
 @media (hover: hover) and (pointer: fine) {
     button#afficher-suggestion:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 button#afficher-suggestion:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 
 
@@ -4099,7 +4033,7 @@ div.container-card-prompt.skeleton {
     display: inline-block;
     width: 100%;
     height: 280px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     margin: 0;
@@ -4109,7 +4043,7 @@ div.container-card-prompt.skeleton {
     animation: skeleton_animation 1s ease-out infinite;
 }
 div.container-card-prompt div.card-prompt{
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     border-radius: var(--BORDER_BIG);
     min-height: 160px;
     overflow: hidden;
@@ -4118,16 +4052,15 @@ div.container-card-prompt div.card-prompt{
     justify-content: space-between;
     padding: var(--SPACE_XS);
     cursor: pointer;
-    transition: transform ease-out var(--TIME_TRANSITION_FAST), background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-card-prompt div.card-prompt:hover {
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 div.container-card-prompt div.card-prompt:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 div.container-card-prompt div.card-prompt p.question-user{
     display: -webkit-box;
@@ -4136,7 +4069,7 @@ div.container-card-prompt div.card-prompt p.question-user{
     line-clamp: 6; /* Je met également ça pour que ça assure la compatibilité avec tous les navigateurs */
     overflow: hidden;
     font-weight: var(--P);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 
     padding: var(--SPACE_XXS);
     padding-left: var(--SPACE_S);
@@ -4147,13 +4080,13 @@ div.container-card-prompt div.card-prompt p.date{
     display: flex;
     justify-content: center;
 
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_ON_SURFACE);
     padding: var(--SPACE_XXS);
     font-size: var(--H3);
     font-weight: var(--FW_BOLD);
     min-width: 150px;
     text-align: center;
-    border-right: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-right: 2px solid var(--COLOR_OUTLINE);
 }
 @media (max-width:1250px) {
     div.container-card-prompt {
@@ -4205,7 +4138,7 @@ section.container-question-prompt div.part-name-data div.name{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_HOVER);
+    border-bottom: 2px solid var(--COLOR_SECONDARY_CONTAINER);
     padding: var(--SPACE_XS) 0;
 }
 section.container-question-prompt div.part-name-data div.name span.title{
@@ -4249,7 +4182,7 @@ section.container-question-prompt div.part-name-data div.name i.icon_fleche_droi
 }
 section.container-question-prompt div.part-name-data span.data{
     font-size: var(--P);
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
     padding: var(--SPACE_XS) 0;
     font-weight: normal;
     white-space: pre-wrap; /*pour que le prompt s'affiche bien avec les retour à la ligne '\n' */
@@ -4259,7 +4192,7 @@ section.container-question-prompt div.part-name-data span.data.skeleton{
     width: 300px;
     height: 29px;
     margin-top: var(--SPACE_M);
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_SMALL);
     overflow: hidden;
     color: transparent !important;
@@ -4289,25 +4222,22 @@ div.container-bar-chat i{
     align-items: center;
     justify-content: center;
 
-    background-color: var(--COLOR_ANALYSE_START);
-    color: var(--COLOR_BACKGROUND);
+    background-color: var(--COLOR_TERTIARY);
+    color: var(--COLOR_ON_TERTIARY);
     font-size: var(--H1);
     width: 50px;
     min-width: 50px;
     height: 50px;
     border-radius: 50%;
     padding: var(--SPACE_XS);
-    box-shadow: 0 0 10px var(--COLOR_ANALYSE_START);
     transform: rotate(315deg);
     cursor: pointer;
 
     /*pr centrer l'icone car elle a plus de point visuel en haut*/
-    padding-top: 11px;
-    padding-right: 12px;
+    padding-top: 10px;
+    padding-right: 6px;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                box-shadow ease-out var(--TIME_TRANSITION)
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (max-width: 800px) {
     div.container-bar-chat {
@@ -4334,13 +4264,6 @@ div.container-bar-chat i{
     div.container-bar-chat textarea{
         min-height: 160px;
     }
-    div.container-bar-chat i{
-        font-size: 2rem;
-        width: 60px;
-        min-width: 60px;
-        height: 60px;
-        padding-left: 14px; /*pour bien centrée l'icone*/
-    }
 }
 @media (max-width: 460px) {
     div.container-bar-chat textarea{
@@ -4348,23 +4271,11 @@ div.container-bar-chat i{
         max-height: 350px;
         min-height: 70px;
     }
-    div.container-bar-chat i{
-        font-size: 2.1rem;
-        width: 65px;
-        min-width: 65px;
-        height: 65px;
-    }
 }
 @media (max-width: 380px) {
     div.container-bar-chat textarea{
         min-height: 180px;
         max-height: 500px;
-    }
-    div.container-bar-chat i{
-        font-size: 1.85rem;
-        width: 55px;
-        min-width: 55px;
-        height: 55px;
     }
 }
 
@@ -4378,14 +4289,14 @@ div.container-compteur-caractere {
     margin-top: -9px;
 }
 div.container-compteur-caractere span.title{
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     font-weight: var(--FW_BUTTON);
 }
 div.container-compteur-caractere span.nb-carac-restant{
     padding: var(--SPACE_XS);
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_TERTIARY);
     border-radius: var(--BORDER_BIG);
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_ON_TERTIARY);
     font-weight: var(--FW_BOLD_SMALL);
     width: 75px;
     text-align: center;
@@ -4410,23 +4321,21 @@ section.container-tabs-onglets div.tabs-onglets{
     flex-grow: 1;
     gap: var(--SPACE_XXS);
     padding-bottom: 0.37rem;
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     border-bottom: 2px solid transparent;
     cursor: pointer;
 
-    transition: color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: color ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_ACCENT_TEXT);}
+    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_PRIMARY);}
 }
 section.container-tabs-onglets div.tabs-onglets:active{
-    color: var(--COLOR_ACCENT_TEXT);
-    transform: scale(var(--SCALE_NORMAL));
+    color: var(--COLOR_PRIMARY);
 }
 section.container-tabs-onglets div.tabs-onglets.selected{
-    color: #91c3fd;
-    border-bottom: 2px solid #91c3fd;
+    color: var(--COLOR_PRIMARY);
+    border-bottom: 2px solid var(--COLOR_PRIMARY);
 }
 section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-remotivation{
     color: #ff8e8e;
@@ -4437,11 +4346,11 @@ section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-confiance{
     border-bottom: 2px solid #cc98fc;
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: #91c3fd;}
+    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: var(--COLOR_PRIMARY);}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:hover{color: #ff8e8e;}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:hover{color: #cc98fc;}
 }
-section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: #91c3fd;}
+section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: var(--COLOR_PRIMARY);}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:active{color: #ff8e8e;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:active{color: #cc98fc;}
 section.container-tabs-onglets div.tabs-onglets i{
@@ -4496,7 +4405,7 @@ section.container-phrase.mental::before {
     top: 0%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(225deg, #4197f4, #91c3fd);
+    background: linear-gradient(225deg, var(--COLOR_PRIMARY), var(--COLOR_ON_PRIMARY));
     filter: blur(50px) brightness(0.7) saturate(130%);
     z-index: -1;
     animation: fondu_phrase_large_display 3.5s ease-in-out infinite;
@@ -4724,34 +4633,34 @@ div.container-coeur {
 div.container-coeur div.coeur {
     width: 140px;
     height: 140px;
-    background-color: var(--COLOR_RED);
+    background-color: var(--COLOR_PRIMARY);
     margin: 5rem var(--SPACE_S);
     border-radius: 15px;
-    box-shadow: 0 0 40px var(--COLOR_RED);
+    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
     position: relative;
     animation: animation_coeur 0.8s ease-in-out infinite;
 }
 div.container-coeur div.coeur::before {
     content: "";
-    background-color: var(--COLOR_RED);
+    background-color: var(--COLOR_PRIMARY);
     position: absolute;
     top: -70px;
     left: 0;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_RED);
+    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
 }
 div.container-coeur div.coeur::after {
     content: "";
-    background-color: var(--COLOR_RED);
+    background-color: var(--COLOR_PRIMARY);
     position: absolute;
     top: 0;
     left: -70px;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_RED);
+    box-shadow: 0 0 40px var(--COLOR_PRIMARY);
 }
 @keyframes animation_coeur_desactive {
     0%{transform: scale(1) rotate(45deg);}
@@ -4759,32 +4668,32 @@ div.container-coeur div.coeur::after {
     100%{transform: scale(0.88) rotate(45deg);}
 }
 div.container-coeur div.coeur.desactive {
-    background-color: var(--COLOR_BACKGROUND_CARD);
-    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
+    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
     animation: none;
     animation: animation_coeur_desactive 0.8s ease-in-out forwards;
 }
 div.container-coeur div.coeur.desactive::before {
     content: "";
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     position: absolute;
     top: -70px;
     left: 0;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
+    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
 }
 div.container-coeur div.coeur.desactive::after {
     content: "";
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     position: absolute;
     top: 0;
     left: -70px;
     width: 140px;
     height: 140px;
     border-radius: 50%;
-    box-shadow: 0 0 40px var(--COLOR_BACKGROUND_CARD);
+    box-shadow: 0 0 40px var(--COLOR_SURFACE_CONTAINER);
 }
 div.container-coeur div.texte-coeur {
     position: absolute;
@@ -4795,11 +4704,11 @@ div.container-coeur div.texte-coeur {
     flex-direction: column;
 }
 div.container-coeur div.texte-coeur{
-    color: var(--COLOR_BACKGROUND);
+    color: var(--COLOR_ON_PRIMARY);
     text-align: center;
 }
 div.container-coeur div.texte-coeur.desactive{
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 div.container-coeur div.texte-coeur p.resultat{
     font-size: 4rem;
@@ -4817,13 +4726,11 @@ section.container-option-list div.option-list{
     justify-content: space-between;
     align-items: center;
 
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     padding: var(--SPACE_S);
 
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_TRANSITION);
 }
 section.container-option-list div.option-list:nth-child(1){
     border-top-left-radius: var(--BORDER_BIG);
@@ -4835,23 +4742,21 @@ section.container-option-list div.option-list:last-child{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-option-list div.option-list:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }
 }
 section.container-option-list div.option-list:active {
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    border-radius: var(--BORDER_BIG);
-    transform: scale(var(--SCALE_SMALL));
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-option-list div.option-list p{
     font-size: var(--H3);
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
 }
 section.container-option-list div.option-list i{
     display: none;
 
     font-size: 1.85rem;
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_PRIMARY);
 }
 section.container-option-list div.option-list.selected i{
     display: block;
@@ -4868,7 +4773,7 @@ section.container-historique-line.skeleton {
     display: inline-block;
     width: 100%;
     height: 280px;
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
     margin: 0;
@@ -4882,7 +4787,7 @@ section.container-historique-line div.card-historique-line{
     align-items: center;
     justify-content: space-between;
     height: 58px;
-    background-color: var(--COLOR_BACKGROUND_CARD);
+    background-color: var(--COLOR_SURFACE_CONTAINER);
     padding: 0.82rem;
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
@@ -4891,11 +4796,11 @@ section.container-historique-line div.card-historique-line{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-historique-line div.card-historique-line:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+        background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
     }  
 }
 section.container-historique-line div.card-historique-line:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);
 }
 section.container-historique-line div.card-historique-line.open{
     display: grid;
@@ -4907,14 +4812,14 @@ section.container-historique-line div.card-historique-line.open{
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-historique-line div.card-historique-line.open:hover{
-        background-color: var(--COLOR_BACKGROUND_CARD);
+        background-color: var(--COLOR_SURFACE_CONTAINER);
     }  
 }
 section.container-historique-line div.card-historique-line.open:active{
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
 }
 section.container-historique-line div.card-historique-line span.data{
-    color: var(--COLOR_TEXT_PRIMARY);
+    color: var(--COLOR_ON_SURFACE);
     font-size: var(--H3);
     font-weight: var(--FW_BUTTON);
 }
@@ -4926,11 +4831,11 @@ section.container-historique-line div.card-historique-line div.container-data{
 }
 section.container-historique-line div.card-historique-line span.data#fc-repos{
     font-size: var(--H2);
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_PRIMARY);
     font-weight: var(--FW_BOLD);
 }
 section.container-historique-line div.card-historique-line small{
-    color: var(--COLOR_TEXT_SECONDARY);
+    color: var(--COLOR_ON_SURFACE_VARIENT);
 }
 section.container-historique-line button.button-card-open {
     margin: 0;
@@ -4947,21 +4852,21 @@ section.container-historique-line button.button-card-open {
     100%{transform: translate(0, 0) scale(1);}
 }
 section.container-historique-line button.button-card-open#supprimer {
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    color: var(--COLOR_ACCENT_TEXT);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    color: var(--COLOR_PRIMARY);
     animation: animationButtonSupprInRecup 0.25s ease-in-out forwards;
 }
 section.container-historique-line button.button-card-open#modifier {
-    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
-    color: var(--COLOR_TEXT_PRIMARY);
+    background-color: var(--COLOR_SURFACE_CONTAINER_HIGH);
+    color: var(--COLOR_ON_SURFACE);
     animation: animationButtonModifierInRecup 0.25s ease-in-out forwards;
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-historique-line button.button-card-open#supprimer:hover {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
-    section.container-historique-line button.button-card-open#modifier:hover {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
+    section.container-historique-line button.button-card-open#supprimer:hover {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
+    section.container-historique-line button.button-card-open#modifier:hover {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
 }
-section.container-historique-line button.button-card-open#supprimer:active {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
-section.container-historique-line button.button-card-open#modifier:active {background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);}
+section.container-historique-line button.button-card-open#supprimer:active {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
+section.container-historique-line button.button-card-open#modifier:active {background-color: var(--COLOR_SURFACE_CONTAINER_HIGHEST);}
 @media (max-width: 1300px) {
     section.container-historique-line {
         grid-template-columns: repeat(3, 1fr);

@@ -58,7 +58,7 @@
     --COLOR_JAUNE: #e7e625;
 
     /*clair*/
-    --COLOR_ACCENT: #317be9;
+    /* --COLOR_ACCENT: #317be9;
     --COLOR_ON_ACCENT: #e1edff;
 
     --COLOR_ACCENT_HOVER: #2b6bcb;
@@ -77,16 +77,13 @@
     --COLOR_GLASSMORPHISM_HOVER: rgba(254, 254, 254, 0.8);
     --COLOR_GLASSMORPHISM_ACTIVE: rgba(254, 254, 254, 0.9);
 
-    /* SPRINTIA Analyse */
     --COLOR_ANALYSE_START: var(--COLOR_ACCENT);
     --COLOR_ANALYSE_END: #0a61e3;
 
-    /* 3D */
     --COLOR_BORDER_FLOATING_COMPONENT: rgba(255, 255, 255, 0.75);
     --COLOR_BORDER_FLOATING_COMPONENT_DARK: rgba(0, 0, 0, 0.15);
 
 
-    /* Autre couleur */ 
     --COLOR_RED: #f03131;
     --COLOR_ON_RED: #3B0404;
 
@@ -95,7 +92,7 @@
     --COLOR_RED_TEXT: #c40000;
     
     --COLOR_VERT: #00b850;
-    --COLOR_JAUNE: #adad01;
+    --COLOR_JAUNE: #adad01; */
 
     /* FONT */
     --H1: 1.78rem;

@@ -17,7 +17,6 @@
     --COLOR_TEXT_PRIMARY: #F0F4F8;
     --COLOR_TEXT_SECONDARY: #BDBDBD;
 
-
     /* GLASSMORPHISM */
     --COLOR_GLASSMORPHISM: rgba(43, 45, 46, 0.43);
     --COLOR_GLASSMORPHISM_HOVER: rgba(255, 255, 255, 0.2);
@@ -57,6 +56,46 @@
     
     --COLOR_VERT: #1fff80;
     --COLOR_JAUNE: #e7e625;
+
+    /*clair*/
+    --COLOR_ACCENT: #317be9;
+    --COLOR_ON_ACCENT: #e1edff;
+
+    --COLOR_ACCENT_HOVER: #2b6bcb;
+    --COLOR_ACCENT_ACTIVE: #2256a3;
+    --COLOR_ACCENT_TEXT: #004985;
+
+    --COLOR_BACKGROUND: #eeedf2;
+    --COLOR_BACKGROUND_CARD: #fefefe;
+    --COLOR_BACKGROUND_CARD_HOVER: #d5d5d5;
+    --COLOR_BACKGROUND_CARD_ACTIVE: #c2c2c2;
+
+    --COLOR_TEXT_PRIMARY: #1A1A1A;
+    --COLOR_TEXT_SECONDARY: #636366;
+    
+    --COLOR_GLASSMORPHISM: rgba(210, 210, 210, 0.25);
+    --COLOR_GLASSMORPHISM_HOVER: rgba(254, 254, 254, 0.8);
+    --COLOR_GLASSMORPHISM_ACTIVE: rgba(254, 254, 254, 0.9);
+
+    /* SPRINTIA Analyse */
+    --COLOR_ANALYSE_START: var(--COLOR_ACCENT);
+    --COLOR_ANALYSE_END: #0a61e3;
+
+    /* 3D */
+    --COLOR_BORDER_FLOATING_COMPONENT: rgba(255, 255, 255, 0.75);
+    --COLOR_BORDER_FLOATING_COMPONENT_DARK: rgba(0, 0, 0, 0.15);
+
+
+    /* Autre couleur */ 
+    --COLOR_RED: #f03131;
+    --COLOR_ON_RED: #3B0404;
+
+    --COLOR_RED_HOVER: #ca2929;
+    --COLOR_RED_ACTIVE: #b02424;
+    --COLOR_RED_TEXT: #c40000;
+    
+    --COLOR_VERT: #00b850;
+    --COLOR_JAUNE: #adad01;
 
     /* FONT */
     --H1: 1.78rem;
@@ -2054,7 +2093,6 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse {
     background-color: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
     backdrop-filter: blur(var(--BLUR_GLASSMORPHISM_PANELS)) saturate(var(--SATURATE_GLASSMORPHISM_PANELS));
-
     border-radius: var(--BORDER_BIG);
     box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
                 inset 0px 1px 3px var(--COLOR_BORDER_FLOATING_COMPONENT),
@@ -4675,8 +4713,8 @@ section.container-tabs-onglets div.tabs-onglets:active{
     transform: scale(var(--SCALE_NORMAL));
 }
 section.container-tabs-onglets div.tabs-onglets.selected{
-    color: #91c3fd;
-    border-bottom: 2px solid #91c3fd;
+    color: var(--COLOR_ACCENT);
+    border-bottom: 2px solid var(--COLOR_ACCENT);
 }
 section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-remotivation{
     color: #ff8e8e;
@@ -4687,11 +4725,11 @@ section.container-tabs-onglets div.tabs-onglets.selected#tabs-onglets-confiance{
     border-bottom: 2px solid #cc98fc;
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: #91c3fd;}
+    section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:hover{color: var(--COLOR_ACCENT);}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:hover{color: #ff8e8e;}
     section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:hover{color: #cc98fc;}
 }
-section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: #91c3fd;}
+section.container-tabs-onglets div.tabs-onglets#tabs-onglets-mental:active{color: var(--COLOR_ACCENT);}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-remotivation:active{color: #ff8e8e;}
 section.container-tabs-onglets div.tabs-onglets#tabs-onglets-confiance:active{color: #cc98fc;}
 section.container-tabs-onglets div.tabs-onglets i{
@@ -5053,7 +5091,7 @@ div.container-coeur div.texte-coeur {
     flex-direction: column;
 }
 div.container-coeur div.texte-coeur{
-    color: var(--COLOR_BACKGROUND);
+    color: var(--COLOR_ON_RED);
     text-align: center;
 }
 div.container-coeur div.texte-coeur.desactive{
@@ -5067,6 +5105,51 @@ div.container-coeur div.texte-coeur p.resultat{
 div.container-coeur div.texte-coeur p.unit{
     font-size: var(--P);
     font-weight: normal;
+}
+
+section.container-option-list div.option-list{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    padding: var(--SPACE_S);
+
+    cursor: pointer;
+    transition: background-color ease-out var(--TIME_TRANSITION),
+                border-radius ease-out var(--TIME_TRANSITION),
+                transform ease-out var(--TIME_TRANSITION_FAST);
+}
+section.container-option-list div.option-list:nth-child(1){
+    border-top-left-radius: var(--BORDER_BIG);
+    border-top-right-radius: var(--BORDER_BIG);
+}
+section.container-option-list div.option-list:last-child{
+    border-bottom-left-radius: var(--BORDER_BIG);
+    border-bottom-right-radius: var(--BORDER_BIG);
+}
+@media (hover: hover) and (pointer: fine) {
+    section.container-option-list div.option-list:hover{
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    }
+}
+section.container-option-list div.option-list:active {
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-radius: var(--BORDER_BIG);
+    transform: scale(var(--SCALE_SMALL));
+}
+section.container-option-list div.option-list p{
+    font-size: var(--H3);
+    color: var(--COLOR_TEXT_PRIMARY);
+}
+section.container-option-list div.option-list i{
+    display: none;
+
+    font-size: 1.85rem;
+    color: var(--COLOR_ACCENT_TEXT);
+}
+section.container-option-list div.option-list.selected i{
+    display: block;
 }
 
 

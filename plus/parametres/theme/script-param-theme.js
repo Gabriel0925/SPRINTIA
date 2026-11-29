@@ -8,7 +8,7 @@ function chargerNewTheme(theme) {
     if (theme=="theme-sombre") {
 
     } else {
-
+        
     }
 }
 

@@ -1,8 +1,6 @@
 :root {
     /* ACCENT */
     --COLOR_ACCENT: #5A97F2;
-    --COLOR_ON_ACCENT: #0A192F;
-
     --COLOR_ACCENT_HOVER: #75a7f0;
     --COLOR_ACCENT_ACTIVE: #8fb3e9;
     --COLOR_ACCENT_TEXT: #8eccff;
@@ -380,7 +378,7 @@ div.separation-line {
 button{
     background-color: var(--COLOR_ACCENT);
     border: none;
-    color: var(--COLOR_ON_ACCENT);
+    color: var(--COLOR_BACKGROUND);
     margin: var(--SPACE_XS);
     padding: var(--SPACE_M);
     border-radius: var(--BORDER_NORMAL);
@@ -4248,9 +4246,12 @@ div.container-idee-prompt div.idee-prompt{
     text-align: center;
     border: 2px solid var(--COLOR_BACKGROUND);
     cursor: pointer;
+    opacity: 0.85;
 
     transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                border ease-out var(--TIME_TRANSITION),
+                opacity ease-out var(--TIME_TRANSITION_FAST),
+                border ease-out var(--TIME_TRANSITION_FAST),
+                color ease-out var(--TIME_TRANSITION),
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @keyframes animation_ideas_question {
@@ -4279,9 +4280,10 @@ div.container-idee-prompt div.idee-prompt.generate{
     animation: animation_ideas_question 0.5s ease-out backwards;
 }
 div.container-idee-prompt div.idee-prompt.selected{
-    border: 2px solid var(--COLOR_ON_ACCENT);
-    background-color: var(--COLOR_ACCENT);
-    color: var(--COLOR_ON_ACCENT);
+    border: 2px solid var(--COLOR_ANALYSE_START);
+    background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    color: var(--COLOR_TEXT_PRIMARY);
+    opacity: 1;
 }
 div.container-idee-prompt div.idee-prompt.generate:nth-child(1){
     animation-delay: 0.04s;
@@ -4310,7 +4312,7 @@ div.container-idee-prompt div.idee-prompt.skeleton:nth-child(2){
 }
 div.container-idee-prompt div.idee-prompt:active{
     background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    transform: scale(0.86, var(--SCALE_NORMAL));
 }
 button#afficher-suggestion {
     background-color: var(--COLOR_BACKGROUND_CARD);

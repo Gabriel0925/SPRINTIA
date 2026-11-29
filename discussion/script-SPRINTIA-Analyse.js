@@ -171,6 +171,7 @@ async function raccourciPrompt() {
                         }
                         elt.classList.add("selected")
                     }
+                    resizeTextArea()
                 })
 
                 inputForPrompt.addEventListener("input", () => {
@@ -601,23 +602,23 @@ function init() {
     }
 }
 
+function resizeTextArea() {
+    const textAreaPrompt = document.getElementById("promt-user");
+    textAreaPrompt.style.height = "auto" /*réinitialisation de la height au moins si le user efface son texte, le textarea se rétrécit*/
+    // on met comme hauteur au textArea le nombre de pixel qui nous permet de scroller
+    textAreaPrompt.style.height=(textAreaPrompt.scrollHeight + 6) + "px" // on fait +6 pour prendre en compte les bordures de 3px en haut et en bas
+
+    // si la longueur du prompt est sup à 150 alors on autorise le fait de sroller dans la textArea
+    if (textAreaPrompt.scrollHeight > 150) {
+        textAreaPrompt.style.overflowY = "auto"
+    } else if (textAreaPrompt.scrollHeight < 150) {
+        textAreaPrompt.style.overflowY = "hidden"
+    }
+}
 
 document.addEventListener("DOMContentLoaded", async() => {
     const textArea = document.getElementById("promt-user");
-    if (textArea) {
-        textArea.addEventListener("input", () => {
-            textArea.style.height = "auto" /*réinitialisation de la height au moins si le user efface son texte, le textarea se rétrécit*/
-            // on met comme hauteur au textArea le nombre de pixel qui nous permet de scroller
-            textArea.style.height=(textArea.scrollHeight + 6) + "px" // on fait +6 pour prendre en compte les bordures de 3px en haut et en bas
-
-            // si la longueur du prompt est sup à 150 alors on autorise le fait de sroller dans la textArea
-            if (textArea.scrollHeight > 150) {
-                textArea.style.overflowY = "auto"
-            } else if (textArea.scrollHeight < 150) {
-                textArea.style.overflowY = "hidden"
-            }
-        })
-    }
+    if (textArea) {textArea.addEventListener("input", resizeTextArea)}
 
     const buttonAnalyse = document.getElementById("button-SPRINTIA-analyse-ask")
     if (buttonAnalyse) {

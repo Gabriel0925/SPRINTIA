@@ -46,8 +46,6 @@
 
     /* Autre couleur */ 
     --COLOR_RED: #f25a5a;
-    --COLOR_ON_RED: #3B0606;
-
     --COLOR_RED_HOVER: #f07575;
     --COLOR_RED_ACTIVE: #e98f8f;
     --COLOR_RED_TEXT: #ff8e8e;
@@ -460,15 +458,14 @@ button.size-block.left {
 }
 button.supprimer {
     background-color: var(--COLOR_RED);
-    color: var(--COLOR_ON_RED);
 }
 @media (hover: hover) and (pointer: fine) {
     button.supprimer:hover {
-        background-color: #fe6d6d;
+        background-color: var(--COLOR_RED_HOVER);
     }
 }
 button.supprimer:active {
-    background-color: #ff8585;
+    background-color: var(--COLOR_RED_ACTIVE);
 }
 
 
@@ -5002,7 +4999,7 @@ div.container-coeur div.texte-coeur {
     flex-direction: column;
 }
 div.container-coeur div.texte-coeur{
-    color: var(--COLOR_ON_RED);
+    color: var(--COLOR_BACKGROUND);
     text-align: center;
 }
 div.container-coeur div.texte-coeur.desactive{

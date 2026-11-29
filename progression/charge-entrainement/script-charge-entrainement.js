@@ -266,15 +266,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (document.getElementById("statut").textContent != "Pas de statut") {
                     // l'URL
                     window.location.href = `../../discussion/discussion.html?question=Analyse ma charge d'entraînement en interprétant ce que 
-    SPRINTIA a analysé mais en apportant une plus-value qu'un algorithme ne peut pas comprendre. De plus, tu vas me suggérer un conseil 
-    actionnable pour mon prochain entraînement et propose-moi un type d'entraînement à privilégier (en précisant le RPE cible (de 1 à 10) cohérent 
-    avec l'état de ma charge d'entraînement).?data=true` // on met data true pour que ensuite le code aille cherché les datas dans le localstorage
+SPRINTIA a analysé mais en apportant une plus-value qu'un algorithme ne peut pas comprendre. De plus, tu vas me suggérer un conseil 
+actionnable pour mon prochain entraînement et propose-moi un type d'entraînement à privilégier (en précisant le RPE cible (de 1 à 10) cohérent 
+avec l'état de ma charge d'entraînement).?data=true` // on met data true pour que ensuite le code aille cherché les datas dans le localstorage
 
                     const dataAlgorithmeEphemere = `Voici ce que SPRINTIA a interpreté : 
-    Statut : ${document.getElementById("statut").textContent}
-    Charge aiguë (7J) : ${Number(document.querySelector("div.part-jauge.selected span.score").textContent)} CE (=charge entraînement)
-    Charge chronique (28J) : ${Number(document.getElementById("charge-28j").textContent)} CE
-    Cible pour être productif : ${document.getElementById("cible").textContent} CE`
+Statut : ${document.getElementById("statut").textContent}
+Charge aiguë (7J) : ${Number(document.querySelector("div.part-jauge.selected span.score").textContent)} CE (=charge entraînement)
+Charge chronique (28J) : ${Number(document.getElementById("charge-28j").textContent)} CE
+Cible pour être productif : ${document.getElementById("cible").textContent} CE`
                     // on y met dans le local storage pour pouvoir ensuite aller le chercher
                     localStorage.setItem("dataAlgorithmeEphemere", dataAlgorithmeEphemere)
                 } else {

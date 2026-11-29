@@ -240,7 +240,7 @@ async function affichageStyleCoach() {
 
 
 // -- Recup des paramètres dans l'URL (methode get) ---
-function paramURL() {
+function returParamUrl() {
     const settingURL = window.location.search // on check si il y a des params dans l'url
 
     if (settingURL) {
@@ -255,21 +255,28 @@ function paramURL() {
             dicoParametres[tableauKeyValue[0]] = decodeURIComponent(tableauKeyValue[1])
         }
 
-        if (dicoParametres.question) { // si il y a une question alors on le met dans le textarea
-            let textarea = document.getElementById("promt-user")
-            if (textarea) {
-                textarea.value = dicoParametres.question
-            }
-        }
-
-        if (dicoParametres.data && dicoParametres.data == "true") {
-            dataInLocalStorage = true
-        }
-
-        return true // il y avait des choses dans l'url donc on return true pour pas lancer les raccourcis
-    } else {
-        return false
+        return dicoParametres
     }
+
+    return undefined
+}
+function paramURL() {
+    const dicoParametres = returParamUrl()
+
+    if (dicoParametres==undefined) {return false}
+
+    if (dicoParametres.question) { // si il y a une question alors on le met dans le textarea
+        let textarea = document.getElementById("promt-user")
+        if (textarea) {
+            textarea.value = dicoParametres.question
+        }
+    }
+
+    if (dicoParametres.data && dicoParametres.data == "true") {
+        dataInLocalStorage = true
+    }
+
+    return true // il y avait des choses dans l'url donc on return true pour pas lancer les raccourcis
 }
 // -- Fin recup des paramètres dans l'URL (methode get) ---
 
@@ -451,6 +458,7 @@ async function generatePrompt() {
     let tableauConsigneFinPrompt = {"text_fin_prompt": undefined, "data_ephemere_detail_entrainement": undefined}
     // si on a mis des données ephemeres dans local storage
     let dataAlgorithme = localStorage.getItem("dataAlgorithmeEphemere")
+
     if (dataInLocalStorage == true && dataAlgorithme!=null){
 
         // si les données ephemeres proviennent de l'appronfondissement de l'analyse d'un entraînement

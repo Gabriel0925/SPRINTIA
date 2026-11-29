@@ -4252,7 +4252,7 @@ div.container-idee-prompt div.idee-prompt{
     cursor: pointer;
 
     transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                border ease-out var(--TIME_TRANSITION)
+                border ease-out var(--TIME_TRANSITION),
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @keyframes animation_ideas_question {

@@ -5191,13 +5191,26 @@ div#sapin-noel{
     font-size: var(--H2);
 }
 div#sapin-noel span{
+    display: inline-block;
     font-family: monospace;
 }
 @keyframes animation_etoile{
-    0% {color: var(--COLOR_ACCENT);}
-    33% {color: var(--COLOR_TEXT_PRIMARY);}
-    66% {color: var(--COLOR_ACCENT_TEXT);}
-    100% {color: #8A50D8;}
+    0% {
+        color: var(--COLOR_ACCENT);
+        text-shadow: 0px 0px 4px var(--COLOR_ACCENT);
+    }
+    33% {
+        color: var(--COLOR_TEXT_PRIMARY);
+        text-shadow: 0px 0px 12px var(--COLOR_TEXT_PRIMARY);
+    }
+    66% {
+        color: var(--COLOR_ACCENT_TEXT);
+        text-shadow: 0px 0px 4px var(--COLOR_ACCENT_TEXT);
+    }
+    100% {
+        color: #8A50D8;
+        text-shadow: 0px 0px 8px #8A50D8;
+    }
 }
 div#sapin-noel span.animation {
     color: var(--COLOR_ACCENT);

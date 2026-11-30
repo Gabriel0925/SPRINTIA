@@ -1,4 +1,6 @@
 function createSpan(divSapinNoel, i, symbole) {
+    const div = document.createElement("div")
+
     if (symbole == "★") {
         const eltEtoileSapin = document.createElement("span")
         eltEtoileSapin.classList.add("etoile-sapin")
@@ -7,7 +9,7 @@ function createSpan(divSapinNoel, i, symbole) {
         const eltBr = document.createElement("br")
 
         eltEtoileSapin.appendChild(eltBr)
-        divSapinNoel.appendChild(eltEtoileSapin)
+        div.appendChild(eltEtoileSapin)
 
     } else {
         let nbEtoileInThisLine = 1+i*2
@@ -15,14 +17,16 @@ function createSpan(divSapinNoel, i, symbole) {
         for (let i2 = 0; i2<nbEtoileInThisLine ;i2++) {
             const eltSpan = document.createElement("span")
             eltSpan.classList.add("animation")
-            eltSpan.style.animationDelay = i*0.15+"s"
             eltSpan.textContent = symbole
 
-            const eltBr = document.createElement("br")
-            eltSpan.appendChild(eltBr)
-            divSapinNoel.appendChild(eltSpan)          
+            // delay de l'animation aléatoire, entre 0 et 1.5s car "Math.random()" renvoie une nombre entre 0 et 1
+            eltSpan.style.animationDelay = Math.random()*1.5+"s"
+
+            div.appendChild(eltSpan)    
         }
     }
+
+    divSapinNoel.appendChild(div)
 }
 
 document.addEventListener("DOMContentLoaded", function() {

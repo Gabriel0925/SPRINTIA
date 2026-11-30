@@ -171,6 +171,7 @@ async function raccourciPrompt() {
                         }
                         elt.classList.add("selected")
                     }
+
                     resizeTextArea()
                 })
 
@@ -270,6 +271,7 @@ function paramURL() {
         let textarea = document.getElementById("promt-user")
         if (textarea) {
             textarea.value = dicoParametres.question
+            resizeTextArea()
         }
     }
 

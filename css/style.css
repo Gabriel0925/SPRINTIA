@@ -5190,6 +5190,9 @@ div#sapin-noel{
     text-align: center;
     font-size: var(--H2);
 }
+div#sapin-noel span{
+    font-family: monospace;
+}
 @keyframes animation_etoile{
     0% {color: blue;}
     33% {color: green;}
@@ -5197,7 +5200,10 @@ div#sapin-noel{
     100% {color: red;}
 }
 div#sapin-noel span.animation {
-    animation: animation_etoile 0.5s infinite;
+    animation: animation_etoile 0.75s infinite;
+}
+div#sapin-noel span.etoile-sapin {
+    color: yellow;
 }
 div#sapin-noel span.tronc-sapin {
     color: #a52a2a;

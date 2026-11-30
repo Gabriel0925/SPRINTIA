@@ -5064,10 +5064,6 @@ section.container-option-list div.option-list.selected i{
     display: block;
 }
 
-p#sapin-noel{
-    white-space: pre; /*pour afficher les espaces et les retour à la ligne*/
-}
-
 
 section.container-historique-line {
     display: grid;
@@ -5187,6 +5183,24 @@ section.container-historique-line button.button-card-open#modifier:active {backg
     section.container-historique-line {
         grid-template-columns: repeat(1, 1fr);
     }
+}
+
+
+div#sapin-noel{
+    text-align: center;
+    font-size: var(--H2);
+}
+@keyframes animation_etoile{
+    0% {color: blue;}
+    33% {color: green;}
+    66% {color: yellow;}
+    100% {color: red;}
+}
+div#sapin-noel span.animation {
+    animation: animation_etoile 0.5s infinite;
+}
+div#sapin-noel span.tronc-sapin {
+    color: #a52a2a;
 }
 
 

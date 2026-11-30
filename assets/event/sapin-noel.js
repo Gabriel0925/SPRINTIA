@@ -1,12 +1,32 @@
-const pSapinNoel = document.getElementById("sapin-noel")
+function createSpan(divSapinNoel, i, symbole) {
+    const eltSpan = document.createElement("span")
+    eltSpan.classList.add("animation")
+    eltSpan.textContent = symbole.repeat(1+i*2)
 
-function generateSapinNoel(nbEtoile) {
-    let espace = " "
-    let etoile = "*"
+    const eltBr = document.createElement("br")
 
-    for (let i=1; i<=nbEtoile; i++) {
-        pSapinNoel.textContent += espace.repeat(nbEtoile-i)+etoile.repeat(i)+"\n"
-    }
+    eltSpan.appendChild(eltBr)
+    divSapinNoel.appendChild(eltSpan)
 }
 
-generateSapinNoel(15)
+document.addEventListener("DOMContentLoaded", function() {
+    const divSapinNoel = document.getElementById("sapin-noel")
+
+    if (divSapinNoel) {
+        // on fait les branches de bases
+        for (let i=0; i<10; i++) {
+            // on met létoile sur le sapin
+            if (i==0) {
+                createSpan(divSapinNoel, i, "⭐")
+            } else {
+                createSpan(divSapinNoel, i, "*")
+            }
+        }
+
+        // on fait le socle
+        const eltTroncSapin = document.createElement("span")
+        eltTroncSapin.classList.add("tronc-sapin")
+        eltTroncSapin.textContent = "| | |"
+        divSapinNoel.appendChild(eltTroncSapin)
+    }
+})

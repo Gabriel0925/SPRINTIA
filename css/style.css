@@ -5064,6 +5064,10 @@ section.container-option-list div.option-list.selected i{
     display: block;
 }
 
+p#sapin-noel{
+    white-space: pre; /*pour afficher les espaces et les retour à la ligne*/
+}
+
 
 section.container-historique-line {
     display: grid;

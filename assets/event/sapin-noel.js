@@ -3,12 +3,8 @@ function createSpan(divSapinNoel, i, symbole) {
 
     if (symbole == "★") {
         const eltEtoileSapin = document.createElement("span")
-        eltEtoileSapin.classList.add("etoile-sapin")
+        eltEtoileSapin.classList.add("animation")
         eltEtoileSapin.textContent = symbole
-
-        const eltBr = document.createElement("br")
-
-        eltEtoileSapin.appendChild(eltBr)
         div.appendChild(eltEtoileSapin)
 
     } else {
@@ -46,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function() {
         // on fait le socle
         const eltTroncSapin = document.createElement("span")
         eltTroncSapin.classList.add("tronc-sapin")
-        eltTroncSapin.textContent = "| | |"
+        eltTroncSapin.textContent = "||||"
         divSapinNoel.appendChild(eltTroncSapin)
     }
 })

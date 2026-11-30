@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.23"
+const VERSION_CACHE = "V1.2.25"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",
@@ -10,6 +10,9 @@ const fileInCache = [
     "/assets/bibliotheques/chart.min.js", "/assets/bibliotheques/dexie.js", "/assets/bibliotheques/email.min.js",  "/assets/bibliotheques/GPXParser.min.js",
     "/assets/bibliotheques/leaflet.css", "/assets/bibliotheques/leaflet.js", "/assets/bibliotheques/papaparse.min.js", "/assets/bibliotheques/simplify.js",
     "/assets/bibliotheques/images/marker-icon-2x.png", "/assets/bibliotheques/images/marker-icon.png","/assets/bibliotheques/images/marker-shadow.png",
+
+    // EVENT
+    "/assets/event/sapin-noel.js",
 
     // FONTS
     "/assets/fonts/zalando-sans-semiexpanded-v3-latin-500.woff2", "/assets/fonts/zalando-sans-semiexpanded-v3-latin-600.woff2", 
@@ -118,8 +121,6 @@ const fileInCache = [
     "/plus/parametres/licence/licence.html",
 
     "/plus/parametres/SPRINTIA-analyse/SPRINTIA-analyse.html", "/plus/parametres/SPRINTIA-analyse/a-propos.html", "/plus/parametres/SPRINTIA-analyse/config-SPRINTIA-analyse.js",
-
-    "/plus/parametres/theme/theme.html", "/plus/parametres/theme/script-param-theme.js",
 
     "/plus/profil/modification-profil.html", "/plus/profil/profil.html", "/plus/profil/script-modification-profil.js", "/plus/profil/script-profil.js",
 

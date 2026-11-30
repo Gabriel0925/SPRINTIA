@@ -12,7 +12,7 @@ function createSpan(divSapinNoel, i, symbole) {
     } else {
         let nbEtoileInThisLine = 1+i*2
 
-        for (let i2 = 0; i2<nbEtoileInThisLine ;i++) {
+        for (let i2 = 0; i2<nbEtoileInThisLine ;i2++) {
             const eltSpan = document.createElement("span")
             eltSpan.classList.add("animation")
             eltSpan.style.animationDelay = i*0.15+"s"

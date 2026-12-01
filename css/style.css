@@ -1045,6 +1045,25 @@ div.carousel div.card-tool p{
     overflow: hidden; 
 }
 
+div.carousel div.carousel-content div.card-record-perso {
+    display: block;
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    padding: var(--SPACE_XS);
+    border-radius: var(--BORDER_BIG);
+    overflow: hidden;
+}
+div.carousel div.carousel-content div.card-record-perso i{
+    padding: var(--SPACE_XS);
+    border-radius: 50%;
+    background-color: var(--COLOR_ACCENT);
+    font-size: var(--H1);
+}
+div.carousel div.carousel-content div.card-record-perso p{
+    padding: var(--SPACE_XS);
+    font-size: var(--H3);
+    font-weight: var(--FW_BUTTON);
+}
+
 
 section.container-workout-cards {
     display: grid;

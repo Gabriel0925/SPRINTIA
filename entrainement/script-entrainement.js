@@ -545,8 +545,30 @@ async function exporterData(dataWorkout) {
     }
 }
 
-function createH2Record() {
+function createCardRecord(textInCard) {
+    const carouselContent = document.querySelector(".carousel-content") || undefined
+    if (carouselContent == undefined) {return undefined}
 
+    const baliseHrefCard = document.createElement("a")
+    baliseHrefCard.href = "../plus/records-personnels/records-personnels.html"
+
+    // on créer la div de la card
+    const divCardRecord = document.createElement("div")
+    divCardRecord.classList.add("card-record-perso")
+
+    // création de l'icone
+    const baliseIcon = document.createElement("i")
+    baliseIcon.classList.add("icon_record")
+
+    // creation du texte
+    const baliseParagraphe = document.createElement("p")
+    baliseParagraphe.textContent = textInCard
+
+    // on ajoute tous dans la card
+    divCardRecord.appendChild(baliseIcon)
+    divCardRecord.appendChild(baliseParagraphe)
+    baliseHrefCard.appendChild(divCardRecord)
+    carouselContent.appendChild(baliseHrefCard)
 }
 
 async function affichageRecord(dataWorkout) {
@@ -572,7 +594,10 @@ async function affichageRecord(dataWorkout) {
         });
     }
 
-    createH2Record()
+    // on parcourt les records et on créer une card
+    for (const elt of dataRecords) {
+        createCardRecord("Votre meilleur temps sur 10 km à ce jour !")
+    }
 }
 
 async function initialisation() {

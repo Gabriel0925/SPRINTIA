@@ -545,6 +545,36 @@ async function exporterData(dataWorkout) {
     }
 }
 
+function createH2Record() {
+
+}
+
+async function affichageRecord(dataWorkout) {
+    const idWorkout = dataWorkout.id||undefined
+    const sportWorkout = dataWorkout.sport||undefined
+
+    // petite vérif
+    if (sportWorkout==undefined) {return undefined}
+    if (sportWorkout!="Course" && sportWorkout != "Vélo" && sportWorkout != "Natation") {return undefined}
+
+    const dataRecords = await db.records.where("id_entrainement").equals(idWorkout).toArray()
+
+    // ça veut dire qu'il n'y a pas de record
+    if (dataRecords.length <= 0) {return undefined}
+    
+    // à partir de ce moment on sait que c'est un record
+
+    // on commence par supprimer la classe "not-display" du h2 et du carousel
+    const eltNotDisplay = document.querySelectorAll(".not-display")
+    if (eltNotDisplay.length>0) {
+        eltNotDisplay.forEach(element => {
+            element.classList.remove("not-display")
+        });
+    }
+
+    createH2Record()
+}
+
 async function initialisation() {
     // ?workout=id
     const settingURL = window.location.search // recup des parametres de l'URL de la page 
@@ -566,6 +596,9 @@ async function initialisation() {
 
                 // ajout de la structure html
                 afficherData(dataWorkout)
+
+                // si c'est un record on affiche une bannière
+                affichageRecord(dataWorkout)
 
                 // on donne un role au bouton
                 let buttonPartageWorkout = document.getElementById("button-partager-entrainement")

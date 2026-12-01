@@ -305,6 +305,9 @@ h2{
     color: var(--COLOR_TEXT_PRIMARY);
     margin: var(--SPACE_M) 0;
 }
+h2.not-display{
+    display: none;
+}
 h2#conserver-data {
     margin-bottom: 0;
 }
@@ -963,6 +966,9 @@ div.carousel {
     height: fit-content;
     scroll-snap-type: x mandatory; /* Force l'arrêt sur une carte */
     scroll-behavior: smooth;
+}
+div.carousel.not-display{
+    display: none;
 }
 div.carousel.table {
     display: block;
@@ -4648,10 +4654,10 @@ section.container-tabs-onglets div.tabs-onglets{
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
-    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_ACCENT_TEXT);}
+    section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_ACCENT);}
 }
 section.container-tabs-onglets div.tabs-onglets:active{
-    color: var(--COLOR_ACCENT_TEXT);
+    color: var(--COLOR_ACCENT);
     transform: scale(var(--SCALE_NORMAL));
 }
 section.container-tabs-onglets div.tabs-onglets.selected{

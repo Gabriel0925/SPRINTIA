@@ -1312,8 +1312,7 @@ textarea {
 
     border: 3px solid transparent;
     resize: vertical;
-    transition: border ease-out var(--TIME_TRANSITION_FAST),
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_TRANSITION_FAST);
 }
 textarea#id-prompt {
     min-height: 300px;

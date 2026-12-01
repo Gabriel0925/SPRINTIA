@@ -5053,6 +5053,20 @@ div.container-coeur div.texte-coeur p.resultat{
     font-weight: var(--FW_BOLD_SMALL);
     margin-top: -50px;
 }
+@keyframes animation_chiffres {
+    0% {
+        transform: translateY(-20px) scale(0.8);
+    }
+    65% {
+        transform: translateY(5px) scale(1.1);
+    }
+    100% {
+        transform: translateY(0px) scale(1);
+    }
+}
+div.container-coeur div.texte-coeur p.resultat.load{
+    animation: animation_chiffres ease-in-out 0.4s;
+}
 div.container-coeur div.texte-coeur p.unit{
     font-size: var(--P);
     font-weight: normal;

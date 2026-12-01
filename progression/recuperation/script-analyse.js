@@ -187,6 +187,8 @@ async function init() {
         let pResultat = document.getElementById("fc-repos-today")
         if (pResultat) {
             pResultat.textContent = fcReposAujourdhui
+
+            pResultat.classList.add("load")
         }
     } else {
         if (divCoeur && divTextCoeur) {

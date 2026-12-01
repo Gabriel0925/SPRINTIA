@@ -218,6 +218,9 @@ async function nettoyerDatas(conserverDatas) { // conserverDatas vaut soit 30J/9
                     if (entrainementRecord && entrainementRecord.length > 0) {
                         for (const elt2 of entrainementRecord) {
                             await db.records.delete(elt2.id)
+
+                            await refreshRecord()
+
                             nbOperation+=1
                         }
                     }

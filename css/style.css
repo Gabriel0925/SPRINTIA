@@ -1051,12 +1051,27 @@ div.carousel div.carousel-content div.card-record-perso {
     padding: var(--SPACE_XS);
     border-radius: var(--BORDER_BIG);
     overflow: hidden;
+
+    cursor: pointer;
+    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
+                transform ease-out var(--TIME_TRANSITION_FAST);
+}
+@media(hover: hover) and (pointer: fine) {
+    div.carousel div.carousel-content div.card-record-perso:hover {
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    }
+}
+div.carousel div.carousel-content div.card-record-perso:active {
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    transform: scale(var(--SCALE_SMALL));
 }
 div.carousel div.carousel-content div.card-record-perso i{
+    display: block;
     padding: var(--SPACE_XS);
     border-radius: 50%;
     background-color: var(--COLOR_ACCENT);
     font-size: var(--H1);
+    width: fit-content;
 }
 div.carousel div.carousel-content div.card-record-perso p{
     padding: var(--SPACE_XS);

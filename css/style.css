@@ -3366,7 +3366,7 @@ div.form-different-button:active {
     border-radius: 4rem;
     border: 4px solid var(--COLOR_ACCENT_ACTIVE);
     color: var(--COLOR_ACCENT_ACTIVE);
-    transform: scale(var(--SCALE_NORMAL));
+    transform: scale(0.86, var(--SCALE_NORMAL));
 }
 
 

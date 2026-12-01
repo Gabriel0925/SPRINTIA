@@ -594,9 +594,32 @@ async function affichageRecord(dataWorkout) {
         });
     }
 
+    // dico des phrases en fonction du type de record
+    const dicoPhraseForRecord = {
+        "distance-plus-longue":"Votre plus long entraînement à ce jour !",
+
+        "1-kilometres-course":"Votre meilleur temps sur 1 km à ce jour !",
+        "5-kilometres-course":"Votre meilleur temps sur 5 km à ce jour ",
+        "10-kilometres-course":"Votre meilleur temps sur 10 km à ce jour ",
+        "21-kilometres-course":"Votre meilleur temps sur 21 km à ce jour ",
+        "42-kilometres-course":"Votre meilleur temps sur 42 km à ce jour ",
+
+        "10-kilometres-velo":"Votre meilleur temps sur 10 km à ce jour !",
+        "20-kilometres-velo":"Votre meilleur temps sur 20 km à ce jour !",
+        "50-kilometres-velo":"Votre meilleur temps sur 50 km à ce jour !",
+        "100-kilometres-velo":"Votre meilleur temps sur 100 km à ce jour !",
+        "150-kilometres-velo":"Votre meilleur temps sur 150 km à ce jour !",
+
+        "100-metres-natation":"Votre meilleur temps sur 100 m à ce jour !",
+        "400-metres-natation":"Votre meilleur temps sur 400 m à ce jour !",
+        "1000-metres-natation":"Votre meilleur temps sur 1000 m à ce jour !",
+        "1500-metres-natation":"Votre meilleur temps sur 1500 m à ce jour !",
+        "3800-metres-natation":"Votre meilleur temps sur 3800 m à ce jour !"
+    }
+
     // on parcourt les records et on créer une card
     for (const elt of dataRecords) {
-        createCardRecord("Votre meilleur temps sur 10 km à ce jour !")
+        createCardRecord(dicoPhraseForRecord[elt.type_record])
     }
 }
 

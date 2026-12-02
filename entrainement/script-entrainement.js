@@ -545,12 +545,12 @@ async function exporterData(dataWorkout) {
     }
 }
 
-function createCardRecord(textInCard) {
+function createCardRecord(textInCard, sport) {
     const carouselContent = document.querySelector(".carousel-content") || undefined
     if (carouselContent == undefined) {return undefined}
 
     const baliseHrefCard = document.createElement("a")
-    baliseHrefCard.href = "../plus/records-personnels/records-personnels.html"
+    baliseHrefCard.href = `../plus/records-personnels/records-personnels.html?sport=${sport}`
 
     // on créer la div de la card
     const divCardRecord = document.createElement("div")
@@ -601,8 +601,8 @@ async function affichageRecord(dataWorkout) {
         "1-kilometres-course":"Votre meilleur temps sur 1 km à ce jour !",
         "5-kilometres-course":"Votre meilleur temps sur 5 km à ce jour ",
         "10-kilometres-course":"Votre meilleur temps sur 10 km à ce jour ",
-        "21-kilometres-course":"Votre meilleur temps sur 21 km à ce jour ",
-        "42-kilometres-course":"Votre meilleur temps sur 42 km à ce jour ",
+        "21-kilometres-course":"Votre meilleur temps sur semi-marathon à ce jour ",
+        "42-kilometres-course":"Votre meilleur temps sur marathon à ce jour ",
 
         "10-kilometres-velo":"Votre meilleur temps sur 10 km à ce jour !",
         "20-kilometres-velo":"Votre meilleur temps sur 20 km à ce jour !",
@@ -619,7 +619,7 @@ async function affichageRecord(dataWorkout) {
 
     // on parcourt les records et on créer une card
     for (const elt of dataRecords) {
-        createCardRecord(dicoPhraseForRecord[elt.type_record])
+        createCardRecord(dicoPhraseForRecord[elt.type_record], elt.sport)
     }
 }
 

@@ -1083,6 +1083,7 @@ div.carousel div.carousel-content div.card-record-perso p{
     padding: var(--SPACE_XS);
     font-size: var(--H3);
     font-weight: var(--FW_BUTTON);
+    min-height: 95px;
 }
 
 
@@ -5271,6 +5272,24 @@ div#sapin-noel span.animation {
 }
 div#sapin-noel span.tronc-sapin {
     color: #8A50D8;
+}
+
+
+section.container-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--SPACE_M);
+    margin: 0 auto;
+}
+section.container-invite-to-config.with-sapin {
+    margin: 0;
+}
+@media (max-width: 890px) {
+    section.container-invite-to-config.with-sapin {
+        margin: var(--SPACE_XL) auto;
+    }
 }
 
 

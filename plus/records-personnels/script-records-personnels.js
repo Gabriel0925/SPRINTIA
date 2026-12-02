@@ -139,6 +139,23 @@ async function affichageRecord(sport) {
     }
 }
 
+function init() {
+    const parametreInURL = window.location.search
+    const tableauParam = parametreInURL.split("=")
+
+    if (tableauParam.length == 2) {
+        const sportSelect = decodeURIComponent(tableauParam[1])
+
+        const dicoTabsOnglets = {
+            "Course": "tabs-onglets-course",
+            "Vélo": "tabs-onglets-velo",
+            "Natation": "tabs-onglets-natation"
+        }
+        const idElt = document.getElementById(dicoTabsOnglets[sportSelect])
+        if (idElt) {idElt.click()}
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async() => {
     const tabsOngletCourse = document.getElementById("tabs-onglets-course")
     if (tabsOngletCourse) {tabsOngletCourse.addEventListener("click", async() => {await gererSegmentedButton(tabsOngletCourse)})}
@@ -167,4 +184,5 @@ document.addEventListener("DOMContentLoaded", async() => {
     }
 
     await affichageRecord("Course")
+    init()
 })

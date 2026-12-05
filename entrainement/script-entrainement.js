@@ -599,10 +599,10 @@ async function affichageRecord(dataWorkout) {
         "distance-plus-longue":"Votre plus long entraînement à ce jour !",
 
         "1-kilometres-course":"Votre meilleur temps sur 1 km à ce jour !",
-        "5-kilometres-course":"Votre meilleur temps sur 5 km à ce jour ",
-        "10-kilometres-course":"Votre meilleur temps sur 10 km à ce jour ",
-        "21-kilometres-course":"Votre meilleur temps sur semi-marathon à ce jour ",
-        "42-kilometres-course":"Votre meilleur temps sur marathon à ce jour ",
+        "5-kilometres-course":"Votre meilleur temps sur 5 km à ce jour !",
+        "10-kilometres-course":"Votre meilleur temps sur 10 km à ce jour !",
+        "21-kilometres-course":"Votre meilleur temps sur semi-marathon à ce jour !",
+        "42-kilometres-course":"Votre meilleur temps sur marathon à ce jour !",
 
         "10-kilometres-velo":"Votre meilleur temps sur 10 km à ce jour !",
         "20-kilometres-velo":"Votre meilleur temps sur 20 km à ce jour !",

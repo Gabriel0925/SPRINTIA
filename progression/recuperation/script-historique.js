@@ -159,24 +159,81 @@ async function findDataRecuperation(inputSearch, iconFermerSearch) {
             compteur+=1
         });
 
-        
-        let filteredHistoriqueComplet = historiqueComplet.filter(recuperation => {
-            let dateRecup = recuperation.date.toLowerCase() // on met lla recup de l'historique en minuscule
+        // si le format est exacte : jj-mm-aaaa alors on fait une recherche ciblée sinon on fait une recherche intelligente
+        let filteredHistoriqueComplet = []
+        let rechercheCiblee = false
 
-            let correspondance = true
-            for (const elt of tableauMotRechercheUser) {
-                // si le mot n'est pas présent dans l'historique de recup enfin dans la recup alors on arrete la boucle
-                if (!dateRecup.includes(elt)) {
-                    correspondance = false
-                    break
+        if (tableauMotRechercheUser.length == 3) {
+            if (Number(tableauMotRechercheUser[0]) <= 31 && Number(tableauMotRechercheUser[1]) <=12
+                    && tableauMotRechercheUser[2].length == 4) {
+                rechercheCiblee = true
+
+                // recherche ciblée sur le format jj-mm-aaaa
+                filteredHistoriqueComplet = historiqueComplet.filter(recuperation => {
+                    let dateRecup = recuperation.date.toLowerCase()
+
+                    if (dateRecup == `${tableauMotRechercheUser[2]}-${tableauMotRechercheUser[1]}-${tableauMotRechercheUser[0]}`) {
+                        return true
+                    }
+                })
+            }
+        } else if (tableauMotRechercheUser.length == 2) {
+            // ici on fait regarde si on peut faire une recherche ciblée si le user écrit mm-aaaa ou jj-mm
+            if (tableauMotRechercheUser[1].length == 4) {// si la lenght == 4 ça veut dire qu'il a écrit une année et donc on fait une recherche sur mm-aaaa
+                if (Number(tableauMotRechercheUser[0]) <= 12 && tableauMotRechercheUser[1].length == 4) {
+                    rechercheCiblee = true
+
+                    // recherche ciblée sur le format mm-aaaa
+                    filteredHistoriqueComplet = historiqueComplet.filter(recuperation => {
+                        let dateRecup = recuperation.date.toLowerCase()
+                        let dateRecupReformatee = dateRecup.split("-") // pour avoir un tableau avec [aaaa, mm, jj]
+
+                        if (`${dateRecupReformatee[0]}-${dateRecupReformatee[1]}` == `${tableauMotRechercheUser[1]}-${tableauMotRechercheUser[0]}`) {
+                            return true
+                        }
+                    })
+                }
+            } else { // là ça veut dire que le user a potentiellement écrit jj-mm
+                if (Number(tableauMotRechercheUser[0]) <= 31 && Number(tableauMotRechercheUser[1]) <=12) {
+                    rechercheCiblee = true
+                    // recherche ciblée sur le format jj-mm
+                    filteredHistoriqueComplet = historiqueComplet.filter(recuperation => {
+                        let dateRecup = recuperation.date.toLowerCase()
+                        let dateRecupReformatee = dateRecup.split("-") // pour avoir un tableau avec [aaaa, mm, jj]
+
+                        if (`${dateRecupReformatee[1]}-${dateRecupReformatee[2]}` == `${tableauMotRechercheUser[1]}-${tableauMotRechercheUser[0]}`) {
+                            return true
+                        }
+                    })
+                    
                 }
             }
-            return correspondance // on return si ya une correspondance ou non
-        })
+
+        }
+
+        if (filteredHistoriqueComplet.length <= 0) {
+            rechercheCiblee = false // si ya pas de correspondance on fait une recherche intelligente
+        }
+        
+        if (rechercheCiblee == false) { // recherche intelligente peut importe l'ordre, juste de l'intelligence pour avoir le plus de chance de trouver la date que le user recherche
+            filteredHistoriqueComplet = historiqueComplet.filter(recuperation => {
+                let dateRecup = recuperation.date.toLowerCase() // on met la recup de l'historique en minuscule
+
+                let correspondance = true
+                for (const elt of tableauMotRechercheUser) {
+                    // si le mot n'est pas présent dans l'historique de recup enfin dans la recup alors on arrete la boucle
+                    if (!dateRecup.includes(elt)) {
+                        correspondance = false
+                        break
+                    }
+                }
+                return correspondance // on return si ya une correspondance ou non
+            })
+        }
 
         document.getElementById("list-recup").textContent = ""
         document.getElementById("button_afficher_plus").style.display = "none"
-        
+            
         if (filteredHistoriqueComplet.length <= 0) {
             document.getElementById("aucun-resultat").style.display = "flex"
         } else {

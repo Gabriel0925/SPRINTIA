@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.31"
+const VERSION_CACHE = "V1.2.32"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",

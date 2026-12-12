@@ -4249,10 +4249,9 @@ svg rect.yeux-nerd {fill: var(--COLOR_TEXT_PRIMARY);}
 
 
 div.container-idee-prompt {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    justify-items: center;
 
     gap: var(--SPACE_M);
     margin: var(--SPACE_M) auto;
@@ -4263,7 +4262,7 @@ div.container-idee-prompt div.idee-prompt{
     background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
-    font-size: var(--P_SMALL);
+    font-size: 0.75rem;
     color: var(--COLOR_TEXT_SECONDARY);
     text-align: center;
     border: 2px solid var(--COLOR_BACKGROUND);
@@ -4341,7 +4340,7 @@ button#afficher-suggestion {
     color: var(--COLOR_TEXT_SECONDARY);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
-    font-size: var(--P_SMALL);
+    font-size: 0.75rem;
     height: fit-content;
 }
 @media (hover: hover) and (pointer: fine) {

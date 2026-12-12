@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.38"
+const VERSION_CACHE = "V1.2.41"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",
@@ -7,7 +7,7 @@ const fileInCache = [
     "/assets/base-js/base.js", "/assets/base-js/data-spe-profil.js","/assets/base-js/db-config.js", "/assets/base-js/global-record.js",
 
     // BIBLIOTHEQUES
-    "/assets/bibliotheques/chart.min.js", "/assets/bibliotheques/dexie.js", "/assets/bibliotheques/email.min.js",  "/assets/bibliotheques/GPXParser.min.js",
+    "/assets/bibliotheques/chart.min.js", "/assets/bibliotheques/dexie.js", "/assets/bibliotheques/GPXParser.min.js",
     "/assets/bibliotheques/leaflet.css", "/assets/bibliotheques/leaflet.js", "/assets/bibliotheques/papaparse.min.js", "/assets/bibliotheques/simplify.js",
     "/assets/bibliotheques/images/marker-icon-2x.png", "/assets/bibliotheques/images/marker-icon.png","/assets/bibliotheques/images/marker-shadow.png",
 
@@ -113,7 +113,7 @@ const fileInCache = [
     "/plus/parametres/parametres.html",
 
     "/plus/parametres/a-propos/a-propos.html",
-    "/plus/parametres/ameliorer-SPRINTIA/ameliorer-SPRINTIA.html", "/plus/parametres/ameliorer-SPRINTIA/script-feedback.js",
+    "/plus/parametres/feedback/feedback.html", "/plus/parametres/feedback/script-feedback.js",
     "/plus/parametres/confidentialite/confidentialite.html",
 
     "/plus/parametres/gestion-donnees/exporter-donnees.html", "/plus/parametres/gestion-donnees/nettoyage-donnees.html",
@@ -121,6 +121,9 @@ const fileInCache = [
     "/plus/parametres/gestion-donnees/script-save-restoration.js",
 
     "/plus/parametres/licence/licence.html",
+
+    "/plus/parametres/reseaux/reseaux.html", "/plus/parametres/reseaux/img-reseaux/github.svg", "/plus/parametres/reseaux/img-reseaux/instagram.svg", 
+    "/plus/parametres/reseaux/img-reseaux/youtube.svg",
 
     "/plus/parametres/SPRINTIA-analyse/SPRINTIA-analyse.html", "/plus/parametres/SPRINTIA-analyse/a-propos.html", "/plus/parametres/SPRINTIA-analyse/config-SPRINTIA-analyse.js",
 

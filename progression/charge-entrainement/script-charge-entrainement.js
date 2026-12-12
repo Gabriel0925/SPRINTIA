@@ -17,6 +17,12 @@ const dicoAnalyse = {
         "Maintien": "Tranquille tu maintiens ton niveau actuel, c'est une bonne chose ! Pour passer en statut productif il te suffit d'augmenter un tout petit peu ta charge d'entraînement des 7 derniers jours.",
         "Productif": "Bravo, tu progresses ! Tous tes efforts sont en train de payer, continue de t'entraîner de cette façon, ça semble être positif pour ta progression.",
         "Surentraînement": "Tu t'entraînes plus que d'habitude, ton corps semble galérer à se régénérer. Petit conseil, fais une pause de quelques jours."
+    },
+    "Mordu-de-stats": {
+        "Désentraînement": "Ta charge des 7 derniers jours est descendue sous les 80% de ta charge chronique, tu es en désentraînement. Dès que tu peux, remets plus d'intensité dans tes entraînements !",
+        "Maintien": "Le ratio de ta charge aiguë sur ta charge chronique est compris entre 0.8 et 0.95, donc tu maintiens ton niveau. Pour faire passer ton ratio au-dessus de 0.95, vise la cible (7J) !",
+        "Productif": "Ta charge des 7 derniers jours est pile dans la cible !! Tu es en train de booster tes performances tout en évitant le risque de blessure, c'est parfait ! ",
+        "Surentraînement": "ATTENTION !! Tu dépasses de plus de 35% ta charge chronique. Tes données indiquent que ton corps est fatigué et qu'il a besoin de repos."
     }
 }
 

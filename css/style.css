@@ -3606,7 +3606,7 @@ div.action-list div.action-list-item {
     background-color: var(--COLOR_BACKGROUND_CARD);
 
     transition: background-color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
+                border-radius ease-out var(--TIME_TRANSITION_FAST),
                 transform ease-out var(--TIME_TRANSITION_FAST);
 }
 div.action-list > :first-child div.action-list-item {

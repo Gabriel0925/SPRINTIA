@@ -16,6 +16,12 @@ const dicoInterpretation = {
         "Ta FC repos du jour est bien basse, franchement c'est top ! Tu pètes la forme, c'est le moment idéal pour aller te donner à fond, rien ne peut t'arrêter aujourd'hui.",
         "Ta FC repos est dans la normale. C'est cool, ça veut dire que tu as bien récupéré de tes efforts passés. Tu peux aller t'entraîner sans problème si tu avez prévu une séance aujourd'hui.",
         "Ta FC repos du jour est un peu haute. Je pense que ton corps a besoin de repos. Prends une journée de repos, pour aider ton corps à se régénérer, c'est plus prudent et ça te permettra de revenir plus fort·e !"
+    ],
+    "Mordu-de-stats": [
+        "Pour analyser ta récupération du jour, j'ai besoin de 7 données de récupération sur les 28 derniers jours pour pouvoir comparer ta FC repos du jour à ta moyenne habituelle des 30 derniers jours.",
+        "FEU VERT !! Ta FC repos du jour est sous ta baseline habituelle, tu es en pleine forme ! Ton système nerveux est prêt à encaisser un entraînement aujourd'hui, alors fonce !",
+        "Ta FC repos du jour est alignée avec ta baseline habituelle. Ton corps est donc assez reposé pour faire un entraînement aujourd'hui si tu le souhaites.",
+        "FEU ROUGE !! Ton corps a besoin de repos, regarde ta FC repos du jour, elle est au-dessus de ta baseline habituelle. Je te conseille de privilégier le repos aujourd'hui pour laisser ton corps récupérer !"
     ]
 }
 let historiqueData28J = undefined

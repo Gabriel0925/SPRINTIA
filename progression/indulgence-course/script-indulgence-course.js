@@ -1,21 +1,27 @@
 // dico des interpretation
-const InterpretationBienveillant = {
+const interpretationBienveillant = {
     "1": "Je n'ai pas encore assez de données pour calculer ton indulgence de course. J'ai hâte que tu enregistres ton premier entraînement de course (en enregistrant une distance) dans SPRINTIA pour qu'on analyse ça ensemble.", 
     "2": "Tu cours moins depuis 7 jours, c'est dommage ! Si c'est un choix profite-en pour te reposer ou travailler d'autres aspects de la course comme le renforcement ou de la mobilité.", 
     "3": "Parfait ! Tu progresses grâce à ta régularité ainsi qu'à ta discipline, continue comme ça pour booster tes performances. Pour maximiser ta progression, pense toujours à varier tes allures d'entraînement.", 
     "4": "Attention, tu cours bien plus que d'habitude ! Si tu continues sur ce rythme tu risques de te blesser. P'tit conseil, réduis ton volume d'entraînement."
 }
-const InterpretationStrictMotivant = {
+const interpretationStrictMotivant = {
     "1": "Je n'ai pas encore assez de données pour calculer ton indulgence de course. J'ai hâte que tu enregistres ton premier entraînement de course (en enregistrant une distance) dans SPRINTIA pour qu'on analyse ça ensemble.", 
     "2": "Tu cours moins depuis 7 jours. Fais attention si tu continues sur cette voie, tu risques de perdre du niveau rapidement ! Petit conseil pour limiter la casse, fais du renforcement.", 
     "3": "Parfait ! Tu progresses grâce à ta régularité. La régularité c'est la clé de la réussite donc, continue comme ça pour progresser. Mais attention, le plus dur n'est pas de progresser mais de continuer à progresser.", 
     "4": "Tu cours bien plus que d'habitude ! Si tu veux te blesser, tu es sur la bonne voie, ne joue pas avec le feu, arrête de courir pendant quelques jours, pour revenir plus fort."
 }
-const InterpretationCopain = {
+const interpretationCopain = {
     "1": "Je n'ai pas encore assez de données pour calculer ton indulgence de course. J'ai hâte que tu enregistres ton premier entraînement de course (en enregistrant une distance) dans SPRINTIA pour qu'on analyse ça ensemble.", 
     "2": "Tu cours moins depuis 7 jours. Essaie de courir un peu plus, ne te relâche pas, sinon tu vas finir par perdre tout ton niveau et crois moi, tu vas t'en vouloir une fois qu'il sera trop tard.", 
     "3": "Bravo ! Tu progresses grâce à ton sérieux, ta concentration et ta détermination à toujours donner le meilleur de toi-même. Pour continuer à progresser, pense toujours à varier tes allures d'entraînement.", 
     "4": "Attention, tu cours bien plus que d'habitude ! J'ai l'impression que tu aimes un peu trop courir en ce moment, c'est bien, mais attention : sans progressivité, plus tu risques de te blesser."
+}
+const interpretationMorduStats = {
+    "1": "Je n'ai pas encore assez de données pour calculer ton indulgence de course. J'ai hâte que tu enregistres ton premier entraînement de course (en enregistrant une distance) dans SPRINTIA pour qu'on analyse ça ensemble.", 
+    "2": "Ton volume des 7 derniers jours est en-dessous de ta moyenne hebdomadaire sur 28 jours. Attention à ne pas trop te relâcher, c'est en étant régulier qu'on progresse en course à pied.", 
+    "3": "Tu es vraiment précis : ton kilométrage des 7 derniers jours est dans ta fourchette d'indulgence de course ! Grâce à ça, tu progresses tout en préservant tes articulations.", 
+    "4": "Tu es au-dessus de ta fourchette d'indulgence ! En augmentant ton volume plus que le seuil recommandé, tu risques d'abîmer tes articulations et de te blesser. Pour les prochains jours, lève le pied !"
 }
 const dicoFouchetteIndulgence = { // pour les coefficients des tranches pr la distance hebdo conseillée
     "occasionnel": [
@@ -220,17 +226,19 @@ async function InterpretationJRM(Distance7J, Distance28J, IndulgenceDeCourseFin)
 
     // Déterminer le coach choisis du user
     let CoachUserDB = await db.JRM_Coach.toArray()
-    let Interpretation = InterpretationBienveillant // attribution du style de coach a utilisé
+    let Interpretation = interpretationBienveillant // attribution du style de coach a utilisé
     if (CoachUserDB.length > 0) {  // si le user a enregistré qqch alors on met le style du coach qu'il a choisis
         let TableauStyleCoach = CoachUserDB.map(elementDB => elementDB.style) // recup du style
         // On check le style de coach que le user a choisi et on attribue le dico correspondant
         if (TableauStyleCoach[0] == "Bienveillant") {
-            Interpretation = InterpretationBienveillant
+            Interpretation = interpretationBienveillant
         } else if (TableauStyleCoach[0] == "Strict-Motivant") {
-            Interpretation = InterpretationStrictMotivant
+            Interpretation = interpretationStrictMotivant
+        } else if (TableauStyleCoach[0] == "Copain") {
+            Interpretation = interpretationCopain
         } else {
-            Interpretation = InterpretationCopain
-        } 
+            Interpretation = interpretationMorduStats
+        }
     }
 
     // quand il y a pas de données

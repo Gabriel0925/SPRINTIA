@@ -12,7 +12,8 @@ async function selectCoach(item) {
     const convertisseurIdName = {
         "coach-bienveillant": "Bienveillant",
         "coach-strict-motivant": "Strict-Motivant",
-        "coach-copain": "Copain"
+        "coach-copain": "Copain",
+        "coach-mordu-de-stats": "Mordu-de-stats",
     }
     const styleCoach = convertisseurIdName[item.id]
 
@@ -87,7 +88,8 @@ async function init() {
     const conversionNameBdd = {
         "Bienveillant": "coach-bienveillant",
         "Strict-Motivant": "coach-strict-motivant",
-        "Copain": "coach-copain"
+        "Copain": "coach-copain",
+        "Mordu-de-stats": "coach-mordu-de-stats"
     }
     const idItem = conversionNameBdd[styleCoachUser]
     const itemSelect = document.getElementById(idItem)

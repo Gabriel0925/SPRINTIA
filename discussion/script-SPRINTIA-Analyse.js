@@ -16,6 +16,7 @@ const dicoStyleCoach = {
     "Bienveillant": "Je suis là pour t'aider à devenir meilleur·e et toujours voir le positif même dans les moments difficiles.",
     "Strict-Motivant": "Je suis là pour te pousser à te dépasser, comme on dit : 'C'est quand on est dans le dur qu'on progresse réellement !'",
     "Copain": "Je suis là pour te motiver, te dire les choses clairement et te faire voir que tu peux toujours aller un peu plus loin mais sans te prendre la tête.",
+    "Mordu-de-stats": "Moi, j'analyse chaque statistique pour t'aider à progresser (attention j'ai un côté un peu geek mais je suis sympa quand même !)."
 }
 const iaFavoriteUser = dicoIA[localStorage.getItem("iaFavorite")] || "Vibe"
 let promptGenerate = undefined
@@ -219,6 +220,7 @@ async function affichageStyleCoach() {
         "Bienveillant": "bienveillant",
         "Strict-Motivant": "strict-motivant",
         "Copain": "copain",
+        "Mordu-de-stats": "mordu-de-stats"
     }
     document.getElementById(convertisseurNameId[styleCoach]).style.display = "block"    
     document.querySelector(".container-avatar.skeleton").classList.remove("skeleton")
@@ -226,7 +228,8 @@ async function affichageStyleCoach() {
 
     const dicoStyleCoachColor = {
         "Strict-Motivant": ["#ca6dfc", "#e0b3f8", "#ffa7fe"],
-        "Copain": ["#5af2cedb", "#d6fff5db", "#8dffe8"]
+        "Copain": ["#5af2cedb", "#d6fff5db", "#8dffe8"],
+        "Mordu-de-stats": ["#f9a764e5", "#ffefd6db", "#ffce8d"],
     }
     if (styleCoach=="Bienveillant") {
         document.documentElement.style.removeProperty("--COLOR_ANALYSE_START")

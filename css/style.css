@@ -4120,58 +4120,6 @@ div.container-note-save-workout div{
 }
 
 
-
-section.container-button-start {
-    width: 100%;
-    height: 70vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-@keyframes animation_button_echauffement {
-    0% {
-        background-color: var(--COLOR_ACCENT);
-        border-radius: 50%;
-        transform: scale(1);
-    }
-    20% {
-        background-color: var(--COLOR_ACCENT_ACTIVE);
-        border-radius: var(--BORDER_NORMAL);
-        transform: scale(var(--SCALE_MAX));
-    }
-    40% {
-        background-color: var(--COLOR_ACCENT_ACTIVE);
-        border-radius: 50%;
-        transform: scale(1);
-    }
-    100%{
-        background-color: var(--COLOR_ACCENT);
-        border-radius: 50%;
-        transform: scale(0);
-    }
-}
-section.container-button-start button.start-echauffement{
-    background-color: var(--COLOR_ACCENT);
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    font-size: 2.2rem;
-    font-weight: 1000;
-    transition: background-color var(--TIME_TRANSITION),
-                border-radius var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
-}
-@media (hover: hover) and (pointer: fine) {
-    section.container-button-start button.start-echauffement:hover{
-        background-color: var(--COLOR_ACCENT_HOVER);
-        transform: scale(var(--SCALE_SUP));
-    }
-}
-section.container-button-start button.start-echauffement.pret{
-    animation: animation_button_echauffement 0.8s ease-in-out forwards;
-}
-
-
 section.container-coach {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -4209,6 +4157,10 @@ section.container-coach div.card-coach.selected#coach-strict-motivant{
 section.container-coach div.card-coach.selected#coach-copain{
     background-color: #202e2c;
     border: 2px solid #5af2cedb;
+}
+section.container-coach div.card-coach.selected#coach-mordu-de-stats{
+    background-color: #2e2820;
+    border: 2px solid #f2995adb;
 }
 
 section.container-coach div.information-coach {
@@ -4280,12 +4232,19 @@ svg#copain{
     --COLOR_ITEM: #5af2cedb;
     filter: drop-shadow(0px 0px 15px #5af2cedb);
 }
+svg#mordu-de-stats{
+    --COLOR_ITEM: #f9a764e5;
+    filter: drop-shadow(0px 0px 15px #f9a764e5);
+}
 
 svg#bienveillant circle.cercle-lumineux {fill: var(--COLOR_ACCENT);}
 svg#strict-motivant rect.carre-lumineux {fill: #bc5af2;}
 svg#copain circle.rectangle-arrondi-lumineux {fill: #5af2cedb;}
+svg#mordu-de-stats circle.cercle-lumineux {fill: #f9a764e5;}
+
 svg circle.yeux-gauche {fill: var(--COLOR_TEXT_PRIMARY);}
 svg circle.yeux-droit {fill: var(--COLOR_TEXT_PRIMARY);}
+svg rect.yeux-nerd {fill: var(--COLOR_TEXT_PRIMARY);}
 
 
 
@@ -5290,6 +5249,8 @@ section.container-reseaux a.card-reseau div.reseau-icon img {
     filter: invert(1);/*pour inverser la couleur des icônes*/
 }
 section.container-reseaux a.card-reseau p.reseau-name {
+    width: 40px;
+    height: 40px;
     font-size: var(--H2);
     font-weight: var(--FW_BOLD_SMALL);
     color: var(--COLOR_TEXT_PRIMARY);

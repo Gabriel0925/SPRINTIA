@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.41"
+const VERSION_CACHE = "V1.2.42"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",
@@ -130,6 +130,8 @@ const fileInCache = [
     "/plus/profil/modification-profil.html", "/plus/profil/profil.html", "/plus/profil/script-modification-profil.js", "/plus/profil/script-profil.js",
 
     "/plus/records-personnels/records-personnels.html", "/plus/records-personnels/script-records-personnels.js",
+
+    "/plus/materiel/materiel.html", "/plus/materiel/script-materiel.js",
 
 
     // PROGRESSION

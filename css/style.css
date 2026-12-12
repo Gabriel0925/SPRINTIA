@@ -197,39 +197,40 @@ i {
 .icon_indulgence_course:before {content: "\e923";}
 .icon_info:before {content: "\e924";}
 .icon_licence:before {content: "\e925";}
-.icon_mental:before {content: "\e926";}
-.icon_metabolisme_base:before {content: "\e927";}
-.icon_modifier:before {content: "\e928";}
-.icon_natation:before {content: "\e929";}
-.icon_niveau_course:before {content: "\e92a";}
-.icon_open_link:before {content: "\e92b";}
-.icon_outils:before {content: "\e92c";}
-.icon_parametres:before {content: "\e92d";}
-.icon_partage:before {content: "\e92e";}
-.icon_pause:before {content: "\e92f";}
-.icon_plus:before {content: "\e930";}
-.icon_position:before {content: "\e931";}
-.icon_profil:before {content: "\e932";}
-.icon_progression:before {content: "\e933";}
-.icon_proteines:before {content: "\e934";}
-.icon_record:before {content: "\e935";}
-.icon_recuperation:before {content: "\e936";}
-.icon_refresh:before {content: "\e937";}
-.icon_remotivation:before {content: "\e938";}
-.icon_reseaux:before {content: "\e939";}
-.icon_RM:before {content: "\e93a";}
-.icon_search:before {content: "\e93b";}
-.icon_search_off:before {content: "\e93c";}
-.icon_SPRINTIA_analyse:before {content: "\e93d";}
-.icon_statistiques:before {content: "\e93e";}
-.icon_supprimer:before {content: "\e93f";}
-.icon_telephone:before {content: "\e940";}
-.icon_temps_recup:before {content: "\e941";}
-.icon_theme:before {content: "\e942";}
-.icon_velo:before {content: "\e943";}
-.icon_verre_eau:before {content: "\e944";}
-.icon_warm_up:before {content: "\e945";}
-.icon_zones_cardiaques:before {content: "\e946";}
+.icon_materiel:before {content: "\e926";}
+.icon_mental:before {content: "\e927";}
+.icon_metabolisme_base:before {content: "\e928";}
+.icon_modifier:before {content: "\e929";}
+.icon_natation:before {content: "\e92a";}
+.icon_niveau_course:before {content: "\e92b";}
+.icon_open_link:before {content: "\e92c";}
+.icon_outils:before {content: "\e92d";}
+.icon_parametres:before {content: "\e92e";}
+.icon_partage:before {content: "\e92f";}
+.icon_pause:before {content: "\e930";}
+.icon_plus:before {content: "\e931";}
+.icon_position:before {content: "\e932";}
+.icon_profil:before {content: "\e933";}
+.icon_progression:before {content: "\e934";}
+.icon_proteines:before {content: "\e935";}
+.icon_record:before {content: "\e936";}
+.icon_recuperation:before {content: "\e937";}
+.icon_refresh:before {content: "\e938";}
+.icon_remotivation:before {content: "\e939";}
+.icon_reseaux:before {content: "\e93a";}
+.icon_RM:before {content: "\e93b";}
+.icon_search:before {content: "\e93c";}
+.icon_search_off:before {content: "\e93d";}
+.icon_SPRINTIA_analyse:before {content: "\e93e";}
+.icon_statistiques:before {content: "\e93f";}
+.icon_supprimer:before {content: "\e940";}
+.icon_telephone:before {content: "\e941";}
+.icon_temps_recup:before {content: "\e942";}
+.icon_theme:before {content: "\e943";}
+.icon_velo:before {content: "\e944";}
+.icon_verre_eau:before {content: "\e945";}
+.icon_warm_up:before {content: "\e946";}
+.icon_zones_cardiaques:before {content: "\e947";}
 
 * {
     margin: 0;
@@ -1401,7 +1402,7 @@ section.container-widget-progression div.widget-charge-entrainement {
     border-radius: var(--BORDER_BIG);
     padding: var(--SPACE_S);
 
-    -webkit-user-select: none;
+    -webkit-user-select: none; 
     -moz-user-select: none;
     user-select: none;
 
@@ -1432,7 +1433,6 @@ section.container-widget-progression div.widget-charge-entrainement div.widget-c
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i{
     font-size: var(--H1);
-    margin-left: auto;
 }
 section.container-widget-progression div.widget-charge-entrainement div.widget-charge-entrainement-header i#icon-card{
     color: var(--COLOR_TEXT_SECONDARY);
@@ -4262,7 +4262,7 @@ div.container-idee-prompt div.idee-prompt{
     background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--COLOR_TEXT_SECONDARY);
     text-align: center;
     border: 2px solid var(--COLOR_BACKGROUND);
@@ -4340,7 +4340,7 @@ button#afficher-suggestion {
     color: var(--COLOR_TEXT_SECONDARY);
     padding: var(--SPACE_S);
     border-radius: var(--BORDER_BIG);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     height: fit-content;
 }
 @media (hover: hover) and (pointer: fine) {

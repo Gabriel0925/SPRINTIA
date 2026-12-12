@@ -14,7 +14,7 @@ function clickPatchNote(elt, url) {
 
 document.addEventListener("DOMContentLoaded", () => {
     const lastBoxPatchNote = document.querySelector(".box-last-maj")
-    if (lastBoxPatchNote) {lastBoxPatchNote.addEventListener("click", function() {clickPatchNote(lastBoxPatchNote, 'generation-27/v27.01.html')})}
+    if (lastBoxPatchNote) {lastBoxPatchNote.addEventListener("click", function() {clickPatchNote(lastBoxPatchNote, 'generation-27/v27.01 b1.html')})}
 
     derniereMajView()
 })

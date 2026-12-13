@@ -254,7 +254,7 @@ function afficherData(dataWorkout) {
     document.getElementById("nom-workout").textContent = dataWorkout.nom
     document.getElementById("nom-workout").classList.remove("skeleton")
 
-    document.getElementById("key-info").textContent = dataWorkout.sport + " - " + formatEuropeenDate(dataWorkout.date)
+    document.getElementById("key-info").textContent = dataWorkout.sport + " • " + formatEuropeenDate(dataWorkout.date)
     document.getElementById("key-info").classList.remove("skeleton")
 
     document.getElementById("duree").textContent = dureeFormatee(dataWorkout.duree)

@@ -216,47 +216,6 @@ function interfaceWorkout(selectedWorkout) {
     titleH2.textContent = "Résumé de l'entraînement"
     containerWorkoutGenerate.appendChild(titleH2)
 
-    const tableauDatas = [
-        {"title": "Durée", "data" :selectedWorkout["informations"]["duree_totale"], "unite": ""},
-        {"title": "Charge d'entraînement", "data" : "~ " + selectedWorkout["informations"]["charge_entrainement"], "unite": "CE"},
-        {"title": "RPE", "data" :selectedWorkout["informations"]["rpe"], "unite": ""} // on met pas d'unité pour le RPE
-    ]
-
-    const sectionResumeStatsWorkout = document.createElement("section")
-    sectionResumeStatsWorkout.classList.add("resume-stats-workout")
-    
-    const divContainerData = document.createElement("div")
-    divContainerData.classList.add("container-data")
-    sectionResumeStatsWorkout.appendChild(divContainerData)
-    
-    for (let i=0; i<2 ;i++) { // pour la durée et la charge
-        const divData = document.createElement("div")
-        divData.classList.add("data")
-        divContainerData.appendChild(divData)
-
-        const paragrapheTitleData = document.createElement("p")
-        paragrapheTitleData.classList.add("title-data")
-        paragrapheTitleData.textContent = tableauDatas[i]["title"]
-        divData.appendChild(paragrapheTitleData)
-        
-        const paragrapheValueData = document.createElement("p")
-        paragrapheValueData.classList.add("value-data")
-        paragrapheValueData.textContent = tableauDatas[i]["data"]
-
-        // si la data c'est la durée on rajoute l'id durée pour avoir une police bleu et un peu grace
-        if (tableauDatas[i]["title"] == "Durée") {
-            paragrapheValueData.id = "duree"
-        }
-
-        const smallUnite = document.createElement("small")
-        smallUnite.textContent = tableauDatas[i]["unite"]
-        paragrapheValueData.appendChild(smallUnite)
-
-        divData.appendChild(paragrapheValueData)
-
-        sectionResumeStatsWorkout.appendChild(divContainerData)
-    }
-
     // pour le rpe
     const dicoDescriptionRPE = {
         1:["Facile", "#1fff80"], 2:["Facile", "#1fff80"], 3:["Facile", "#1fff80"],
@@ -265,33 +224,39 @@ function interfaceWorkout(selectedWorkout) {
         9:["Effort maximal", "#9386f1"], 10:["Effort maximal", "#9386f1"]
     }
 
-    const divDataRPE = document.createElement("div")
-    divDataRPE.classList.add("data-rpe")
+    const rpeWorkout = selectedWorkout["informations"]["rpe"]
 
-    const paragrapheTitle = document.createElement("p")
-    paragrapheTitle.classList.add("title")
-    paragrapheTitle.textContent = tableauDatas[2]["title"]
+    const tableauDatas = [
+        {"title": "Durée", "data": selectedWorkout["informations"]["duree_totale"], "unite": "", "id": "duree"},
+        {"title": "Charge d'entraînement", "data": "~ " + selectedWorkout["informations"]["charge_entrainement"], "unite": " CE", "id": "charge"},
+        {"title": "RPE", "data": rpeWorkout + " | " + dicoDescriptionRPE[rpeWorkout][0], "unite": "", "id": "value-rpe"} // on met pas d'unité pour le RPE
+    ]
 
-    const divContainerValueRPE = document.createElement("div")
-    divContainerValueRPE.classList.add("container-value-rpe")
+    const sectionResumeStatsWorkout = document.createElement("section")
+    sectionResumeStatsWorkout.classList.add("resume-stats-workout")
 
-    const divValue = document.createElement("div")
-    divValue.classList.add("value")
-    divValue.textContent = tableauDatas[2]["data"]
-    divValue.style.background = dicoDescriptionRPE[tableauDatas[2]["data"]][1]
+    for (let i=0; i<3 ;i++) { // pour la durée, la charge et le RPE
+        const divMetricItem = document.createElement("div")
+        divMetricItem.classList.add("metric-item")
+        sectionResumeStatsWorkout.appendChild(divMetricItem)
 
-    const divDescription = document.createElement("div")
-    divDescription.classList.add("description")
-    divDescription.textContent = dicoDescriptionRPE[tableauDatas[2]["data"]][0]
-    divDescription.style.color = dicoDescriptionRPE[tableauDatas[2]["data"]][1]
+        const spanMetricLabel = document.createElement("span")
+        spanMetricLabel.classList.add("metric-label")
+        spanMetricLabel.textContent = tableauDatas[i]["title"]
+        divMetricItem.appendChild(spanMetricLabel)
+        
+        const spanMetricValue = document.createElement("span")
+        spanMetricValue.classList.add("metric-value")
+        spanMetricValue.id = tableauDatas[i]["id"]
+        spanMetricValue.textContent = tableauDatas[i]["data"] + tableauDatas[i]["unite"]
 
-    divContainerValueRPE.appendChild(divValue)
-    divContainerValueRPE.appendChild(divDescription)
+        // quand on est sur le 3ème élément (RPE, i == 2) on met le texte de la couleur correspondante
+        if (i == 2) {
+            spanMetricValue.style.color = dicoDescriptionRPE[rpeWorkout][1]
+        }
 
-    divDataRPE.appendChild(paragrapheTitle)
-    divDataRPE.appendChild(divContainerValueRPE)    
-
-    sectionResumeStatsWorkout.appendChild(divDataRPE)
+        divMetricItem.appendChild(spanMetricValue)
+    }
 
     containerWorkoutGenerate.appendChild(sectionResumeStatsWorkout) // ajout des datas de base dans le body html
 

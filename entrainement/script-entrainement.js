@@ -251,20 +251,32 @@ function afficherData(dataWorkout) {
     }
 
     // ajout des datas aux éléments existant
-    document.getElementById("nom-workout").textContent = dataWorkout.nom
-    document.getElementById("nom-workout").classList.remove("skeleton")
-
-    document.getElementById("key-info").textContent = dataWorkout.sport + " • " + formatEuropeenDate(dataWorkout.date)
-    document.getElementById("key-info").classList.remove("skeleton")
-
-    document.getElementById("duree").textContent = dureeFormatee(dataWorkout.duree)
-    document.getElementById("duree").classList.remove("skeleton")
-    document.getElementById("charge").textContent = dataWorkout.charge_entrainement + " CE"
-    document.getElementById("charge").classList.remove("skeleton")
-
-    document.getElementById("value-rpe").textContent = dataWorkout.rpe + " | " + dicoDescriptionRPE[dataWorkout.rpe][0]
-    document.getElementById("value-rpe").classList.remove("skeleton")
-    document.getElementById("value-rpe").style.color = dicoDescriptionRPE[dataWorkout.rpe][1]
+    const nomWorkout = document.getElementById("nom-workout")
+    if (nomWorkout && dataWorkout.nom) {
+        nomWorkout.textContent = dataWorkout.nom
+        nomWorkout.classList.remove("skeleton")
+    }
+    const keyInfo = document.getElementById("key-info")
+    if (keyInfo && dataWorkout.sport && dataWorkout.date) {
+        keyInfo.textContent = dataWorkout.sport + " • " + formatEuropeenDate(dataWorkout.date)
+        keyInfo.classList.remove("skeleton")
+    }
+    const duree = document.getElementById("duree")
+    if (duree && dataWorkout.duree) {
+        duree.textContent = dureeFormatee(dataWorkout.duree)
+        duree.classList.remove("skeleton")
+    }
+    const charge = document.getElementById("charge")
+    if (charge && dataWorkout.charge_entrainement) {
+        charge.textContent = dataWorkout.charge_entrainement + " CE"
+        charge.classList.remove("skeleton")
+    }
+    const valueRpe = document.getElementById("value-rpe")
+    if (valueRpe && dataWorkout.rpe) {
+        valueRpe.textContent = dataWorkout.rpe + " • " + dicoDescriptionRPE[dataWorkout.rpe][0]
+        valueRpe.classList.remove("skeleton")
+        valueRpe.style.color = dicoDescriptionRPE[dataWorkout.rpe][1]
+    }
 
     // Structure de base de la page entrainement
     let listElementPage = []

@@ -229,7 +229,7 @@ function interfaceWorkout(selectedWorkout) {
     const tableauDatas = [
         {"title": "Durée", "data": selectedWorkout["informations"]["duree_totale"], "unite": "", "id": "duree"},
         {"title": "Charge d'entraînement", "data": "~ " + selectedWorkout["informations"]["charge_entrainement"], "unite": " CE", "id": "charge"},
-        {"title": "RPE", "data": rpeWorkout + " | " + dicoDescriptionRPE[rpeWorkout][0], "unite": "", "id": "value-rpe"} // on met pas d'unité pour le RPE
+        {"title": "RPE", "data": rpeWorkout + " • " + dicoDescriptionRPE[rpeWorkout][0], "unite": "", "id": "value-rpe"} // on met pas d'unité pour le RPE
     ]
 
     const sectionResumeStatsWorkout = document.createElement("section")

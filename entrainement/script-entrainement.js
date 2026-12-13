@@ -254,22 +254,17 @@ function afficherData(dataWorkout) {
     document.getElementById("nom-workout").textContent = dataWorkout.nom
     document.getElementById("nom-workout").classList.remove("skeleton")
 
-    document.getElementById("sport-workout").textContent = dataWorkout.sport
-    document.getElementById("sport-workout").classList.remove("skeleton")
-    document.getElementById("date-workout").textContent = formatEuropeenDate(dataWorkout.date)
-    document.getElementById("date-workout").classList.remove("skeleton")
+    document.getElementById("key-info").textContent = dataWorkout.sport + " - " + formatEuropeenDate(dataWorkout.date)
+    document.getElementById("key-info").classList.remove("skeleton")
 
     document.getElementById("duree").textContent = dureeFormatee(dataWorkout.duree)
     document.getElementById("duree").classList.remove("skeleton")
-    document.getElementById("charge").textContent = dataWorkout.charge_entrainement
+    document.getElementById("charge").textContent = dataWorkout.charge_entrainement + " CE"
     document.getElementById("charge").classList.remove("skeleton")
 
-    document.getElementById("value-rpe").textContent = dataWorkout.rpe
+    document.getElementById("value-rpe").textContent = dataWorkout.rpe + " | " + dicoDescriptionRPE[dataWorkout.rpe][0]
     document.getElementById("value-rpe").classList.remove("skeleton")
-    document.getElementById("value-rpe").style.background = dicoDescriptionRPE[dataWorkout.rpe][1]
-    document.getElementById("description-rpe").textContent = dicoDescriptionRPE[dataWorkout.rpe][0]
-    document.getElementById("description-rpe").style.color = dicoDescriptionRPE[dataWorkout.rpe][1]
-    document.getElementById("description-rpe").classList.remove("skeleton")
+    document.getElementById("value-rpe").style.color = dicoDescriptionRPE[dataWorkout.rpe][1]
 
     // Structure de base de la page entrainement
     let listElementPage = []
@@ -488,10 +483,9 @@ async function dicoWithoutID(dico) {
     })
 }
 async function exporterData(dataWorkout) {
-    let button = document.getElementById("li-partage-entrainement")
+    let button = document.getElementById("button-partager-entrainement")
     
     if (dataWorkout) {
-        button.textContent = "En cours..."
         button.disabled = true
 
         try {
@@ -523,7 +517,6 @@ async function exporterData(dataWorkout) {
                 await navigator.share({files:[fileWorkoutData], // on met dans un tableau car navigator.share peut permettre d'envoyer plusieurs fichier [fichier1, fichier2,...]
                     title:"Sauvegarde SPRINTIA"})            
                 
-                button.textContent = "Partagé"
             } else {
                 alert("Votre navigateur est incompatible avec le partage de fichier !")
             }
@@ -531,15 +524,13 @@ async function exporterData(dataWorkout) {
             await new Promise(transmissionInfoUser => setTimeout(transmissionInfoUser, 500))
 
         } catch(error) {
-            if (error.name== "AbortError") { // ça veut dire que le user à fermer le menu de partage sans envoyer le fichier
-                button.textContent = "Annulé"
+            if (error.name== "AbortError") { 
+                // ça veut dire que le user à fermer le menu de partage sans envoyer le fichier
             } else {
-                console.log(error) // affichage de l'erreur en console
-                button.textContent = "Erreur !"
+                console.log(error)
             }
             await new Promise(transmissionInfoUser => setTimeout(transmissionInfoUser, 650))
         } finally {
-            button.textContent = "Partager l'entraî."
             button.disabled = false 
         }
     }

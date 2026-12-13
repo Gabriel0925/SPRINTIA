@@ -712,10 +712,13 @@ div.container-logo-dynamique div.logo-dynamique {
     text-align: center;
 
     font-size: var(--H1);
-    font-weight: var(--FW_BOLD);
+    font-weight: var(--FW_BOLD_SMALL);
     white-space: nowrap;
     overflow: hidden;
-    max-width: 600px;
+
+    padding: 0 var(--SPACE_M);
+
+    max-width: 500px;
     flex-grow: 1;
     height: 65px;
     border-radius: var(--BORDER_BIG);
@@ -727,8 +730,7 @@ div.container-logo-dynamique div.logo-dynamique {
                 inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_COMPONENT_DARK);
 
     pointer-events: none;
-    transition: transform ease-out 0.6s,
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: all var(--TIME_TRANSITION_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-logo-dynamique div.logo-dynamique:hover {
@@ -741,17 +743,21 @@ div.container-logo-dynamique div.logo-dynamique:active {
 @keyframes animation_logo_dynamique {
     0% {
         opacity: 0;
+        background: var(--COLOR_GLASSMORPHISM);
         transform: scale(0.2, 0.4) translate(200px, 85px);
     }
     35% {
         opacity: 1;
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
     }
     70% {
         opacity: 1;
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
         transform: scale(1.05, 0.96) translate(-10px, -6px);
     }
     100% {
         opacity: 1;
+        background: var(--COLOR_GLASSMORPHISM);
         transform: scale(1, 1) translate(0px, 0px);
     }
 }
@@ -2117,12 +2123,22 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse {
     height: fit-content;
     overflow: hidden;
 }
+@keyframes animation_card_flottante {
+    0% {transform: scale(0) translateY(-300px);}
+    60% {transform: scale(1.1, 0.92) translateY(10px);}
+    85% {transform: scale(0.95, 1.04) translateY(-5px);}
+    100% {transform: scale(1) translateY(0);}
+}
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse.open {
     display: flex;
-    animation: animation_logo_dynamique ease-out 0.5s forwards;
+    animation: animation_card_flottante ease-out 0.5s forwards;
+}
+@keyframes animation_card_flottante_return {
+    0% {transform: scale(1); opacity: 1;}
+    100% {transform: scale(1.4, 1.4); opacity: 0;}
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse.open.close {
-    animation: animation_logo_dynamique_return ease-out 0.15s forwards;
+    animation: animation_card_flottante_return ease-out 0.15s forwards;
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head {
     display: flex;

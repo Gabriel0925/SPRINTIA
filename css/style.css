@@ -4597,6 +4597,13 @@ div.score-banner div.header-score-banner span.ensemble-score span.score{
     font-weight: var(--FW_BOLD_SMALL);
     color: var(--COLOR_TEXT_PRIMARY);
 }
+div.score-banner div.header-score-banner span.ensemble-score span.score.skeleton{
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-radius: var(--BORDER_SMALL);
+    overflow: hidden;
+    color: transparent !important;
+    animation: skeleton_animation 1s ease-out infinite;
+}
 div.score-banner div.header-score-banner span.ensemble-score small{
     font-size: var(--P);
     font-weight: normal;
@@ -4606,13 +4613,31 @@ div.score-banner div.header-score-banner span.zone{
     font-size: var(--H3);
     font-weight: var(--FW_BUTTON);
     color: var(--COLOR_ACCENT_TEXT);
+    margin-top: 0;
+}
+div.score-banner div.header-score-banner span.zone.skeleton{
+    margin-top: 6px;
+    width: 180px;
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-radius: var(--BORDER_SMALL);
+    overflow: hidden;
+    color: transparent !important;
+    animation: skeleton_animation 1s ease-out infinite;
 }
 div.score-banner span.interpretation{
     font-size: var(--P);
     font-weight: normal;
     color: var(--COLOR_TEXT_SECONDARY);
 }
-
+div.score-banner span.interpretation.skeleton{
+    width: 100%;
+    height: 90px;
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+    border-radius: var(--BORDER_SMALL);
+    overflow: hidden;
+    color: transparent !important;
+    animation: skeleton_animation 1s ease-out infinite;
+}
 
 
 section.container-tabs-onglets {

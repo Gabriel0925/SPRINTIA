@@ -4577,6 +4577,43 @@ div.container-bar-chat i:active{
 }
 
 
+div.score-banner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--SPACE_S);
+}
+div.score-banner div.header-score-banner{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+}
+div.score-banner div.header-score-banner span.ensemble-score{
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+div.score-banner div.header-score-banner span.ensemble-score span.score{
+    font-size: 2.2rem;
+    font-weight: var(--FW_BOLD_SMALL);
+    color: var(--COLOR_TEXT_PRIMARY);
+}
+div.score-banner div.header-score-banner span.ensemble-score small{
+    font-size: var(--P);
+    font-weight: normal;
+    color: var(--COLOR_TEXT_SECONDARY);
+}
+div.score-banner div.header-score-banner span.zone{
+    font-size: var(--H3);
+    font-weight: var(--FW_BUTTON);
+    color: var(--COLOR_ACCENT_TEXT);
+}
+div.score-banner span.interpretation{
+    font-size: var(--P);
+    font-weight: normal;
+    color: var(--COLOR_TEXT_SECONDARY);
+}
+
+
 
 section.container-tabs-onglets {
     display: flex;

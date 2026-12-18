@@ -43,8 +43,7 @@
     --SATURATE_NORMAL: 160%;
     --SATURATE_THICK: 180%;
 
-
-    /* Autre couleur */ 
+    /* AUTRE COULEUR (JAUGE, ERREUR,...) */ 
     --COLOR_RED: #f25a5a;
     --COLOR_RED_HOVER: #f07575;
     --COLOR_RED_ACTIVE: #e98f8f;
@@ -70,12 +69,18 @@
     --FW_BUTTON: 500;
     --FONT_FAMILY: "Zalando Sans SemiExpanded";
 
-
     /* BORDER RADIUS */
     --BORDER_SMALL: 1rem;
     --BORDER_NORMAL: 1.25rem;
     --BORDER_BIG: 1.75rem;
 
+    /* MARGE */
+    --SPACE_XXS: 0.25rem;
+    --SPACE_XS: 0.5rem;
+    --SPACE_S: 0.75rem;
+    --SPACE_M: 1rem; /* Standart */
+    --SPACE_L: 1.5rem;
+    --SPACE_XL: 2rem;
 
     /* SCALE */
     --SCALE_SMALL: 0.975;
@@ -83,26 +88,15 @@
     --SCALE_SUP: 1.05;
     --SCALE_MAX: 1.12;
 
-
-    /* MARGE */
-    --SPACE_XXS: 0.25rem;
-    --SPACE_XS: 0.5rem;
-    --SPACE_S: 0.75rem;
-    --SPACE_M: 1rem; /*Standart*/
-    --SPACE_L: 1.5rem;
-    --SPACE_XL: 2rem;
-
+    /* TEMPS DE TRANSITION */
+    --TIME_FAST: 0.18s; /* Hover, active */
+    --TIME_NORMAL: 0.36s; /* Animation */
+    --TIME_SLOW: 0.54s; /* Animation longue */
     
     /* OTHER */
     --MAX_WIDTH: 1500px;
-    --TIME_TRANSITION: 0.39s;
-    --TIME_TRANSITION_FAST: 0.24s;
-
-
-    /* URL flèche vers le bas pour les combobox */
     --URL_FLECHE_ICON: url("../assets/icons/icon-fleche.svg");
 }
-/* Pour les icônes dans l'application */
 @font-face {
     font-family: 'Font-SPRINTIA';
     src:  url('../assets/icons/Font-SPRINTIA.eot');
@@ -114,7 +108,6 @@
     font-style: normal;
     font-display: block;
 }
-/* zalando-sans-semiexpanded-regular - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: 'Zalando Sans SemiExpanded';
@@ -122,7 +115,6 @@
   font-weight: 400;
   src: url('../assets/fonts/zalando-sans-semiexpanded-v3-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* zalando-sans-semiexpanded-500 - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: 'Zalando Sans SemiExpanded';
@@ -130,7 +122,6 @@
   font-weight: 500;
   src: url('../assets/fonts/zalando-sans-semiexpanded-v3-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* zalando-sans-semiexpanded-600 - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: 'Zalando Sans SemiExpanded';
@@ -138,7 +129,6 @@
   font-weight: 600;
   src: url('../assets/fonts/zalando-sans-semiexpanded-v3-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* zalando-sans-semiexpanded-700 - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
   font-family: 'Zalando Sans SemiExpanded';
@@ -146,7 +136,6 @@
   font-weight: 700;
   src: url('../assets/fonts/zalando-sans-semiexpanded-v3-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-/* Configuration des icônes de l'application */
 i {
     font-family: 'Font-SPRINTIA' !important;
     /*speak: never;*/
@@ -158,7 +147,6 @@ i {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
-
 .icon_add:before {content: "\e900";}
 .icon_aide:before {content: "\e901";}
 .icon_archiver:before {content: "\e902";}
@@ -236,15 +224,19 @@ i {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
     list-style: none;
     text-decoration: none;
     color: inherit;
+
     /* Pour les barres de slide (pr Firefox) */
     scrollbar-color: var(--COLOR_TEXT_SECONDARY) transparent;
     scrollbar-width: thin;
+
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
+
     -webkit-tap-highlight-color: transparent;/* Pour désactiver le highlight bleu lors d'un clic sur les balises a majoritairement */
     -webkit-touch-callout: none;
 }
@@ -252,7 +244,6 @@ i {
 *::-webkit-scrollbar {width: 6px;}
 *::-webkit-scrollbar-track {background: transparent;}
 *::-webkit-scrollbar-thumb {background: var(--COLOR_TEXT_SECONDARY);}
-
 
 body {
     font-family: var(--FONT_FAMILY); 
@@ -271,7 +262,7 @@ body.analyse-open {
 }
 main {
     transform-origin: top center; /*pour que le scale se fasse à partir du centre de l'écran*/
-    transition: transform ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_NORMAL);
 }
 main.analyse-open,
 main.loading {
@@ -346,7 +337,7 @@ a.lien {
     cursor: pointer;
     font-weight: var(--FW_BUTTON);
     text-decoration: underline;
-    transition: letter-spacing ease-out var(--TIME_TRANSITION_FAST);
+    transition: letter-spacing ease-out var(--TIME_FAST);
 }
 a.lien.SPRINTIA-analyse {
     color: var(--COLOR_ANALYSE_START);
@@ -401,8 +392,8 @@ button{
     -moz-user-select: none;
     user-select: none;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     button:hover{
@@ -435,8 +426,8 @@ button.table { /* Pour les boutons dans un tableau */
     -moz-user-select: none;
     user-select: none;
 
-    transition: color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 button.table.table-supprimer { /* Pour les boutons dans un tableau */
     color: var(--COLOR_RED);
@@ -505,7 +496,7 @@ section.header ul.header-container-items {
     margin-top: var(--SPACE_M);
 
     border-radius: 1.50rem;
-    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.header ul.header-container-items:hover {
@@ -529,9 +520,9 @@ section.header ul.header-container-items li.header-items{
     -moz-user-select: none;
     user-select: none;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_NORMAL);
 }
 section.header ul.header-container-items li.header-items.selected{
     background: var(--COLOR_GLASSMORPHISM_HOVER);
@@ -607,7 +598,7 @@ section.tab-bars ul.tab-bars-container-items{
     padding: var(--SPACE_XXS);
     gap: var(--SPACE_XXS);
     pointer-events: all;
-    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.tab-bars ul.tab-bars-container-items:hover{
@@ -631,9 +622,9 @@ section.tab-bars ul.tab-bars-container-items li.tab-bars-items{
     -moz-user-select: none;
     user-select: none;
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.tab-bars ul.tab-bars-container-items li.tab-bars-items:hover{
@@ -728,7 +719,7 @@ div.container-logo-dynamique div.logo-dynamique {
                 inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     pointer-events: none;
-    transition: all var(--TIME_TRANSITION_FAST) ease-out;
+    transition: all var(--TIME_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-logo-dynamique div.logo-dynamique:hover {
@@ -821,13 +812,14 @@ section.container-invite-to-config div.container-button{
 section.container-invite-to-config div.container-button button{
     box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
                 inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
+    border-radius: var(--BORDER_BIG);
+    padding: 1.15rem;
+    min-width: 125px;
 }
 section.container-invite-to-config div.container-button button#ignorer{
     background-color: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_THIN)) saturate(var(--SATURATE_THIN));
     backdrop-filter: blur(var(--BLUR_THIN)) saturate(var(--SATURATE_THIN));
-    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
-                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
     color: var(--COLOR_TEXT_PRIMARY);
 }
 @media (hover: hover) and (pointer: fine) {    
@@ -866,7 +858,7 @@ section.segmented-button {
     margin: var(--SPACE_L) auto;
     max-width: 480px;
     gap: var(--SPACE_XXS);
-    transition: transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: transform ease-out var(--TIME_FAST);
 }
 section.segmented-button.duree {
     margin-bottom: var(--SPACE_S);
@@ -893,10 +885,10 @@ section.segmented-button div.segmented-button-button {
     -moz-user-select: none;
     user-select: none;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_NORMAL),
+                border-radius ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.segmented-button div.segmented-button-button:hover {
@@ -944,9 +936,9 @@ section.container-change-periode i{
 
     cursor: pointer;
     pointer-events: all;
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                opacity ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                opacity ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 section.container-change-periode i.stop{
     opacity: 0.5;
@@ -1018,8 +1010,8 @@ div.carousel div.card-tool {
     width: 240px;
     height: fit-content;
     overflow: hidden;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.carousel div.card-tool:hover {
@@ -1081,8 +1073,8 @@ div.carousel div.carousel-content div.card-record-perso {
     overflow: hidden;
 
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 @media(hover: hover) and (pointer: fine) {
     div.carousel div.carousel-content div.card-record-perso:hover {
@@ -1150,8 +1142,8 @@ section.container-workout-cards div.cards-history-workout {
     cursor: pointer;
 
 
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_FAST),
+                background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-workout-cards div.cards-history-workout:hover {
@@ -1259,8 +1251,8 @@ section.container-block div.container-block-data.cliquable {
     padding: var(--SPACE_S);
 
     cursor: pointer;
-    transition: background-color var(--TIME_TRANSITION) ease-out,
-                transform var(--TIME_TRANSITION_FAST) ease-out;
+    transition: background-color var(--TIME_NORMAL) ease-out,
+                transform var(--TIME_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
    section.container-block div.container-block-data.cliquable:hover {
@@ -1335,7 +1327,7 @@ textarea {
 
     border: 3px solid transparent;
     resize: vertical;
-    transition: all ease-out var(--TIME_TRANSITION_FAST);
+    transition: all ease-out var(--TIME_FAST);
 }
 textarea#id-prompt {
     min-height: 300px;
@@ -1430,8 +1422,8 @@ section.container-widget-progression div.widget-charge-entrainement {
     cursor: pointer;
     overflow: hidden;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.widget-charge-entrainement:hover {
@@ -1523,8 +1515,8 @@ section.container-widget-progression div.small-widget {
     -moz-user-select: none;
     user-select: none;
 
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_FAST),
+                background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-widget-progression div.small-widget:hover {
@@ -1654,8 +1646,8 @@ div.toolbar div.container-command {
     gap: var(--SPACE_XS);
     flex-shrink: 0;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 div.toolbar div.container-command.display-none {
     display: none;
@@ -1801,8 +1793,8 @@ div.container-rehydratation i.icon_info{
     padding: var(--SPACE_XS);
     border-radius: 50%;
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-rehydratation i.icon_info:hover{
@@ -1906,15 +1898,15 @@ div.zone-coach p.title span.indicateur{
 }
 div.zone-coach p.title span.indicateur.reposer{
     background-color: #3dbaf9;
-    animation: selected_jauge var(--TIME_TRANSITION) ease-out;
+    animation: selected_jauge var(--TIME_NORMAL) ease-out;
 }
 div.zone-coach p.title span.indicateur.optimale{
     background-color: var(--COLOR_VERT);
-    animation: selected_jauge var(--TIME_TRANSITION) ease-out;
+    animation: selected_jauge var(--TIME_NORMAL) ease-out;
 }
 div.zone-coach p.title span.indicateur.fatiguer{
     background-color: var(--COLOR_RED);
-    animation: selected_jauge var(--TIME_TRANSITION) ease-out;
+    animation: selected_jauge var(--TIME_NORMAL) ease-out;
 }
 div.zone-coach p.zone-coach-interpretation.skeleton {
     display: inline-block;
@@ -2029,7 +2021,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPR
     width: 40px;
     cursor: pointer;
 
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.windows-SPRINTIA-analyse-head i:hover{
@@ -2149,12 +2141,12 @@ section.container-round-input div.round-input-item{
     flex-shrink: 0;
     cursor: pointer;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                outline ease-out var(--TIME_TRANSITION),
-                font-weight ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_NORMAL),
+                border-radius ease-out var(--TIME_NORMAL),
+                outline ease-out var(--TIME_NORMAL),
+                font-weight ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 section.container-round-input div.round-input-item.duree p{
     font-size: var(--H1);
@@ -2266,7 +2258,7 @@ div#map {
     margin: var(--SPACE_M) 0;
     outline: none;
     cursor: pointer;
-    transition: opacity ease-out var(--TIME_TRANSITION_FAST);
+    transition: opacity ease-out var(--TIME_FAST);
 }
 
 div#map.map-normal {
@@ -2333,9 +2325,9 @@ div.my-control i {
 
     padding: var(--SPACE_XS);
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.my-control i:hover {
@@ -2370,10 +2362,10 @@ ol.container-list-choice li.choice-item {
     padding: var(--SPACE_XS) var(--SPACE_M);
     border-radius: 0.6rem;
     
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                opacity ease-out var(--TIME_TRANSITION_FAST),
-                border-radius ease-out var(--TIME_TRANSITION),
-                font-weight ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_FAST),
+                opacity ease-out var(--TIME_FAST),
+                border-radius ease-out var(--TIME_NORMAL),
+                font-weight ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     ol.container-list-choice li.choice-item:hover{
@@ -2425,8 +2417,8 @@ section.container-etudes-scientifiques a{
     padding-bottom: var(--SPACE_M);
     border-radius: 0;
     border-bottom: 2px solid var(--COLOR_BACKGROUND_CARD_ACTIVE);
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 section.container-etudes-scientifiques div.etudes-scientifiques{
     display: flex;
@@ -2575,7 +2567,7 @@ div.small-zone-result {
 
     width: 240px;
     height: 180px;
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 div.small-zone-result.charge{
     height: 188px;
@@ -2765,7 +2757,7 @@ div.form {
     display: flex;
     flex-direction: column;
     padding: var(--SPACE_XXS);
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 
     width: 420px;
 }
@@ -2818,7 +2810,7 @@ div.input-search {
     margin-top: var(--SPACE_L);
     padding: var(--SPACE_XXS);
 
-    transition: outline ease-out var(--TIME_TRANSITION);
+    transition: outline ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     div.input-search:hover {
@@ -2865,8 +2857,8 @@ div.input-search i#icon_fermer_search{
     height: auto;
 
     cursor: default;
-    transition: opacity var(--TIME_TRANSITION_FAST) ease-out,
-                background-color var(--TIME_TRANSITION) ease-out;
+    transition: opacity var(--TIME_FAST) ease-out,
+                background-color var(--TIME_NORMAL) ease-out;
 }
 @keyframes animation_croix_search {
     0% {
@@ -2947,7 +2939,7 @@ input[type="text"] {
     appearance: text-field;
     z-index: 800;
 
-    transition: border ease-out var(--TIME_TRANSITION),
+    transition: border ease-out var(--TIME_NORMAL),
                 border-radius ease-out 0.3s;
 }
 input[type="number"].small,
@@ -2983,7 +2975,7 @@ input[type="date"]{
     font-size: var(--P);
     padding: var(--SPACE_M);
     margin: var(--SPACE_XS);
-    transition: border ease-out var(--TIME_TRANSITION),
+    transition: border ease-out var(--TIME_NORMAL),
                 border-radius ease-out 0.3s;
 }
 input[type="date"].small{
@@ -3023,7 +3015,7 @@ div.label-input {
 
     color: var(--COLOR_TEXT_PRIMARY);
     background-color: transparent;
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 input:focus,
 input:valid {
@@ -3072,9 +3064,9 @@ input:not(:placeholder-shown) + .label-input {
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.2); 
-    transition: background-color ease-out var(--TIME_TRANSITION),
+    transition: background-color ease-out var(--TIME_NORMAL),
                 border-radius ease-out 0.3s,
-                transform ease-out var(--TIME_TRANSITION_FAST);
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-webkit-slider-thumb:hover{
@@ -3116,13 +3108,13 @@ input:not(:placeholder-shown) + .label-input {
     border-radius: var(--BORDER_NORMAL);
     cursor: pointer;
     transform: scale(1.15);
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     .slider input::-moz-range-thumb:hover{
         background-color: var(--COLOR_ACCENT_TEXT);
         transform: scale(1.25);
-        transition: all ease-out var(--TIME_TRANSITION);
+        transition: all ease-out var(--TIME_NORMAL);
     }
 }
 .slider progress {
@@ -3178,7 +3170,7 @@ select {
     background-position: right var(--SPACE_XS) center; /* On met l'icône à droite */
     background-size: var(--P);
 
-    transition: border ease-out var(--TIME_TRANSITION),
+    transition: border ease-out var(--TIME_NORMAL),
                 border-radius ease-out 0.3s;
 }
 select#niveaux-analyse-user{
@@ -3234,12 +3226,12 @@ div.form-different-button {
     user-select: none;
     cursor: pointer;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                border ease-out var(--TIME_TRANSITION),
-                color ease-out var(--TIME_TRANSITION),
+    transition: background-color ease-out var(--TIME_NORMAL),
+                border ease-out var(--TIME_NORMAL),
+                color ease-out var(--TIME_NORMAL),
                 border-radius ease-out 0.3s,
-                letter-spacing ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+                letter-spacing ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.form-different-button:hover {
@@ -3433,8 +3425,8 @@ div.carousel-content div.card-releases {
     scroll-snap-align: center; /*la carte se centre dans le carousel*/
     margin: var(--SPACE_XS) 0;
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 div.carousel-content a:nth-child(1) .card-releases {
     margin-left: 0;
@@ -3503,9 +3495,9 @@ div.action-list div.action-list-item {
     color: var(--COLOR_TEXT_PRIMARY);
     background-color: var(--COLOR_BACKGROUND_CARD);
 
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                border-radius ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 div.action-list > :first-child div.action-list-item {
     border-top-left-radius: 1.5rem;
@@ -3582,8 +3574,8 @@ div.box-last-maj{
     cursor: pointer;
     padding: var(--SPACE_XS);
     margin: var(--SPACE_M) 0;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     div.box-last-maj:hover{
@@ -3654,7 +3646,7 @@ div.gallery-version img{
     width: 100%;
     max-width: 360px;
     border-radius: var(--BORDER_NORMAL);
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 @media (max-width: 785px) {
     div.gallery-version img{
@@ -3687,7 +3679,7 @@ div.banner-toggle {
     padding: var(--SPACE_XS);
     border-radius: 5.5rem;
     margin: var(--SPACE_M) 0;
-    transition: background-color ease-out var(--TIME_TRANSITION);
+    transition: background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle:hover {
@@ -3728,7 +3720,7 @@ div.banner-toggle input[type="checkbox"].toggle{
 
     cursor: pointer;
     border-radius: 5rem;
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     div.banner-toggle input[type="checkbox"].toggle:hover{
@@ -3749,12 +3741,12 @@ div.banner-toggle input[type="checkbox"].toggle::after{
     width: 35px;
     background-color: #f3f3f3;
     border-radius: 5rem;
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 /* Style mode off */
 div.banner-toggle input[type="checkbox"].toggle:checked{
     background-color: #636366;
-    transition: all ease-out var(--TIME_TRANSITION);
+    transition: all ease-out var(--TIME_NORMAL);
 }
 /* Pour que le rond glisse */
 div.banner-toggle input[type="checkbox"].toggle:checked:after{
@@ -3789,11 +3781,11 @@ section.container-content-algorithme div.widget-jauge div.part-jauge{
     border-radius: 8px;
     opacity: 0.5;
     z-index: 1;
-    transition: width ease-out var(--TIME_TRANSITION),
-                height ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                opacity ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: width ease-out var(--TIME_NORMAL),
+                height ease-out var(--TIME_NORMAL),
+                border-radius ease-out var(--TIME_NORMAL),
+                opacity ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 section.container-content-algorithme div.widget-jauge div.part-jauge.skeleton{    
     display: inline-block;
@@ -3826,7 +3818,7 @@ section.container-content-algorithme div.widget-jauge div.part-jauge.selected{
     font-size: var(--H2);
     font-weight: var(--FW_BOLD_SMALL);
     gap: var(--SPACE_XXS);
-    animation: selected_jauge var(--TIME_TRANSITION) ease-out;
+    animation: selected_jauge var(--TIME_NORMAL) ease-out;
 }
 section.container-content-algorithme div.widget-jauge div.part-jauge.selected small{
     margin-top: 6px;
@@ -4031,8 +4023,8 @@ section.container-coach div.card-coach{
     cursor: pointer;
     border: 2px solid var(--COLOR_BACKGROUND);
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-coach div.card-coach:hover{
@@ -4167,11 +4159,11 @@ div.container-idee-prompt div.idee-prompt{
     cursor: pointer;
     opacity: 0.85;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                opacity ease-out var(--TIME_TRANSITION_FAST),
-                border ease-out var(--TIME_TRANSITION_FAST),
-                color ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                opacity ease-out var(--TIME_FAST),
+                border ease-out var(--TIME_FAST),
+                color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 @keyframes animation_ideas_question {
     0% {
@@ -4281,7 +4273,7 @@ div.container-card-prompt div.card-prompt{
     justify-content: space-between;
     padding: var(--SPACE_XS);
     cursor: pointer;
-    transition: transform ease-out var(--TIME_TRANSITION_FAST), background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_FAST), background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     div.container-card-prompt div.card-prompt:hover {
@@ -4390,8 +4382,8 @@ section.container-question-prompt div.part-name-data div.name i{
     width: 45px;
     height: 45px;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-question-prompt div.part-name-data div.name i:hover{
@@ -4480,9 +4472,9 @@ div.container-bar-chat i{
     padding-top: 10px;
     padding-right: 7px;
 
-    transition: background-color ease-out var(--TIME_TRANSITION_FAST),
-                box-shadow ease-out var(--TIME_TRANSITION)
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_FAST),
+                box-shadow ease-out var(--TIME_NORMAL)
+                transform ease-out var(--TIME_FAST);
 }
 div.container-bar-chat i:active{
     transform: scale(var(--SCALE_NORMAL));
@@ -4573,8 +4565,8 @@ section.container-tabs-onglets div.tabs-onglets{
     border-bottom: 2px solid transparent;
     cursor: pointer;
 
-    transition: color ease-out var(--TIME_TRANSITION_FAST),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: color ease-out var(--TIME_FAST),
+                transform ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-tabs-onglets div.tabs-onglets:hover{color: var(--COLOR_ACCENT);}
@@ -4717,8 +4709,8 @@ section.container-phrase div.track-phrase p{
     opacity: 0.65;
     font-weight: var(--FW_BOLD_SMALL);
 
-    transition: filter ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION);
+    transition: filter ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_NORMAL);
 }
 
 
@@ -4817,9 +4809,9 @@ section.container-phrase div.track-phrase div.button i{
     box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
                 inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
     
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                opacity ease-out var(--TIME_TRANSITION),
-                background-color ease-out var(--TIME_TRANSITION_FAST);
+    transition: transform ease-out var(--TIME_FAST),
+                opacity ease-out var(--TIME_NORMAL),
+                background-color ease-out var(--TIME_FAST);
 }
 section.container-phrase div.track-phrase div.button i#precedent{
     opacity: 1;
@@ -5004,9 +4996,9 @@ section.container-option-list div.option-list{
     padding: var(--SPACE_S);
 
     cursor: pointer;
-    transition: background-color ease-out var(--TIME_TRANSITION),
-                border-radius ease-out var(--TIME_TRANSITION),
-                transform ease-out var(--TIME_TRANSITION_FAST);
+    transition: background-color ease-out var(--TIME_NORMAL),
+                border-radius ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
 }
 section.container-option-list div.option-list:nth-child(1){
     border-top-left-radius: var(--BORDER_BIG);
@@ -5070,7 +5062,7 @@ section.container-historique-line div.card-historique-line{
     border-radius: var(--BORDER_BIG);
     cursor: pointer;
     overflow: hidden;
-    transition: all ease-out var(--TIME_TRANSITION_FAST);
+    transition: all ease-out var(--TIME_FAST);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-historique-line div.card-historique-line:hover{
@@ -5179,8 +5171,8 @@ section.container-reseaux a.card-reseau {
     border-radius: var(--BORDER_BIG);
     color: var(--COLOR_TEXT_PRIMARY);
 
-    transition: transform ease-out var(--TIME_TRANSITION_FAST),
-                background-color ease-out var(--TIME_TRANSITION);
+    transition: transform ease-out var(--TIME_FAST),
+                background-color ease-out var(--TIME_NORMAL);
 }
 @media (hover: hover) and (pointer: fine) {
     section.container-reseaux a.card-reseau:hover {
@@ -5305,8 +5297,8 @@ div.select-without-container i{
     border-radius: 50%;
 
     cursor: pointer;
-    transition: background-color var(--TIME_TRANSITION) ease-out,
-                transform var(--TIME_TRANSITION_FAST) ease-out;
+    transition: background-color var(--TIME_NORMAL) ease-out,
+                transform var(--TIME_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
    div.select-without-container i:hover{

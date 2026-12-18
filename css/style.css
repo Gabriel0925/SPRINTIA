@@ -600,8 +600,8 @@ section.tab-bars ul.tab-bars-container-items{
     background: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK)) ;
     backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK)) ;
-    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
-                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 1px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 1px var(--COLOR_BORDER_FLOATING_DARK);
 
     border-radius: 2rem;
     padding: var(--SPACE_XXS);

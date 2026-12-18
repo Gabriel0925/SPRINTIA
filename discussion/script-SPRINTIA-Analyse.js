@@ -662,7 +662,7 @@ document.addEventListener("DOMContentLoaded", async() => {
             buttonAfficherSuggestion.addEventListener("click", async() => {
                 document.getElementById("container-button-afficher-suggestion").classList.add("destroy")
 
-                document.querySelector("div.container-idee-prompt").style.display = "flex"
+                document.querySelector("div.container-idee-prompt").style.display = "grid"
                 await raccourciPrompt()
             })
             

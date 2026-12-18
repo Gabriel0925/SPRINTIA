@@ -8,8 +8,9 @@
             script-src 'self' https://va.vercel-scripts.com; style-src 'self'; connect-src 'self' https://vitals.vercel-insights.com;">
     <!-- "default-src" on charge uniquement les ressources qui proviennent de la meme origine, du meme domaine -->
     <!-- "img-src" on charge uniquement les images qui proviennent de la meme origine, du meme domaine -->
-    <!-- "script-src" on charge uniquement les scripts qui proviennent de la meme origine, du meme domaine -->
+    <!-- "script-src" on charge uniquement les scripts qui proviennent de la meme origine, du meme domaine, hormis les scripts vercel -->
     <!-- "style-src" on charge uniquement les css qui proviennent de la meme origine, du meme domaine -->
+    <!-- "connect-src" on charge uniquement les requêtes qui proviennent de la meme origine, du meme domaine, hormis les requetes vercel -->
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="assets/icons-SPRINTIA/icon-navigateur.png">

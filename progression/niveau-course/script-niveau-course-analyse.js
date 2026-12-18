@@ -258,7 +258,7 @@ async function manageAnalyse() {
         temps400m, temps800m, temps1km, temps5km, temps10km, tempsSemiMarathon, tempsMarathon]
 }
 
-async function displayOnScreenLevelRun () {
+async function displayOnScreenLevelRun() {
     // recup des datas
     const [lastLevelUser, zoneLevelUser, distancelastLeverUser, vmaEstimee, vo2maxEstimee, rFTPwEstimee, allureSeuilEstimee, 
         temps400m, temps800m, temps1km, temps5km, temps10km, tempsSemiMarathon, tempsMarathon] = await manageAnalyse()
@@ -313,35 +313,3 @@ async function displayOnScreenLevelRun () {
     }
 
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    // si on est dans la page de niveau de course (et donc pas dans la page de progression) on ajoute les addEvenLister
-    if (window.location.pathname == "/progression/niveau-course/niveau-course-analyse.html") {
-        const containerBoxAllure = document.querySelector(".container-box zone-allure")
-        if (containerBoxAllure) {containerBoxAllure.style.display='none'}
-
-        const segmentedButtonPuissance = document.getElementById("segmented-button-watts")
-        if (segmentedButtonPuissance) {
-            segmentedButtonPuissance.addEventListener("click", () =>{
-                document.getElementById('segmented-button-watts').classList.add('actif')
-                document.getElementById('segmented-button-allure').classList.remove('actif')
-                zonesPuissance('--')
-            })
-        }
-            
-        const segmentedButtonAllure = document.getElementById("segmented-button-allure")
-        if (segmentedButtonAllure) {
-            segmentedButtonAllure.addEventListener("click", () =>{
-                document.getElementById('segmented-button-watts').classList.remove('actif')
-                document.getElementById('segmented-button-allure').classList.add('actif')
-                zonesAllure('--')
-            })
-        }
-
-        const segmentedButtonEvolution = document.getElementById("segmented-button-evolution")
-        if (segmentedButtonEvolution) {segmentedButtonEvolution.addEventListener("click", () =>{window.location.href = 'niveau-course-evolution.html'})}
-        
-        verificationURL() // pour lancer le logo dynamique quand le user a enregistré un niveau de course
-        displayOnScreenLevelRun ()
-    }
-})

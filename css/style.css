@@ -5374,6 +5374,43 @@ section.container-invite-to-config.with-sapin {
 }
 
 
+div.select-without-container {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: var(--SPACE_S);
+}
+div.select-without-container p.label{
+    font-size: var(--H2);
+    padding: var(--SPACE_XXS);
+    font-weight: var(--FW_BUTTON);
+}
+div.select-without-container i{
+    background-color: var(--COLOR_BACKGROUND_CARD);
+    padding: var(--SPACE_XXS);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: background-color var(--TIME_TRANSITION) ease-out,
+                transform var(--TIME_TRANSITION_FAST) ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+   div.select-without-container i:hover{
+        background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
+    }
+}
+div.select-without-container i:active{
+    transform: scale(var(--SCALE_NORMAL));
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
+}
+div.select-without-container i.icon_fleche_droite{
+    transform: rotate(90deg);
+}
+
+
 /* ----- RESPONSIVE ----- */
 @media (max-width: 490px) {
     div.form div.side-by-side {

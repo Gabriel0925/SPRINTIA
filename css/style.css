@@ -89,9 +89,8 @@
     --SCALE_MAX: 1.12;
 
     /* TEMPS DE TRANSITION */
-    --TIME_FAST: 0.18s; /* Hover, active */
-    --TIME_NORMAL: 0.36s; /* Animation */
-    --TIME_SLOW: 0.54s; /* Animation longue */
+    --TIME_FAST: 0.18s;
+    --TIME_NORMAL: 0.36s;
     
     /* OTHER */
     --MAX_WIDTH: 1500px;
@@ -2088,11 +2087,13 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
     color: var(--COLOR_BACKGROUND);
 }
 @media (hover: hover) and (pointer: fine) {
-    section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:hover{
+    section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:hover,
+    section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#copy:hover{
         background-color: var(--COLOR_ANALYSE_END);
     }
 }
-section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:active{
+section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:active,
+section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#copy:active{
     background-color: var(--COLOR_ANALYSE_END);
 }
 
@@ -2885,7 +2886,7 @@ div.input-search i.display#icon_fermer_search{
     }    
 }
 div.input-search i.display#icon_fermer_search:active{
-    opacity: 0.4;
+    background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE_HOVER);
 }
 div.input-search input[type="search"]{
     background-color: var(--COLOR_BACKGROUND_CARD);
@@ -3539,7 +3540,7 @@ div.action-list div.action-list-item:active {
     transform: scale(var(--SCALE_SMALL));
 }
 div.action-list i{
-    font-size: var(--H1);
+    font-size: 2rem;
     padding-top: var(--SPACE_XXS);
     padding-bottom: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);
@@ -3690,7 +3691,7 @@ div.banner-toggle:active {
     background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 div.banner-toggle i{
-    font-size: var(--H1);
+    font-size: 2rem;
     padding-top: var(--SPACE_XXS);
     padding-bottom: var(--SPACE_XXS);
     padding-left: var(--SPACE_XXS);

@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.43"
+const VERSION_CACHE = "V1.2.44"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",
@@ -123,7 +123,6 @@ const fileInCache = [
     "/plus/parametres/licence/licence.html",
 
     "/plus/parametres/reseaux/reseaux.html", "/plus/parametres/reseaux/img-reseaux/github.svg", "/plus/parametres/reseaux/img-reseaux/instagram.svg", 
-    "/plus/parametres/reseaux/img-reseaux/youtube.svg",
 
     "/plus/parametres/SPRINTIA-analyse/SPRINTIA-analyse.html", "/plus/parametres/SPRINTIA-analyse/a-propos.html", "/plus/parametres/SPRINTIA-analyse/config-SPRINTIA-analyse.js",
 

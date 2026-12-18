@@ -498,8 +498,8 @@ section.header ul.header-container-items {
     background: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK));
     backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK));
-    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     padding: var(--SPACE_XXS);
     margin-top: var(--SPACE_M);
@@ -600,8 +600,8 @@ section.tab-bars ul.tab-bars-container-items{
     background: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK)) ;
     backdrop-filter: blur(var(--BLUR_THICK)) saturate(var(--SATURATE_THICK)) ;
-    box-shadow: inset 1px 1px 1px var(--COLOR_BORDER_FLOATING),
-                inset -1px -1px 1px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     border-radius: 2rem;
     padding: var(--SPACE_XXS);
@@ -724,8 +724,8 @@ div.container-logo-dynamique div.logo-dynamique {
     background: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
     backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
-    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     pointer-events: none;
     transition: all var(--TIME_TRANSITION_FAST) ease-out;
@@ -819,15 +819,15 @@ section.container-invite-to-config div.container-button{
     justify-content: center;
 }
 section.container-invite-to-config div.container-button button{
-    box-shadow: inset 1px 2px 3px rgba(230, 242, 255, 0.35),
-                inset -1px -2px 3px var(--COLOR_BORDER_FLOATING_DARK); 
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 }
 section.container-invite-to-config div.container-button button#ignorer{
     background-color: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: blur(var(--BLUR_THIN)) saturate(var(--SATURATE_THIN));
     backdrop-filter: blur(var(--BLUR_THIN)) saturate(var(--SATURATE_THIN));
-    box-shadow: inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
     color: var(--COLOR_TEXT_PRIMARY);
 }
 @media (hover: hover) and (pointer: fine) {    
@@ -1645,9 +1645,8 @@ div.toolbar div.container-command {
     overflow: hidden;
 
     background-color: var(--COLOR_GLASSMORPHISM);
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4), 
-                    inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
     border-radius: var(--BORDER_BIG);
 
     padding: var(--SPACE_XXS);
@@ -1977,9 +1976,8 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse {
     -webkit-backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
     backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
     border-radius: var(--BORDER_BIG);
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
-                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     display: none;
     flex-direction: column;
@@ -2323,9 +2321,8 @@ div.my-control i {
     background-color: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: saturate(var(--SATURATE_THIN)) blur(var(--BLUR_THIN));
     backdrop-filter: saturate(var(--SATURATE_THIN)) blur(var(--BLUR_THIN));
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
-                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     color: var(--COLOR_TEXT_PRIMARY);
     font-size: var(--H2);
@@ -4385,9 +4382,8 @@ section.container-question-prompt div.part-name-data div.name i{
     cursor: pointer;
 
     background-color: var(--COLOR_GLASSMORPHISM);
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4), 
-                    inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
 
     font-size: var(--H1);
     border-radius: 50%;
@@ -4818,9 +4814,8 @@ section.container-phrase div.track-phrase div.button i{
     background-color: var(--COLOR_GLASSMORPHISM);
     -webkit-backdrop-filter: saturate(var(--SATURATE_THIN)) blur(var(--BLUR_THIN));
     backdrop-filter: saturate(var(--SATURATE_THIN)) blur(var(--BLUR_THIN));
-    box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4),
-                inset 0px 1px 3px var(--COLOR_BORDER_FLOATING),
-                inset 0px -1px 6px var(--COLOR_BORDER_FLOATING_DARK);
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING),
+                inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
     
     transition: transform ease-out var(--TIME_TRANSITION_FAST),
                 opacity ease-out var(--TIME_TRANSITION),

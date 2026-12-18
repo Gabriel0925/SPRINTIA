@@ -22,7 +22,7 @@
 
     /* BORDS (Composants flottants) */
     --COLOR_BORDER_FLOATING: rgba(255, 255, 255, 0.3);
-    --COLOR_BORDER_FLOATING_DARK: rgba(0, 0, 0, 0.6);
+    --COLOR_BORDER_FLOATING_DARK: rgba(0, 0, 0, 0.3);
 
     /* GLASSMORPHISM */
     --COLOR_GLASSMORPHISM: rgba(43, 45, 46, 0.43);

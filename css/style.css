@@ -5284,6 +5284,7 @@ div.mode-switcher {
     align-items: center;
     gap: var(--SPACE_S);
     position: relative;
+    width: fit-content;
 }
 div.mode-switcher p.label{
     font-size: var(--H2);
@@ -5336,7 +5337,7 @@ div.mode-switcher-pop-up{
 }
 div.mode-switcher-pop-up.open {
     transform: translate(0, 0) scale(1);
-    transition: all ease-out var(--TIME_FAST);
+    transition: all ease-out 0.21s;
 }
 div.mode-switcher-pop-up.open:active {
     transform: scale(var(--SCALE_SUP));
@@ -5362,19 +5363,19 @@ div.mode-switcher-pop-up.open li {
     animation: animation_menu_li 0.4s ease-out backwards; /* backwards c'est pour que l'animation commence à sa position initiale */
 }
 div.mode-switcher-pop-up.open li:nth-child(1) {
-    animation-delay: 0.03s; /* on met un délai de départ d'animation */
+    animation-delay: 0.04s; /* on met un délai de départ d'animation */
 }
 div.mode-switcher-pop-up.open li:nth-child(2) {
-    animation-delay: 0.07s;
+    animation-delay: 0.08s;
 }
 div.mode-switcher-pop-up.open li:nth-child(3) {
-    animation-delay: 0.12s;
+    animation-delay: 0.13s;
 }
 div.mode-switcher-pop-up.open li:nth-child(4) {
-    animation-delay: 0.17s;
+    animation-delay: 0.18s;
 }
 div.mode-switcher-pop-up.open li:nth-child(5) {
-    animation-delay: 0.23s;
+    animation-delay: 0.24s;
 }
 @media (hover: hover) and (pointer: fine) {
     div.mode-switcher-pop-up li:hover {

@@ -232,12 +232,12 @@ async function affichageStyleCoach() {
         "Mordu-de-stats": ["#f9a764e5", "#ffefd6db", "#ffce8d"],
     }
     if (styleCoach=="Bienveillant") {
-        document.documentElement.style.removeProperty("--COLOR_ANALYSE_START")
-        document.documentElement.style.removeProperty("--COLOR_ANALYSE_END")
+        document.documentElement.style.removeProperty("--COLOR_ANALYSE")
+        document.documentElement.style.removeProperty("--COLOR_ANALYSE_HOVER")
         document.documentElement.style.removeProperty("--COLOR_ACCENT_TEXT")
     } else {
-        document.documentElement.style.setProperty("--COLOR_ANALYSE_START", dicoStyleCoachColor[styleCoach][0])
-        document.documentElement.style.setProperty("--COLOR_ANALYSE_END", dicoStyleCoachColor[styleCoach][1])
+        document.documentElement.style.setProperty("--COLOR_ANALYSE", dicoStyleCoachColor[styleCoach][0])
+        document.documentElement.style.setProperty("--COLOR_ANALYSE_HOVER", dicoStyleCoachColor[styleCoach][1])
         document.documentElement.style.setProperty("--COLOR_ACCENT_TEXT", dicoStyleCoachColor[styleCoach][2])
     }
 }

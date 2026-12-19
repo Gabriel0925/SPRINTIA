@@ -5,8 +5,8 @@
     --COLOR_ACCENT_ACTIVE: #8fb3e9;
 
     /* SPRINTIA ANALYSE (Coach) */
-    --COLOR_ANALYSE_START: var(--COLOR_ACCENT);
-    --COLOR_ANALYSE_END: #94b8ef;
+    --COLOR_ANALYSE: var(--COLOR_ACCENT);
+    --COLOR_ANALYSE_HOVER: #94b8ef;
 
     /* FONDS (Fond de la PWA, cartes) */
     --COLOR_BACKGROUND: #000000;
@@ -339,7 +339,7 @@ a.lien {
     transition: letter-spacing ease-out var(--TIME_FAST);
 }
 a.lien.SPRINTIA-analyse {
-    color: var(--COLOR_ANALYSE_START);
+    color: var(--COLOR_ANALYSE);
 }
 @media (hover: hover) and (pointer: fine) {
     a.lien:hover{
@@ -347,7 +347,7 @@ a.lien.SPRINTIA-analyse {
         letter-spacing: 1px;
     }
     a.lien.SPRINTIA-analyse:hover {
-        color: var(--COLOR_ANALYSE_START);
+        color: var(--COLOR_ANALYSE);
     }
 }
 a.lien:active{
@@ -355,7 +355,7 @@ a.lien:active{
     letter-spacing: 1px;
 }
 a.lien.SPRINTIA-analyse:active {
-    color: var(--COLOR_ANALYSE_START);
+    color: var(--COLOR_ANALYSE);
 }
 
 
@@ -767,7 +767,7 @@ div.container-logo-dynamique div.logo-dynamique.message {
     }
 }
 div.container-logo-dynamique div.logo-dynamique.message.return {
-    animation: animation_logo_dynamique_return ease-in-out 0.35s forwards;
+    animation: animation_logo_dynamique_return ease-in-out 0.25s forwards;
 }
 
 
@@ -2046,7 +2046,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
     padding: var(--SPACE_M);
     flex-grow: 1;
     display: -webkit-box;
-    background-color: var(--COLOR_ANALYSE_START);
+    background-color: var(--COLOR_ANALYSE);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
     line-clamp: 1;
@@ -2081,7 +2081,7 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
 }
 /*quand le user à copié le prompt on lui montre que désormais il peut ouvrir son IA*/
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia{
-    background-color: var(--COLOR_ANALYSE_START);
+    background-color: var(--COLOR_ANALYSE);
     -webkit-backdrop-filter: blur(0) saturate(0);
     backdrop-filter: blur(0) saturate(0);
     color: var(--COLOR_BACKGROUND);
@@ -2089,12 +2089,12 @@ section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-b
 @media (hover: hover) and (pointer: fine) {
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:hover,
     section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#copy:hover{
-        background-color: var(--COLOR_ANALYSE_END);
+        background-color: var(--COLOR_ANALYSE_HOVER);
     }
 }
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button.selected#button-open-ia:active,
 section.background-SPRINTIA-analyse div.windows-SPRINTIA-analyse div.container-button-windows-SPRINTIA-analyse button#copy:active{
-    background-color: var(--COLOR_ANALYSE_END);
+    background-color: var(--COLOR_ANALYSE_HOVER);
 }
 
 
@@ -4189,10 +4189,10 @@ div.container-idee-prompt div.idee-prompt{
     }
 }
 div.container-idee-prompt div.idee-prompt.generate{
-    animation: animation_ideas_question 0.5s ease-out backwards;
+    animation: animation_ideas_question 0.45s ease-out backwards;
 }
 div.container-idee-prompt div.idee-prompt.selected{
-    border: 2px solid var(--COLOR_ANALYSE_START);
+    border: 2px solid var(--COLOR_ANALYSE);
     background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     color: var(--COLOR_TEXT_PRIMARY);
     opacity: 1;
@@ -4457,7 +4457,7 @@ div.container-bar-chat i{
     align-items: center;
     justify-content: center;
 
-    background-color: var(--COLOR_ANALYSE_START);
+    background-color: var(--COLOR_ANALYSE);
     color: var(--COLOR_BACKGROUND);
     font-size: var(--H1);
     width: 50px;
@@ -4465,7 +4465,7 @@ div.container-bar-chat i{
     height: 50px;
     border-radius: 50%;
     padding: var(--SPACE_XS);
-    box-shadow: 0 0 20px var(--COLOR_ANALYSE_START);
+    box-shadow: 0 0 20px var(--COLOR_ANALYSE);
     transform: rotate(315deg);
     cursor: pointer;
 
@@ -5278,18 +5278,19 @@ section.container-invite-to-config.with-sapin {
 }
 
 
-div.select-without-container {
+div.mode-switcher {
     display: flex;
     justify-content: start;
     align-items: center;
     gap: var(--SPACE_S);
+    position: relative;
 }
-div.select-without-container p.label{
+div.mode-switcher p.label{
     font-size: var(--H2);
     padding: var(--SPACE_XXS);
     font-weight: var(--FW_BUTTON);
 }
-div.select-without-container i{
+div.mode-switcher i{
     background-color: var(--COLOR_BACKGROUND_CARD);
     padding: var(--SPACE_XXS);
     display: flex;
@@ -5302,16 +5303,88 @@ div.select-without-container i{
                 transform var(--TIME_FAST) ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
-   div.select-without-container i:hover{
+   div.mode-switcher i:hover{
         background-color: var(--COLOR_BACKGROUND_CARD_HOVER);
     }
 }
-div.select-without-container i:active{
+div.mode-switcher i:active{
     transform: scale(var(--SCALE_NORMAL));
     background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
-div.select-without-container i.icon_fleche_droite{
+div.mode-switcher i.icon_fleche_droite{
     transform: rotate(90deg);
+}
+
+
+div.mode-switcher-pop-up{
+    position: absolute;
+    min-width: 200px;
+    
+    background: var(--COLOR_GLASSMORPHISM);
+    -webkit-backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
+    backdrop-filter: blur(var(--BLUR_NORMAL)) saturate(var(--SATURATE_NORMAL));
+    box-shadow: inset 1px 1px 2px var(--COLOR_BORDER_FLOATING), inset -1px -1px 2px var(--COLOR_BORDER_FLOATING_DARK);
+    border-radius: var(--BORDER_BIG);
+
+    padding: var(--SPACE_XS);
+    margin-top: var(--SPACE_XXS);
+
+    z-index: 8000;
+    overflow: hidden;
+    transform: translate(-67px, -67px) scale(0);
+    transition: all ease-out var(--TIME_FAST);
+}
+div.mode-switcher-pop-up.open {
+    transform: translate(0, 0) scale(1);
+    transition: all ease-out var(--TIME_FAST);
+}
+div.mode-switcher-pop-up.open:active {
+    transform: scale(var(--SCALE_SUP));
+}
+@keyframes animation_menu_li {
+    0% {transform: translate(-18px, -15px) scale(0.8);}
+    50% {transform: translate(12px, 6px) scale(1.06)}
+    100% {transform: translate(0px, 0px) scale(1)}
+}
+div.mode-switcher-pop-up li{
+    border-radius: var(--BORDER_NORMAL);
+    padding: var(--SPACE_XS);
+
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    cursor: pointer;
+
+    transition: background-color ease-out var(--TIME_NORMAL),
+                transform ease-out var(--TIME_FAST);
+}
+div.mode-switcher-pop-up.open li {
+    animation: animation_menu_li 0.4s ease-out backwards; /* backwards c'est pour que l'animation commence à sa position initiale */
+}
+div.mode-switcher-pop-up.open li:nth-child(1) {
+    animation-delay: 0.03s; /* on met un délai de départ d'animation */
+}
+div.mode-switcher-pop-up.open li:nth-child(2) {
+    animation-delay: 0.07s;
+}
+div.mode-switcher-pop-up.open li:nth-child(3) {
+    animation-delay: 0.12s;
+}
+div.mode-switcher-pop-up.open li:nth-child(4) {
+    animation-delay: 0.17s;
+}
+div.mode-switcher-pop-up.open li:nth-child(5) {
+    animation-delay: 0.23s;
+}
+@media (hover: hover) and (pointer: fine) {
+    div.mode-switcher-pop-up li:hover {
+        background: var(--COLOR_GLASSMORPHISM_HOVER);
+        transform: scale(1.06);
+    }
+}
+div.mode-switcher-pop-up li:active{
+    background: var(--COLOR_GLASSMORPHISM_ACTIVE);
+    transform: scale(1.06);
 }
 
 

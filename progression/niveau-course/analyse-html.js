@@ -20,6 +20,12 @@ function gererSwitcher(li) {
     if (pSwitcher) {
         pSwitcher.textContent = mode.replace("✓ ", "")
     }
+
+    if (mode != "Allure") {
+        zonesPuissance('--')
+    } else {
+        zonesAllure('--')
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -28,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const segmentedButtonEvolution = document.getElementById("segmented-button-evolution")
     if (segmentedButtonEvolution) {segmentedButtonEvolution.addEventListener("click", () => {window.location.href = 'niveau-course-evolution.html'})}
-    
 
     // SWITCHER
     const switcher = document.getElementById("switcher")

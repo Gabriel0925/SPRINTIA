@@ -1,5 +1,7 @@
 // LEVEL RUN (ALGO PROPRIETAIRE)
 function levelRun(distance) {
+    if (distance == undefined) {return undefined}
+
     const distanceMin = 1000
     const distanceMax = 3900
     const distanceMetres = distance*1000
@@ -41,7 +43,8 @@ function interpretationZoneLevel(zone) {
 // KEY METRIC (VMA, VO2MAX, Allure Seuil,...)
 function estimateVMA(distance) {
     if (distance != undefined) {
-        return Number((distance/200/0.9).toFixed(1))
+        const distanceMetres = distance*1000 // conversion de la distance en m
+        return Number((distanceMetres/200/0.9).toFixed(1))
     } else {
         return undefined
     }
@@ -83,6 +86,8 @@ async function estimateRFTPW(vo2max) {
     }
 }
 async function keyMetric(distance) {
+    if (distance == undefined) {return undefined}
+
     // Appelle au fonction
     const vmaEstimee = estimateVMA(distance)
     const vo2maxEstimee = estimateVO2max(vmaEstimee)
@@ -248,5 +253,38 @@ async function lastDataUser() {
         return undefined
     } else {
         return dataUser[0]
+    }
+}
+
+// POUR RECUP TOUS LES RESULTATS
+async function algorithmeNiveauCourse() {
+    // RECUP DES DERNIERES DATAS DU USER
+    const lastData = await lastDataUser()
+
+    // RECUP DU NIVEAU DE COURSE + ZONE + INTERPRETATION
+    const niveauCourse = levelRun(lastData.distance || undefined) // distance en mètres
+    const zoneNiveauCourse = zoneLevel(niveauCourse)
+    const interpretationNiveauCourse = interpretationZoneLevel(zoneNiveauCourse)
+
+    // KEY METRICS (VMA, VO2MAX,...)
+    const dicoKeyMetrics = await keyMetric(lastData.distance || undefined)
+
+    // PREDICTEUR COURSE
+    const dicoPredictCourse = predicteurCourse(dicoKeyMetrics["vma"])
+
+    // ZONE ALLURE & PUISSANCE
+    const zoneAllure = calculZoneAllure(dicoKeyMetrics["vma"])
+    const zonePuissance = calculZonePuissance(dicoKeyMetrics["rFTPw"])
+
+    return {
+        "niveauCourse": niveauCourse,
+        "zoneNiveauCourse": zoneNiveauCourse,
+        "interpretationNiveauCourse": interpretationNiveauCourse,
+
+        "keyMetrics": dicoKeyMetrics,
+        "predictCourse": dicoPredictCourse,
+
+        "zoneAllure": zoneAllure,
+        "zonePuissance": zonePuissance
     }
 }

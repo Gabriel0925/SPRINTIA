@@ -631,6 +631,7 @@ navigator.serviceWorker.register("/sw.js").then(enregistrement => { // service w
             }
         })
     })
+    console.log("Service worker enregistré")
 }).catch(error => {
     console.log(error)
 })

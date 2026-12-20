@@ -1,4 +1,4 @@
-const VERSION_CACHE = "V1.2.44"
+const VERSION_CACHE = "V1.2.47"
 // tous les fichiers qu'on glisse dans le cache pour le mode hors ligne
 const fileInCache = [ 
     "/",
@@ -142,7 +142,8 @@ const fileInCache = [
     "/progression/indulgence-course/script-parametres.js",
 
     "/progression/niveau-course/a-propos.html", "/progression/niveau-course/ajouter-niveau-course.html", "/progression/niveau-course/niveau-course-analyse.html", "/progression/niveau-course/niveau-course-evolution.html", 
-    "/progression/niveau-course/script-historique-niveau-course.js", "/progression/niveau-course/script-niveau-course-analyse.js", "/progression/niveau-course/script-sauvegarder-niveau.js",
+    "/progression/niveau-course/script-historique-niveau-course.js", "/progression/niveau-course/script-algorithme-niveau-course.js", "/progression/niveau-course/script-sauvegarder-niveau.js",
+    "/progression/niveau-course/analyse-html.js",
 
     "/progression/recuperation/ajouter-recuperation.html", "/progression/recuperation/historique-recuperation.html", "/progression/recuperation/a-propos.html",
     "/progression/recuperation/recuperation-analyse.html", "/progression/recuperation/script-ajouter-recuperation.js", "/progression/recuperation/script-historique.js",

@@ -67,7 +67,4 @@ document.addEventListener("DOMContentLoaded", () => {
             })
         })
     }
-
-    verificationURL() // pour lancer le logo dynamique quand le user a enregistré un niveau de course
-    displayOnScreenLevelRun()
 })

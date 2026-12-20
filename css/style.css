@@ -5326,11 +5326,9 @@ div.mode-switcher-pop-up{
     border-radius: var(--BORDER_BIG);
 
     padding: var(--SPACE_XS);
-    margin-top: var(--SPACE_XXS);
-
     z-index: 8000;
     overflow: hidden;
-    transform: translate(-67px, -67px) scale(0);
+    transform: translate(-60px, -72px) scale(0);
     transition: all ease-out var(--TIME_FAST);
 }
 div.mode-switcher-pop-up.open {

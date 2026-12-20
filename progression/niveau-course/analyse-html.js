@@ -1,5 +1,5 @@
 function gererSwitcher(li) {
-    const mode = li.textContent
+    const mode = li.textContent.replace("✓ ", "")
     // on deselect le li actif
     const liSelected = document.querySelector(".mode-switcher-pop-up li.selected")
     if (liSelected) {

@@ -206,8 +206,10 @@ function zonesPuissance(rFTPwEstimee) {
             // remise à 0 de cette partie de la page pour pas que le user accede au zone de puissance alors qu'il n'a pas config son profil
             containerBaliseTranchePuissance.style.display = "none"
             containerBaliseTrancheAllure.style.display = "flex"
-            // ATTENTION !!!
-            document.getElementById("segmented-button-allure").click() 
+            const modeAllure = document.getElementById("mode-allure")
+            if (modeAllure) {
+                modeAllure.click()
+            }
             return
         }
     }

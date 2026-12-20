@@ -1,6 +1,6 @@
 function copyMyEmail() {
     navigator.clipboard.writeText("sprintia09@gmail.com").then(async() => {
-        logoDynamique("Copié !")
+        logoDynamique("COPIÉ !")
 
     }).catch(error => {
         console.log(error)

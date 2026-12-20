@@ -237,7 +237,7 @@ async function nettoyerDatas(conserverDatas) { // conserverDatas vaut soit 30J/9
             } else {
                 buttonNettoyer.textContent = "Nettoyé"
                 await new Promise(transmissionInfoUser => setTimeout(transmissionInfoUser, 500))
-                logoDynamique("Grand ménage !")
+                logoDynamique("GRAND MÉNAGE !")
             }
         } catch(error) {
             console.log(error)

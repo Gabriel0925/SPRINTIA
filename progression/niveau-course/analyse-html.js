@@ -267,6 +267,15 @@ function initPage(dicoResult) {
 
     affichageZonesAllure(dicoResult)
 }
+function verifcationURL() {
+    const urlParams = window.location.search // exemple : ?param1=value1&param2=value2
+    const tableauParams = urlParams.split("?") // exemple : ["", "param1=value1&param2=value2"]
+    if (tableauParams.length == 2) {
+        if (tableauParams[1] == "levelrunregister") {
+            logoDynamique("IMPRESSIONANT")
+        }
+    }
+}
 
 document.addEventListener("DOMContentLoaded", async () => {
     const dicoResult = await algorithmeNiveauCourse()
@@ -310,4 +319,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             })
         })
     }
+
+    verifcationURL()
 })

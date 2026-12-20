@@ -5288,6 +5288,10 @@ div.mode-switcher p.label{
     font-size: var(--H2);
     padding: var(--SPACE_XXS);
     font-weight: var(--FW_BUTTON);
+    transition: transform var(--TIME_FAST) ease-out;
+}
+div.mode-switcher p.label:active{
+    transform: scale(var(--SCALE_NORMAL));
 }
 div.mode-switcher i{
     background-color: var(--COLOR_BACKGROUND_CARD);
@@ -5307,11 +5311,14 @@ div.mode-switcher i{
     }
 }
 div.mode-switcher i:active{
-    transform: scale(var(--SCALE_NORMAL));
+    transform: scale(0.85);
     background-color: var(--COLOR_BACKGROUND_CARD_ACTIVE);
 }
 div.mode-switcher i.icon_fleche_droite{
     transform: rotate(90deg);
+}
+div.mode-switcher i.icon_fleche_droite:active{
+    transform: rotate(90deg) scale(0.85);
 }
 
 

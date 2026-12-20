@@ -14,6 +14,14 @@ function levelRun(distance) {
         return Number((20+((distanceMetres-distanceMin)/(distanceMax-distanceMin))*80).toFixed(1))
     }
 }
+function calculDistanceLevel(levelRunUser) {
+    if (levelRunUser == undefined) {return undefined}
+
+    const distanceMin = 1000
+    const distanceMax = 3900
+
+    return Math.floor(distanceMin+((levelRunUser-20)/80)*(distanceMax-distanceMin))
+}
 function zoneLevel(levelRunUser) {
     const dicoZone = {36:"Débutant·e", 52:"Intermédiaire", 68:"Avancé·e", 84:"Supérieur·e", 100:"Expert·e"}
 
@@ -262,19 +270,19 @@ async function algorithmeNiveauCourse() {
     const lastData = await lastDataUser()
 
     // RECUP DU NIVEAU DE COURSE + ZONE + INTERPRETATION
-    const niveauCourse = levelRun(lastData.distance || undefined) // distance en mètres
+    const niveauCourse = levelRun(lastData?.distance ?? undefined) // distance en mètres
     const zoneNiveauCourse = zoneLevel(niveauCourse)
     const interpretationNiveauCourse = interpretationZoneLevel(zoneNiveauCourse)
 
     // KEY METRICS (VMA, VO2MAX,...)
-    const dicoKeyMetrics = await keyMetric(lastData.distance || undefined)
+    const dicoKeyMetrics = await keyMetric(lastData?.distance ?? undefined)
 
     // PREDICTEUR COURSE
-    const dicoPredictCourse = predicteurCourse(dicoKeyMetrics["vma"])
+    const dicoPredictCourse = predicteurCourse(dicoKeyMetrics?.["vma"] ?? undefined)
 
     // ZONE ALLURE & PUISSANCE
-    const zoneAllure = calculZoneAllure(dicoKeyMetrics["vma"])
-    const zonePuissance = calculZonePuissance(dicoKeyMetrics["rFTPw"])
+    const zoneAllure = calculZoneAllure(dicoKeyMetrics?.["vma"] ?? undefined)
+    const zonePuissance = calculZonePuissance(dicoKeyMetrics?.["rFTPw"] ?? undefined)
 
     return {
         "niveauCourse": niveauCourse,

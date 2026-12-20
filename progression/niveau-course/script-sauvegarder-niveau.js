@@ -95,7 +95,7 @@ function liveResultViaInput() {
     }
 
     // Calcul
-    let levelRunUser = calculLevelRun(distanceUser)
+    let levelRunUser = levelRun(distanceUser)
     let zoneLevelRunUser = zoneLevel(levelRunUser)
 
     // Affichage

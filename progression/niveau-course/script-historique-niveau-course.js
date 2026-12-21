@@ -121,17 +121,6 @@ async function remplirTableau() {
 
                     graph()
 
-                    // on recup les datas et on les affiche pour la zone pour le dernier niveau de course
-                    const lastLevelUser = await lastLevel()
-                    const zoneLevelUser = zoneLevel(lastLevelUser)
-
-                    // affichage du dernier niveau de course et de la zone
-                    document.getElementById("last-level-run").textContent = lastLevelUser.toString().replace(".", ",")
-                    document.getElementById("last-level-run").classList.remove("skeleton")
-
-                    document.getElementById("zone-last-level-run").textContent = zoneLevelUser
-                    document.getElementById("zone-last-level-run").classList.remove("skeleton")
-
                     let dataTableau = document.querySelectorAll("td") // Recup des lignes pour savoir quand il faut cacher le tableau
                     let tableau = document.getElementById("tableau-historique") // recup du tableau
 
@@ -163,17 +152,6 @@ window.addEventListener("pageshow", (event) => {
 document.addEventListener("DOMContentLoaded", async () => {
     const segmentedButtonEvolution = document.getElementById("segmented-button-analyse")
     if (segmentedButtonEvolution) {segmentedButtonEvolution.addEventListener("click", () =>{window.location.href = 'niveau-course-analyse.html'})}
-    
-    // on recup les datas et on les affiche pour la zone pour le dernier niveau de course
-    const lastLevelUser = await lastLevel()
-    const zoneLevelUser = zoneLevel(lastLevelUser)
-
-    // affichage du dernier niveau de course et de la zone
-    document.getElementById("last-level-run").textContent = lastLevelUser.toString().replace(".", ",")
-    document.getElementById("last-level-run").classList.remove("skeleton")
-
-    document.getElementById("zone-last-level-run").textContent = zoneLevelUser
-    document.getElementById("zone-last-level-run").classList.remove("skeleton")
 
     graph()
     await remplirTableau()

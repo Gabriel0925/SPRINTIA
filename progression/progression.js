@@ -1,5 +1,4 @@
 let DureeTotalSemaine = 0
-
 async function RecupData() {
     // Initialisation
     DureeTotalSemaine = 0 // Variable deja défini en haut du script (remise à 0)
@@ -73,18 +72,9 @@ async function graph() {
     genererGraphiqueLine(["S-4", "S-3", "S-2", "S-1"], TableauPourGraphique)
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-    graph()
-})
-
-// Pour recharger le graphique si c'est dans le BFCache
-window.addEventListener("pageshow", (event) => {
-    if (event.persisted) { // Si la page est dans le BFCache alors on relance le graphique
-        graph()
-    }
-})
-
 document.addEventListener("DOMContentLoaded", async () => {
+    graph()
+
     // écouteur d'event
     const buttonAnalyse = document.querySelector("button.analyse")
     if (buttonAnalyse) {
@@ -114,6 +104,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("statut-charge-entrainement").textContent = statutUser
     document.getElementById("statut-charge-entrainement").classList.remove("skeleton") // on enleve l'animation de chargement
 
+    // --- Niveau de course ---
+    const lastData = await lastDataUser()
+    const niveauCourseUser = lastData?.niveau_course_user??undefined
+    const niveauCourseHTML = document.getElementById("dernier-niveau-course")
+    if (niveauCourseHTML) {
+        if (niveauCourseUser === undefined) {
+            niveauCourseHTML.textContent = "--"
+        } else {
+            niveauCourseHTML.textContent = niveauCourseUser.toString().replace(".", ",")
+        }
+        niveauCourseHTML.classList.remove("skeleton")
+    }
+
+    const zoneLevelUser = zoneLevel(niveauCourseUser)
+    const zoneLevelHTML = document.getElementById("zone-dernier-niveau-course")
+    if (zoneLevelHTML) {
+        zoneLevelHTML.textContent = zoneLevelUser
+        zoneLevelHTML.classList.remove("skeleton")
+    }
 
     // --- Récupération ---
     const tableauLastRecuperation = await db.recuperation
@@ -142,13 +151,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("data-dist-7j").textContent = sommeDist7j.toFixed(1).replace(".", ",")
     document.getElementById("data-dist-7j").classList.remove("skeleton")
 
-    // --- Niveau de course ---
-    const lastLevelUser = await lastLevel()
-    const zoneLevelUser = zoneLevel(lastLevelUser)
-    document.getElementById("dernier-niveau-course").textContent = lastLevelUser.toString().replace(".", ",")
-    document.getElementById("dernier-niveau-course").classList.remove("skeleton")
-    
-    document.getElementById("zone-dernier-niveau-course").textContent = zoneLevelUser
-    document.getElementById("zone-dernier-niveau-course").classList.remove("skeleton")
+})
 
+// Pour recharger le graphique si c'est dans le BFCache
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted) { // Si la page est dans le BFCache alors on relance le graphique
+        graph()
+    }
 })

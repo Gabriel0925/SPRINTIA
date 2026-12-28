@@ -9,6 +9,7 @@ SPRINTIA est une PWA, par conséquent elle est disponible sur tous vos appareils
 Vous ne savez pas comment installer l'application ? Pas de panique j'ai réalisé des tutos pour vous aider :
 * [Installer SPRINTIA sur Android](https://www.instagram.com/reel/DcshP0YORNo/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==)
 * [Installer SPRINTIA sur iOS](https://www.instagram.com/reel/DcshRmMupee/?utm_source=ig_web_copy_link&xtok=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==)
+* Compatible également sur Windows, macOS, ipadOS,... 
 
 ## Aperçu visuel
 | **Historique d'entraînement** | **Carte GPS** |
@@ -42,7 +43,8 @@ Pour finir, j'ai conçu SPRINTIA pour rendre accessible des algorithmes disponib
 
 * **Récupération** : découvrez si votre corps est prêt à faire un effort intense ou s'il a besoin de repos.
     * Fréquence cardiaque de repos (FC repos) du jour
-    * Moyenne de votre FC repos sur les 30 derniers jours
+    * Moyenne de votre FC repos sur les 28 derniers jours
+    * FC la plus faible/élevée sur les 28 derniers jours
     * Graphique de l'évolution de votre FC repos au cours du temps
     * Interprétation des données
 
@@ -56,7 +58,7 @@ Pour finir, j'ai conçu SPRINTIA pour rendre accessible des algorithmes disponib
 
 ### SPRINTIA Analyse
 C'est la fonctionnalité qui permet à SPRINTIA d'analyser votre charge d'entraînement,... Grâce à SPRINTIA Analyse, vous pouvez :
-* choisir le style des analyses du coach de l'application (Bienveillant, Strict & Motivant, Copain). 
+* choisir le style des analyses du coach de l'application (Bienveillant, Strict & Motivant, Copain, Mordu de stats). 
 * poser une question (dans l'onglet discussion) et SPRINTIA Analyse générera un prompt contenant vos données d'entraînement pour que l'IA de votre choix (Vibe, Gemini, Claude,...) puisse répondre à votre question. Voici quelques exemples d'usages :
     * "Analyse mes tendances d'entraînement."
     * "Analyse mon dernier entraînement."
@@ -116,13 +118,15 @@ Vous pouvez importer vos données d'un entraînement, grâce à un fichier **TCX
 Si vous avez besoin d'aide pour importer votre entraînement dans SPRINTIA, vous pouvez visionner mes tutos : 
 * [Importer un entraînement de Strava à SPRINTIA (Partie 1)](https://www.instagram.com/reel/Dc_klswuJVv/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==)
 * [Importer un entraînement de Strava à SPRINTIA (Partie 2)](https://www.instagram.com/reel/Dc_km8YuwL9/?utm_source=ig_web_copy_link&mdxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==)
-* [Importer un entraînement de COROS à SPRINTIA](https://youtu.be/OTOc0AO8TD8?si=CZBkTGLxH8IQzhvL)
-* [Importer un entraînement de n'importe quelle plateforme à SPRINTIA](https://youtu.be/IvygdF1oLqQ?si=hREvlepVsqZEoyJk)
+* [Importer un entraînement de COROS à SPRINTIA](https://www.instagram.com/reel/De95LOVOV-q/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==)
+* [Importer un entraînement de Komoot à SPRINTIA](https://www.instagram.com/reel/DfmA8OBOqCG/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==)
+
+(Vous pouvez également importer vos entraînements depuis d'autres plateformes, il faut juste trouver l'option d'export TCX/GPX dans l'application correspondante et ensuite l'importer dans SPRINTIA.)
 
 ## Réseaux
 * Suivez l'[instagram de SPRINTIA](https://www.instagram.com/sprintia09?igsh=MXV5N2NiaHRvdTF1bQ%3D%3D) pour être informer des nouvelles mises à jour et pour découvrir l'ensemble des fonctionnalités.
 
-## La sécurité, un principe à ne pas négliger
+## Sécurité des données
 
 ### Vos données vous appartiennent
 **Je n'ai pas conçu SPRINTIA pour collecter vos données personnelles**, au contraire, pour moi j'essaie d'appliquer des principes du quotidien. Est-ce que dans la rue vous donneriez vos données personnelles à un inconnu pour qu'il les revende ? Pour la majorité des gens, la réponse est non. C'est pour cela que SPRINTIA enregistre vos **données en local**, c'est à dire dans votre navigateur, et non sur un serveur. C'est aussi pour cela qu'il n'y a **aucun cookie** dans l'application. Pour finir, ça veut dire que **même moi qui suis le développeur de SPRINTIA, je n'ai pas accès à vos données**.

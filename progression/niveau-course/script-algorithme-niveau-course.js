@@ -42,7 +42,7 @@ function interpretationZoneLevel(zone) {
         "Avancé·e": "Vous êtes un coureur régulier et expérimenté.",
         "Supérieur·e": "Vous avez un niveau élevé en course à pied.",
         "Expert·e": "Vous êtes un coureur très expérimenté et performant.",
-        "Pas assez de données": "Pas assez de données"
+        "Pas assez de données": "Pas débloquer le niveau de course, veuillez ajouter un niveau de course."
     }
     
     return dicoInterpretation[zone]
